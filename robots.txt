@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://kitsune33328-alt.github.io/otkrytki/sitemap.xml
+Sitemap: https://otkrytki-365.ru/sitemap.xml
