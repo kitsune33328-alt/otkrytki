@@ -6,31 +6,61 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: constructor-backgrounds
+  cancel-in-progress: false
 jobs:
   import:
     runs-on: ubuntu-latest
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
     steps:
       - uses: actions/checkout@v4
-      - name: Download and validate backgrounds
+      - name: Download and validate new backgrounds
         run: |
           mkdir -p constructor-backgrounds
-          python -m pip install Pillow
+          python -m pip install Pillow boto3
           python - <<'PY'
-          import urllib.request, io
-          from PIL import Image
-          urls = ["https://dnznrvs05pmza.cloudfront.net/gemini/gemini-3.1-flash-lite-image/images/91446280-d90e-4b7a-b41d-693a2ef87fb0/16216360-6502-4747-9cc7-7692dcc00a76/Luxury_editorial_macro_floral_photography__full_bleed_dense_.jpg?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiY2MwNzU3ODdkNjkyYjg0MCIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5Njg5ODgyM30.3l2UUrYBwRRXnREoCZBXGmCgWKGuhfNvrWiqvABD95o","https://dnznrvs05pmza.cloudfront.net/gemini/gemini-3.1-flash-lite-image/images/99550152-5eb0-4f12-bef3-d7647388c486/9899a52c-c467-4059-bfd4-945bea20ce49/Luxury_editorial_macro_floral_photography__full_bleed_dense_.jpg?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiM2Y0MmZiNDhjODFhZGQyMCIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5Njg3NzUxMn0.45XHP-xwCUcjXhE7QQaZ4an2e5cBQE5p8d4uQWVyll4","https://dnznrvs05pmza.cloudfront.net/gemini/gemini-3.1-flash-lite-image/images/39d2d6f6-aa0d-4b6c-8598-fe52465fd555/80447d5f-9609-40b1-a798-82274a363e67/Deep_emerald_velvet_drapery__sculptural_white_phalaenopsis_o.jpg?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiN2VjM2M1MzI0YTYxMTkwYiIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5Njg4NDAxOH0.jS119el7wYrVqA64kSPT_QcNxFewlvjEFMw_fN7JbDQ","https://dnznrvs05pmza.cloudfront.net/gemini/gemini-3.1-flash-lite-image/images/18c13bba-5a6e-41eb-8010-c807ddd5691c/48c0fb43-4e20-4da3-93ea-f7d9e06f799d/Champagne_ivory_silk_with_luminous_folds__delicate_strands_o.jpg?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiMmFjOTZhOTQ2MDBkOGZkMSIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5Njg5MjY5Mn0.pJj1htb5XiOlrBmkwkKUKUlu4R-_6JwYOY3aEuwGsPA","https://dnznrvs05pmza.cloudfront.net/gemini/gemini-3.1-flash-lite-image/images/4a6b6226-0b83-4123-86b7-9d096e4a7ce8/aaeef535-06dc-4362-8098-9ab57bf673f5/Fresh_powder_blue_hydrangea_blossoms_with_tiny_dew_drops_fra.jpg?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiZmU2ODYzZTA2NWUxMGNmNCIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5Njg2ODU3Nn0.DSBWiDU-H59zm-rU677Ut6qbXVsz3Q9mtC5LT9V5D-I","https://dnznrvs05pmza.cloudfront.net/gemini/gemini-3.1-flash-lite-image/images/90c6ba71-8b87-4092-8f69-0970d5b5abf8/2a82c677-121e-4df8-898c-c94280512c09/White_magnolia_blossoms_and_glossy_dark_green_leaves_arrange.jpg?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiODMwOWE4ODA3MjVmMTg4NCIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5Njg2MTA1Nn0.-jxrZbfPBsKmOCYsdoIRGlPO1kujcDcYQppFNjKmvhU","https://dnznrvs05pmza.cloudfront.net/gemini/gemini-3.1-flash-lite-image/images/f7079930-aef3-42a1-a726-4b5e2bbad80d/083bdaff-2aa7-4801-ae80-8c17affe0ca0/Matte_black_and_brushed_gold_geometric_Art_Deco_lines__elega.jpg?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiYTk4YjgwNDA4ZDY5OWY5NSIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5Njg5MTg0MH0.2MrS8bA3rVjiPpUTm9ZDGTkxQdUak3Q6fPgKdlFm7w8","https://dnznrvs05pmza.cloudfront.net/gemini/gemini-3.1-flash-lite-image/images/db2fee03-5975-486e-839f-95da9b14cbdc/d1c4276d-d599-4e3c-93c5-fd95d9fa44a2/Elegant_floating_champagne_and_blush_balloons__fine_satin_ri.jpg?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiYTVmYjBmYjFiNTE2NTkyNiIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5Njg4Mjk5M30.gFb-eHz-fY1THlVorMS_bE5jr3OYts7ptxRdQegotRE","https://dnznrvs05pmza.cloudfront.net/gemini/gemini-3.1-flash-lite-image/images/7bffd2df-a1fa-47a2-933c-650ff40a5bf3/b128de44-dddd-47cf-8374-1a3138d24e1d/Soft_lavender_silk_folds__delicate_translucent_crystal_butte.jpg?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiZThjNzY0MzkzNzI4YTdjZiIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5Njg3NTgzM30.f3aYbfPt3oez7qOnBf_Y3ajvqmD6u_1avQ7uzYkM16E"]
-          for i,url in enumerate(urls,1):
-              with urllib.request.urlopen(url,timeout=60) as response:
-                  im=Image.open(io.BytesIO(response.read())).convert('RGB')
+          import urllib.request, io, os
+          from pathlib import Path
+          from PIL import Image, ImageOps
+          import boto3
+          from botocore.config import Config
+          items = [[10,"https://dnznrvs05pmza.cloudfront.net/gemini/gemini-3.1-flash-lite-image/images/dac24852-0f7a-4261-834a-59ccdbc8c6b8/9dc6d68f-8b5e-4473-b9a3-ce86f2685e37/One_premium_photorealistic_portrait_greeting_card_BACKGROUND.jpg?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiYWVlMTAzZjk2NDBkYzYxOSIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5Njg3MTgwMX0.JAa6m4K0J9V70u5rWK8tg5bSFywFukAjLP0LOFQPKGM"],[11,"https://dnznrvs05pmza.cloudfront.net/gemini/gemini-3.1-flash-lite-image/images/5377f419-f20f-4cbf-b3e6-66e5f1a6d6e4/4d66823f-d034-4191-bfb2-4ce51a77763d/One_premium_photorealistic_portrait_greeting_card_BACKGROUND.jpg?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiZDAzOTJmYzU3MTc3NDE4NiIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5Njg1ODMwOX0.Mzz9o4dp6lFE8NETQhsTdssw6J6yXca5aL6TwLOqspY"],[12,"https://dnznrvs05pmza.cloudfront.net/gemini/gemini-3.1-flash-lite-image/images/799cbe1a-42b0-4e97-88a9-14d165bd4ef6/b94769cd-d356-4bf7-ab34-0d146904e66a/One_premium_photorealistic_portrait_greeting_card_BACKGROUND.jpg?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiNTVmZDJiOWVjZWMzZDg0NiIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5Njg5NTEzNH0.SeVo-pU_YtUwHLosOfrpdKAfrbhJi3mNFjP5my37YhY"],[13,"https://dnznrvs05pmza.cloudfront.net/gemini/gemini-3.1-flash-lite-image/images/28e5bf5e-76bf-4a26-9bb9-dc158b26f364/86d33701-eb4e-408e-8e62-f374c8c9e09b/One_premium_photorealistic_portrait_greeting_card_BACKGROUND.jpg?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiMjkzZWIwNDMwZDNlNDhjNSIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5Njg1NzQxMX0.zDSTPPXrMcW3r1XAKa12yUyfanyGZWeyaBSQZ-8mdBE"],[14,"https://dnznrvs05pmza.cloudfront.net/gemini/gemini-3.1-flash-lite-image/images/c8b4a4e9-4cc3-43c6-a7a6-2a51e832b57d/2788465f-9da7-49e5-b2fd-e4003d83fc88/One_premium_photorealistic_portrait_greeting_card_BACKGROUND.jpg?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiNzQ2MzdjZDU3YzgwYWVjYSIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5Njg5Nzg3N30.3mudaYe9zxJPF32_6Wq1a7ygwqW0kc8q2kjzGKYWQEM"],[15,"https://dnznrvs05pmza.cloudfront.net/gemini/gemini-3.1-flash-lite-image/images/035a312b-d597-42ee-a0c0-eef602f9d528/2f26da9f-bc4c-46b9-a94a-4d2a756e74ed/One_premium_photorealistic_portrait_greeting_card_BACKGROUND.jpg?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiMDZiNzQ2OTNmOWFiYmIwMSIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5Njg2OTY1MX0.Tl-ys9guUyhJS0e_uhd2mSJs8Rlm5p8zuoTGAxMlzxw"],[16,"https://dnznrvs05pmza.cloudfront.net/gemini/gemini-3.1-flash-lite-image/images/05bf9aaa-b756-48b1-81fa-3b4d62f7d484/60f53451-835d-471d-9399-2a28ac89a13c/One_premium_photorealistic_portrait_greeting_card_BACKGROUND.jpg?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiZThkMjFhZjk5NTYzMmQ4MCIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5Njg4Njc3N30.Y_nALhYBRE6iye1RsWXw38aMrNa0cGsYNcDSPs77Aww"],[17,"https://dnznrvs05pmza.cloudfront.net/gemini/gemini-3.1-flash-lite-image/images/9d78d6cc-8b91-4baa-9cad-b7644fede58f/81608da7-03d4-42f0-87b5-1339dbf0787a/One_premium_photorealistic_portrait_greeting_card_BACKGROUND.jpg?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiZTU1YTdmYjJiM2NlZWE0OSIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5Njg2Mzc5NH0.QKdyFUfwoZeu3bJ0nBQQAp3xGs9sfhf84yRd-BAlSJs"],[18,"https://dnznrvs05pmza.cloudfront.net/gemini/gemini-3.1-flash-lite-image/images/2962afe8-55f7-403c-9704-8fdb6f4ac5af/4ddb9417-0ce2-48f2-b29c-fc28c45f1b2d/One_premium_photorealistic_portrait_greeting_card_BACKGROUND.jpg?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiYWNkYTlhNzE4N2NkMjcxZiIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5Njg1MjMzN30.RFPE33X0mv6os30Bkl1B8Jm3zZDFaKRCt27fMpk-ycU"]]
+          bucket = 'otkrytki-kazhdiy-den-media'
+          s3 = boto3.client('s3',endpoint_url='https://storage.yandexcloud.net',region_name='ru-central1',config=Config(signature_version='s3v4'))
+          for i,url in items:
+              req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0'})
+              with urllib.request.urlopen(req,timeout=90) as response:
+                  data=response.read()
+              original=Image.open(io.BytesIO(data))
+              fmt=original.format
+              im=ImageOps.exif_transpose(original).convert('RGB')
+              if im.width < 600 or im.height < 800 or not 0.65 < im.width/im.height < 0.85:
+                  raise ValueError(f'Background {i} invalid dimensions {im.size}')
               im.thumbnail((1200,1600))
-              im.save(f'constructor-backgrounds/{i}.webp','WEBP',quality=91)
+              target=Path(f'constructor-backgrounds/{i}.webp')
+              im.save(target,'WEBP',quality=91)
+              ext, mime={'JPEG':('jpg','image/jpeg'),'PNG':('png','image/png'),'WEBP':('webp','image/webp')}.get(fmt,('img','application/octet-stream'))
+              s3.put_object(Bucket=bucket,Key=f'constructor-backgrounds/originals/{i}.{ext}',Body=data,ContentType=mime)
+              s3.put_object(Bucket=bucket,Key=f'constructor-backgrounds/{i}.webp',Body=target.read_bytes(),ContentType='image/webp',CacheControl='public, max-age=31536000, immutable')
+              print(f'Background {i}: {im.size}, {target.stat().st_size} bytes; stored in cloud and repo')
+          p=Path('constructor.html')
+          html=p.read_text()
+          old='const backgrounds=[8,1,2,3,4,5,6,7,9].map'
+          new='const backgrounds=[8,1,2,3,4,5,6,7,9,10,11,12,13,14,15,16,17,18].map'
+          if old in html:
+              p.write_text(html.replace(old,new,1))
+          elif new not in html:
+              raise ValueError('Unexpected background list; refusing to overwrite constructor')
           PY
       - name: Commit permanent files
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add constructor-backgrounds
+          git add constructor-backgrounds constructor.html
           git diff --cached --quiet && exit 0
-          git commit -m 'Store nine constructor backgrounds'
+          git commit -m 'Add nine more photo backgrounds to constructor'
           git pull --rebase
           git push
