@@ -1,0 +1,35 @@
+name: Daily Metrica report
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 6 * * *'
+permissions:
+  contents: read
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read aggregate statistics
+        env:
+          METRIKA_TOKEN: ${{ secrets.YANDEX_METRIKA_TOKEN }}
+        run: |
+          python - <<'PY'
+          import os, urllib.request, urllib.parse, json, datetime
+          from pathlib import Path
+          today=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=3))).date()
+          def report(start,end,metrics,dimensions=None):
+              p=dict(ids=114958834,date1=str(start),date2=str(end),metrics=metrics,accuracy='full',limit=10)
+              if dimensions:p['dimensions']=dimensions
+              req=urllib.request.Request('https://api-metrika.yandex.net/stat/v1/data?'+urllib.parse.urlencode(p),headers={'Authorization':'OAuth '+os.environ['METRIKA_TOKEN']})
+              with urllib.request.urlopen(req,timeout=40) as r: data=json.load(r)
+              return {'totals':data.get('totals'),'rows':[{'dimensions':[d.get('name') for d in row['dimensions']],'metrics':row['metrics']} for row in data.get('data',[])]}
+          m='ym:s:users,ym:s:visits,ym:s:pageviews'
+          yesterday=today-datetime.timedelta(days=1)
+          out={'date':str(yesterday),'daily':report(yesterday,yesterday,m),'previous':report(yesterday-datetime.timedelta(days=1),yesterday-datetime.timedelta(days=1),m),'sources':report(yesterday,yesterday,'ym:s:visits','ym:s:lastTrafficSource'),'week':report(today-datetime.timedelta(days=7),yesterday,m),'previous_week':report(today-datetime.timedelta(days=14),today-datetime.timedelta(days=8),m)}
+          Path('metrica-report.json').write_text(json.dumps(out,ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: metrica-report
+          path: metrica-report.json
+          retention-days: 14
