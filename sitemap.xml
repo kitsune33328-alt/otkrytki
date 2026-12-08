@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://kitsune33328-alt.github.io/otkrytki/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://kitsune33328-alt.github.io/otkrytki/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://kitsune33328-alt.github.io/otkrytki/den-rozhdeniya.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://kitsune33328-alt.github.io/otkrytki/dobroe-utro.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://kitsune33328-alt.github.io/otkrytki/dobry-vecher.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://kitsune33328-alt.github.io/otkrytki/otkrytki-dlya-blizkih.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://kitsune33328-alt.github.io/otkrytki/otkrytki-s-prazdnikami.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://kitsune33328-alt.github.io/otkrytki/pozdravleniya.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
