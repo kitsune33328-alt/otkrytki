@@ -1,0 +1,1 @@
+document.querySelectorAll('.grid article img').forEach(i=>{i.removeAttribute('width');i.removeAttribute('height');i.loading='lazy';i.decoding='async';const bad=()=>i.setAttribute('data-broken','');i.addEventListener('error',bad);if(i.complete&&!i.naturalWidth)bad();});
