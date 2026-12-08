@@ -1,0 +1,36 @@
+name: Import constructor backgrounds
+on:
+  push:
+    paths:
+      - '.github/workflows/constructor-backgrounds.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and validate backgrounds
+        run: |
+          mkdir -p constructor-backgrounds
+          python -m pip install Pillow
+          python - <<'PY'
+          import urllib.request, io
+          from PIL import Image
+          urls = ["https://dnznrvs05pmza.cloudfront.net/gemini/gemini-3.1-flash-lite-image/images/91446280-d90e-4b7a-b41d-693a2ef87fb0/16216360-6502-4747-9cc7-7692dcc00a76/Luxury_editorial_macro_floral_photography__full_bleed_dense_.jpg?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiY2MwNzU3ODdkNjkyYjg0MCIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5Njg5ODgyM30.3l2UUrYBwRRXnREoCZBXGmCgWKGuhfNvrWiqvABD95o","https://dnznrvs05pmza.cloudfront.net/gemini/gemini-3.1-flash-lite-image/images/99550152-5eb0-4f12-bef3-d7647388c486/9899a52c-c467-4059-bfd4-945bea20ce49/Luxury_editorial_macro_floral_photography__full_bleed_dense_.jpg?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiM2Y0MmZiNDhjODFhZGQyMCIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5Njg3NzUxMn0.45XHP-xwCUcjXhE7QQaZ4an2e5cBQE5p8d4uQWVyll4","https://dnznrvs05pmza.cloudfront.net/gemini/gemini-3.1-flash-lite-image/images/39d2d6f6-aa0d-4b6c-8598-fe52465fd555/80447d5f-9609-40b1-a798-82274a363e67/Deep_emerald_velvet_drapery__sculptural_white_phalaenopsis_o.jpg?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiN2VjM2M1MzI0YTYxMTkwYiIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5Njg4NDAxOH0.jS119el7wYrVqA64kSPT_QcNxFewlvjEFMw_fN7JbDQ","https://dnznrvs05pmza.cloudfront.net/gemini/gemini-3.1-flash-lite-image/images/18c13bba-5a6e-41eb-8010-c807ddd5691c/48c0fb43-4e20-4da3-93ea-f7d9e06f799d/Champagne_ivory_silk_with_luminous_folds__delicate_strands_o.jpg?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiMmFjOTZhOTQ2MDBkOGZkMSIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5Njg5MjY5Mn0.pJj1htb5XiOlrBmkwkKUKUlu4R-_6JwYOY3aEuwGsPA","https://dnznrvs05pmza.cloudfront.net/gemini/gemini-3.1-flash-lite-image/images/4a6b6226-0b83-4123-86b7-9d096e4a7ce8/aaeef535-06dc-4362-8098-9ab57bf673f5/Fresh_powder_blue_hydrangea_blossoms_with_tiny_dew_drops_fra.jpg?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiZmU2ODYzZTA2NWUxMGNmNCIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5Njg2ODU3Nn0.DSBWiDU-H59zm-rU677Ut6qbXVsz3Q9mtC5LT9V5D-I","https://dnznrvs05pmza.cloudfront.net/gemini/gemini-3.1-flash-lite-image/images/90c6ba71-8b87-4092-8f69-0970d5b5abf8/2a82c677-121e-4df8-898c-c94280512c09/White_magnolia_blossoms_and_glossy_dark_green_leaves_arrange.jpg?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiODMwOWE4ODA3MjVmMTg4NCIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5Njg2MTA1Nn0.-jxrZbfPBsKmOCYsdoIRGlPO1kujcDcYQppFNjKmvhU","https://dnznrvs05pmza.cloudfront.net/gemini/gemini-3.1-flash-lite-image/images/f7079930-aef3-42a1-a726-4b5e2bbad80d/083bdaff-2aa7-4801-ae80-8c17affe0ca0/Matte_black_and_brushed_gold_geometric_Art_Deco_lines__elega.jpg?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiYTk4YjgwNDA4ZDY5OWY5NSIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5Njg5MTg0MH0.2MrS8bA3rVjiPpUTm9ZDGTkxQdUak3Q6fPgKdlFm7w8","https://dnznrvs05pmza.cloudfront.net/gemini/gemini-3.1-flash-lite-image/images/db2fee03-5975-486e-839f-95da9b14cbdc/d1c4276d-d599-4e3c-93c5-fd95d9fa44a2/Elegant_floating_champagne_and_blush_balloons__fine_satin_ri.jpg?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiYTVmYjBmYjFiNTE2NTkyNiIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5Njg4Mjk5M30.gFb-eHz-fY1THlVorMS_bE5jr3OYts7ptxRdQegotRE","https://dnznrvs05pmza.cloudfront.net/gemini/gemini-3.1-flash-lite-image/images/7bffd2df-a1fa-47a2-933c-650ff40a5bf3/b128de44-dddd-47cf-8374-1a3138d24e1d/Soft_lavender_silk_folds__delicate_translucent_crystal_butte.jpg?_jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXlIYXNoIjoiZThjNzY0MzkzNzI4YTdjZiIsImJ1Y2tldCI6InJ1bndheS10YXNrLWFydGlmYWN0cyIsInN0YWdlIjoicHJvZCIsImV4cCI6MTc5Njg3NTgzM30.f3aYbfPt3oez7qOnBf_Y3ajvqmD6u_1avQ7uzYkM16E"]
+          for i,url in enumerate(urls,1):
+              with urllib.request.urlopen(url,timeout=60) as response:
+                  im=Image.open(io.BytesIO(response.read())).convert('RGB')
+              im.thumbnail((1200,1600))
+              im.save(f'constructor-backgrounds/{i}.webp','WEBP',quality=91)
+          PY
+      - name: Commit permanent files
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add constructor-backgrounds
+          git diff --cached --quiet && exit 0
+          git commit -m 'Store nine constructor backgrounds'
+          git pull --rebase
+          git push
