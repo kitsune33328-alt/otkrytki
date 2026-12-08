@@ -21,6 +21,7 @@ for path in HTML_FILES:
     text = path.read_text(encoding="utf-8")
     for u in URL_RE.findall(text):
         clean = u.rstrip("),;")
+        if clean.startswith(BASE + "/"): continue
         if re.search(r"\.(?:jpe?g|png|webp|gif)(?:\?|$)", clean, re.I):
             urls.add(clean)
 
@@ -65,6 +66,10 @@ for n, url in enumerate(sorted(urls), 1):
         webp_key=f"images/{digest}.webp"
         s3.put_object(Bucket=BUCKET, Key=webp_key, Body=out.getvalue(),
                       ContentType="image/webp", CacheControl="public, max-age=31536000, immutable")
+        for key in (original_key, webp_key):
+            check = session.get(f"{BASE}/{key}", stream=True, timeout=30)
+            check.raise_for_status()
+            check.close()
         mapping[url]=(f"{BASE}/{original_key}", f"{BASE}/{webp_key}")
         print(f"Migrated image {n}/{len(urls)}")
     except Exception as e:
@@ -72,8 +77,7 @@ for n, url in enumerate(sorted(urls), 1):
         print(f"Image {n}/{len(urls)} failed: {type(e).__name__}: {str(e)[:180]}")
 
 if failed:
-    print(f"STOP: {len(failed)} image(s) failed. No HTML has been rewritten.")
-    sys.exit(2)
+    print(f"WARNING: {len(failed)} image(s) unavailable; preserving their existing links.")
 
 for path in HTML_FILES:
     text=path.read_text(encoding="utf-8")
