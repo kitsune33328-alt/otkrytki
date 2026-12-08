@@ -1,0 +1,11 @@
+/* Shared postcard gallery */
+.grid{align-items:start!important}
+.grid article{height:auto!important;min-height:0!important;align-self:start!important;min-width:0!important;overflow:hidden;border-radius:15px!important}
+.grid article>a{display:block!important;height:auto!important;min-height:0!important;line-height:0}
+.grid article img{display:block!important;width:100%!important;height:auto!important;aspect-ratio:auto!important;object-fit:contain!important;content-visibility:visible!important}
+.grid article:has(img[data-broken]){display:none!important}
+.grid .card>div{padding:6px!important}
+.grid .card h2,.grid .card h3,.grid .card strong{font:500 12px/1.3 system-ui,sans-serif!important;margin:0 0 5px!important}
+.grid .card .download{display:inline-block!important;width:auto!important;padding:5px 8px!important;font:500 11px/1.3 system-ui,sans-serif!important;border-radius:8px!important}
+.seo-intro nav{gap:6px!important}.seo-intro nav a{padding:5px 9px!important;font-size:12px!important;line-height:1.35!important}.seo-intro{padding:12px!important}
+@media(max-width:760px){.grid{gap:9px!important}.hero{padding:16px 12px!important}}
