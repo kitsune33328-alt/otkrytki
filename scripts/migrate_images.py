@@ -3,7 +3,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 import boto3, requests
 from botocore.config import Config
-from PIL import Image, ImageOps
+from PIL import Image, ImageOps, ImageSequence
 
 BUCKET = "otkrytki-kazhdiy-den-media"
 BASE = f"https://storage.yandexcloud.net/{BUCKET}"
