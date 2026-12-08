@@ -1,0 +1,22 @@
+name: Object storage test
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/storage-test.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: ru-central1
+    steps:
+      - name: Test upload and public read
+        run: |
+          set -eu
+          printf 'storage connection test' > /tmp/storage-test.txt
+          aws --endpoint-url https://storage.yandexcloud.net s3 cp /tmp/storage-test.txt s3://otkrytki-kazhdiy-den-media/system/storage-test.txt --content-type text/plain
+          curl --fail --silent --show-error https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/system/storage-test.txt | grep -Fx 'storage connection test'
