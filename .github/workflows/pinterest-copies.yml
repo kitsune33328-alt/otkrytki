@@ -1,0 +1,52 @@
+name: Pinterest branded copies
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/pinterest-copies.yml'
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: ru-central1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow requests boto3
+      - name: Prepare branded copies
+        run: |
+          python - <<'PY'
+          import re, io, requests, boto3
+          from PIL import Image, ImageDraw, ImageFont, ImageOps
+          from pathlib import Path
+          bucket = 'otkrytki-kazhdiy-den-media'
+          base = 'https://storage.yandexcloud.net/'+bucket+'/'
+          s3 = boto3.client('s3', endpoint_url='https://storage.yandexcloud.net')
+          urls = sorted(set(re.findall(re.escape(base)+r'originals/[a-zA-Z0-9_.-]+', Path('index.html').read_text())))
+          for url in urls:
+              try:
+                  response = requests.get(url, timeout=30)
+                  response.raise_for_status()
+                  im = ImageOps.exif_transpose(Image.open(io.BytesIO(response.content))).convert('RGBA')
+                  w,h = im.size
+                  layer = Image.new('RGBA',im.size)
+                  draw = ImageDraw.Draw(layer)
+                  font = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',max(12,round(w*.021)))
+                  label = '♡ otkrytki-365.ru'
+                  margin = max(8,round(w*.025))
+                  x,y = w-margin,h-margin
+                  draw.text((x,y),label,font=font,anchor='rs',fill=(255,255,255,220),stroke_width=1,stroke_fill=(30,30,30,150))
+                  out=io.BytesIO()
+                  Image.alpha_composite(im,layer).convert('RGB').save(out,format='JPEG',quality=96,subsampling=0)
+                  key='pinterest/'+Path(url).stem+'.jpg'
+                  s3.put_object(Bucket=bucket,Key=key,Body=out.getvalue(),ContentType='image/jpeg')
+                  print('READY '+base+key,flush=True)
+              except Exception as exc:
+                  print('FAILED '+url+' '+str(exc),flush=True)
+          PY
