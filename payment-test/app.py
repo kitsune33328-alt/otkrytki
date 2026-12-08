@@ -1,4 +1,5 @@
 """Local test-only Robokassa integration, without personal data or real payments."""
+from pathlib import Path
 import hashlib, hmac, os, re, secrets, sqlite3, time, json
 from decimal import Decimal
 from urllib.parse import urlencode, parse_qs, urlsplit
@@ -48,6 +49,14 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('Content-Length',str(len(b))); self.send_header('Cache-Control','no-store'); self.send_header('X-Content-Type-Options','nosniff'); self.end_headers(); self.wfile.write(b)
     def do_GET(self):
         p=urlsplit(self.path).path
+        if p=='/demo':
+            b=Path(__file__).with_name('demo.html').read_bytes()
+            self.send_response(200)
+            self.send_header('Content-Type','text/html; charset=utf-8')
+            self.send_header('Content-Length',str(len(b)))
+            self.send_header('Cache-Control','no-store')
+            self.send_header('X-Content-Type-Options','nosniff')
+            self.end_headers(); self.wfile.write(b); return
         if p=='/': return self.reply(200,dict(mode='test-only',configured=enabled()))
         if p=='/test/status': return self.reply(*order_status(self.headers.get('Authorization','').removeprefix('Bearer ')))
         self.reply(404,'Not found')
