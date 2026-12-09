@@ -4,7 +4,8 @@ document.querySelectorAll('.grid article img').forEach(i=>{i.removeAttribute('wi
 /* Save actual media bytes rather than navigating to external preview URLs. */
 document.addEventListener('click', async function(e) {
   const a=e.target.closest('a[download]');
-  if(!a || e.defaultPrevented || a.dataset.downloading) return;
+  if(!a || e.defaultPrevented) return;
+  if(a.dataset.downloading){e.preventDefault();return;}
   const url=new URL(a.href,location.href);
   if(!/^https?:$/.test(url.protocol)||url.origin===location.origin)return;
   e.preventDefault();
