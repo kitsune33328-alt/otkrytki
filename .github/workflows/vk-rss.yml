@@ -1,0 +1,39 @@
+name: VK RSS schedule
+on:
+  push:
+    paths:
+      - '.github/workflows/vk-rss.yml'
+  schedule:
+    - cron: '13 3,8,13,17 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: vk-rss
+  cancel-in-progress: false
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate or update RSS
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            python scripts/update_vk_feed.py
+          else
+            python scripts/update_vk_feed.py --dry-run
+          fi
+      - name: Publish updated feed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! git diff --quiet -- vk-feed.xml; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add vk-feed.xml
+            git commit -m "Publish scheduled VK postcard"
+            git pull --rebase origin main
+            git push
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          fi
