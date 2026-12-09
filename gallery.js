@@ -34,9 +34,10 @@ document.addEventListener('click', async function(e) {
  document.head.append(style);
  const dialog=document.createElement('dialog');
  dialog.className='postcard-preview';dialog.setAttribute('aria-label','Просмотр открытки');
- dialog.innerHTML='<button type="button" class="postcard-preview-close" aria-label="Закрыть">×</button><img alt=""><div class="postcard-preview-actions"><a download>Скачать</a><button type="button">Поделиться</button></div><p role="status" style="text-align:center;font-size:13px"></p>';
+ dialog.innerHTML='<button type="button" class="postcard-preview-close" aria-label="Закрыть">×</button><img alt=""><video controls loop playsinline hidden style="width:100%;max-height:56dvh;object-fit:contain"></video><div class="postcard-preview-actions"><a download>Скачать</a><button type="button">Поделиться</button></div><p role="status" style="text-align:center;font-size:13px"></p>';
  document.body.append(dialog);
  const img=dialog.querySelector('img'),dl=dialog.querySelector('a'),share=dialog.querySelector('.postcard-preview-actions button'),status=dialog.querySelector('p');
+ const video=dialog.querySelector('video');let isVideo=false;
  let previewUrl='';
  const metric=(goal,details={})=>{try{if(location.hostname==='otkrytki-365.ru'&&localStorage.getItem('privacyChoiceV2')==='analytics'&&typeof window.ym==='function')window.ym(114958834,'reachGoal',goal,details);}catch(e){}};
  let cardDetails={};
@@ -45,19 +46,19 @@ document.addEventListener('click', async function(e) {
  dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
  dialog.addEventListener('close',()=>{img.removeAttribute('src');status.textContent=''});
  document.addEventListener('click',e=>{
-  const a=e.target.closest('a.media-open');const source=a?.querySelector('img');
+  const a=e.target.closest('a.media-open');const source=a?.querySelector('img,video');
   if(!source||e.defaultPrevented||typeof dialog.showModal!=='function')return;
   e.preventDefault();const download=a.closest('article')?.querySelector('a[download]');
-  previewUrl=source.currentSrc||source.src;img.src=previewUrl;img.alt=source.alt;
+  isVideo=source.tagName==='VIDEO';previewUrl=isVideo?(source.currentSrc||source.querySelector('source')?.src||a.href):(source.currentSrc||source.src);img.hidden=isVideo;img.style.display=isVideo?'none':'block';video.hidden=!isVideo;img.alt=source.alt||source.getAttribute('aria-label')||'';if(isVideo){video.src=previewUrl;video.play().catch(()=>{});}else img.src=previewUrl;
   dl.href=download?.href||previewUrl;dl.download=download?.getAttribute('download')||'otkrytka.webp';
-  cardDetails={card:source.alt||'',image:new URL(previewUrl,location.href).pathname};status.textContent='';dialog.showModal();metric('card_open',cardDetails);
+  cardDetails={card:source.alt||source.getAttribute('aria-label')||'',image:new URL(previewUrl,location.href).pathname};status.textContent='';dialog.showModal();metric('card_open',cardDetails);
  });
  let prepared=null, generation=0;
  const prepare=async()=>{
   const token=++generation;prepared=null;share.disabled=true;share.textContent='Подготовка…';
   for(const url of [dl.href,previewUrl]){
    try{const res=await fetch(url,{mode:'cors',credentials:'omit'});if(!res.ok)continue;
-    const blob=await res.blob();if(!blob.size||!blob.type.startsWith('image/'))continue;
+    const blob=await res.blob();if(!blob.size)continue;if(isVideo){if(!/^(video\/mp4|application\/octet-stream)/i.test(blob.type))continue;if(token!==generation)return;prepared=new File([blob],'otkrytka.mp4',{type:'video/mp4'});break;}if(!blob.type.startsWith('image/'))continue;
     const ext=({'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif'})[blob.type]||'jpg';
     let file=new File([blob],'otkrytka.'+ext,{type:blob.type});
     if(blob.type!=='image/jpeg'){
@@ -68,7 +69,7 @@ document.addEventListener('click', async function(e) {
   }
   if(token===generation){share.disabled=false;share.textContent='Поделиться';}
  };
- document.addEventListener('click',e=>{if(e.target.closest('a.media-open img')&&dialog.open)prepare()});
+ document.addEventListener('click',e=>{if(e.target.closest('a.media-open')&&dialog.open)prepare()});
  dialog.addEventListener('close',()=>{generation++;prepared=null;});
  const linkButton=document.createElement('button');linkButton.type='button';linkButton.textContent='Поделиться ссылкой';linkButton.hidden=true;share.after(linkButton);
  const shareLink=()=>{
