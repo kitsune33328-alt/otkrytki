@@ -23,7 +23,7 @@ document.addEventListener('click', async function(e) {
     document.body.append(link);link.click();link.remove();
     setTimeout(()=>URL.revokeObjectURL(object),60000);
   } catch(err) {
-    alert('Не удалось скачать файл. Попробуйте открыть сайт в Safari или Chrome и повторить скачивание.');
+    alert('Не удалось скачать файл. Повторите скачивание чуть позже.');
   } finally {delete a.dataset.downloading;a.removeAttribute('aria-busy');}
 },true);
 
@@ -67,10 +67,26 @@ document.addEventListener('click', async function(e) {
  };
  document.addEventListener('click',e=>{if(e.target.closest('a.media-open img')&&dialog.open)prepare()});
  dialog.addEventListener('close',()=>{generation++;prepared=null;});
- share.onclick=()=>{
-  if(prepared&&navigator.share&&(!navigator.canShare||navigator.canShare({files:[prepared]}))){
-   navigator.share({files:[prepared]}).catch(e=>{if(e.name!=='AbortError')status.textContent='Откройте сайт в Safari или скачайте открытку для отправки.';});
-  }else{status.textContent=!prepared?'Не удалось получить файл для отправки. Скачайте открытку.':'Этот браузер не поддерживает отправку файлов. Скачайте открытку.';}
+ const linkButton=document.createElement('button');linkButton.type='button';linkButton.textContent='Поделиться ссылкой';linkButton.hidden=true;share.after(linkButton);
+ const shareLink=()=>{
+  const url=previewUrl;
+  if(navigator.share){navigator.share({title:img.alt||'Открытка',url}).catch(e=>{if(e.name!=='AbortError')showLink(url)});}
+  else showLink(url);
  };
- const polish=document.createElement('style');polish.textContent='.postcard-preview{max-height:calc(100dvh - 32px);border-radius:20px}.postcard-preview img{max-height:65dvh}.postcard-preview .postcard-preview-close{width:36px;height:36px;padding:0;border-radius:50%;font-size:23px;line-height:1}.postcard-preview p:empty{display:none}.postcard-preview button:disabled{opacity:.6}';document.head.append(polish);
+ function showLink(url){
+  if(navigator.clipboard?.writeText){navigator.clipboard.writeText(url).then(()=>{status.textContent='Ссылка на открытку скопирована.'}).catch(()=>manualLink(url));}
+  else manualLink(url);
+ }
+ function manualLink(url){status.textContent='Скопируйте ссылку на открытку: ';const field=document.createElement('input');field.readOnly=true;field.value=url;field.style.width='100%';status.append(field);field.focus();field.select();}
+ linkButton.onclick=shareLink;
+ dialog.addEventListener('close',()=>{linkButton.hidden=true;});
+ function fallback(){status.textContent='Отправка файла недоступна. Можно скачать открытку или поделиться ссылкой.';linkButton.hidden=false;}
+ share.onclick=()=>{
+  try{
+   if(prepared&&navigator.share&&(!navigator.canShare||navigator.canShare({files:[prepared]}))){
+    navigator.share({files:[prepared]}).catch(e=>{if(e.name!=='AbortError')fallback();});
+   }else fallback();
+  }catch(e){fallback();}
+ };
+ const polish=document.createElement('style');polish.textContent='.postcard-preview{max-height:calc(100dvh - 48px);border-radius:20px;overflow:auto}.postcard-preview img{max-height:56dvh}.postcard-preview .postcard-preview-close{width:36px;height:36px;padding:0;border-radius:50%;font-size:23px;line-height:1}.postcard-preview p:empty{display:none}.postcard-preview button:disabled{opacity:.6}';document.head.append(polish);
 })();
