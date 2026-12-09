@@ -18,6 +18,10 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 SITE = 'https://otkrytki-365.ru/'
 BUCKET = '/otkrytki-kazhdiy-den-media/'
 MONTHS = 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split()
+WEEKDAYS = (
+    'понедельник', 'вторник', 'сред[ауы]', 'четверг', 'пятниц[ауые]',
+    'суббот[ауые]', 'воскресень[еяю]',
+)
 FORMATS = {'JPEG': '.jpg', 'PNG': '.png', 'GIF': '.gif', 'WEBP': '.png'}
 DATED = re.compile(r'\b(\d{1,2}) (' + '|'.join(MONTHS) + r')\b')
 ALIASES = {
@@ -53,6 +57,7 @@ class Card:
     title: str
     category: str
     holiday: tuple | None
+    weekday: int | None = None
 
 
 def normalize(text):
@@ -121,7 +126,11 @@ class Articles(HTMLParser):
         elif re.match(r'^(?:ностальги|открытка · (?:авторский сюжет|поздравление|новый вариант))', name):
             category = 'unverified'
         category, holiday, reviewed_title = REVIEWED.get(asset_id, (category, holiday, None))
-        self.cards.setdefault(asset_id, Card(asset_id, self.url, reviewed_title or self.title, category, holiday))
+        weekdays = [day for day, word in enumerate(WEEKDAYS) if re.search(r'\b' + word + r'\b', name)]
+        if len(weekdays) > 1 and not holiday:
+            category = 'unverified'
+        weekday = weekdays[0] if len(weekdays) == 1 and not holiday else None
+        self.cards.setdefault(asset_id, Card(asset_id, self.url, reviewed_title or self.title, category, holiday, weekday))
         self.url = None
 
 
@@ -186,6 +195,8 @@ def preferences(card, kind, day, occasion=''):
         return 0 if kind == 'holiday' and card.holiday == (day.month, day.day) else None
     if card.category in ('holiday', 'unverified'):
         return None
+    if card.weekday is not None:
+        return 0 if kind == 'day' and card.weekday == day.weekday() else None
     if card.category == kind:
         return 1
     if card.category in ('general', 'day'):
@@ -281,6 +292,9 @@ class Publisher:
                 month, number = card.holiday
                 print(f'CATALOG DATE MISMATCH: sent {day.isoformat()}, '
                       f'expected {number:02d}.{month:02d}, {card.title}', flush=True)
+            elif card.weekday is not None and card.weekday != day.weekday():
+                mismatches += 1
+                print(f'CATALOG WEEKDAY MISMATCH: sent {day.isoformat()}, {card.title}', flush=True)
         print(f'CATALOG DATE AUDIT: {checked}/{len(sent)} identified, {mismatches} wrong dates', flush=True)
 
     def refresh(self):
