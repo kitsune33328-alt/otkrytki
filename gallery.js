@@ -7,7 +7,7 @@ document.addEventListener('click', async function(e) {
   if(!a || e.defaultPrevented) return;
   if(a.dataset.downloading){e.preventDefault();return;}
   const url=new URL(a.href,location.href);
-  if(!/^https?:$/.test(url.protocol)||url.origin===location.origin|| (url.hostname==='storage.yandexcloud.net' && url.pathname.startsWith('/otkrytki-kazhdiy-den-media/downloads/') && !/\.mp4$/i.test(url.pathname)))return;
+  if(!/^https?:$/.test(url.protocol)||url.origin===location.origin)return;
   e.preventDefault();
   a.dataset.downloading='1';
   a.setAttribute('aria-busy','true');
