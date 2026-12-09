@@ -26,3 +26,38 @@ document.addEventListener('click', async function(e) {
     alert('Не удалось скачать файл. Попробуйте открыть сайт в Safari или Chrome и повторить скачивание.');
   } finally {delete a.dataset.downloading;a.removeAttribute('aria-busy');}
 },true);
+
+/* In-page postcard preview; retain existing download destinations. */
+(()=>{
+ const style=document.createElement('style');
+ style.textContent='.postcard-preview{border:0;border-radius:18px;background:#fffaf7;color:#49353d;padding:14px;width:min(94vw,720px);max-height:94vh;box-sizing:border-box;overflow:auto}.postcard-preview::backdrop{background:#20151bd9}.postcard-preview img{display:block;width:auto;max-width:100%;max-height:72vh;object-fit:contain;margin:auto}.postcard-preview-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:12px}.postcard-preview button,.postcard-preview a{font:inherit;border:0;border-radius:12px;padding:10px 15px;background:#8d596b;color:white;cursor:pointer;text-decoration:none}.postcard-preview-close{display:block;margin:0 0 8px auto}';
+ document.head.append(style);
+ const dialog=document.createElement('dialog');
+ dialog.className='postcard-preview';dialog.setAttribute('aria-label','Просмотр открытки');
+ dialog.innerHTML='<button type="button" class="postcard-preview-close" aria-label="Закрыть">×</button><img alt=""><div class="postcard-preview-actions"><a download>Скачать</a><button type="button">Поделиться</button></div><p role="status" style="text-align:center;font-size:13px"></p>';
+ document.body.append(dialog);
+ const img=dialog.querySelector('img'),dl=dialog.querySelector('a'),share=dialog.querySelector('.postcard-preview-actions button'),status=dialog.querySelector('p');
+ let previewUrl='';
+ dialog.querySelector('.postcard-preview-close').onclick=()=>dialog.close();
+ dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
+ dialog.addEventListener('close',()=>{img.removeAttribute('src');status.textContent=''});
+ document.addEventListener('click',e=>{
+  const a=e.target.closest('a.media-open');const source=a?.querySelector('img');
+  if(!source||e.defaultPrevented||typeof dialog.showModal!=='function')return;
+  e.preventDefault();const download=a.closest('article')?.querySelector('a[download]');
+  previewUrl=source.currentSrc||source.src;img.src=previewUrl;img.alt=source.alt;
+  dl.href=download?.href||previewUrl;dl.download=download?.getAttribute('download')||'otkrytka.webp';
+  status.textContent='';dialog.showModal();
+ });
+ share.onclick=async()=>{
+  if(!navigator.share){status.textContent='На этом устройстве используйте кнопку «Скачать». ';return;}
+  share.disabled=true;status.textContent='';
+  try{
+   const res=await fetch(dl.href,{mode:'cors',credentials:'omit'});if(!res.ok)throw Error('HTTP');
+   const blob=await res.blob();const file=new File([blob],dl.download,{type:blob.type});
+   if(!navigator.canShare?.({files:[file]}))throw Error('Unsupported');
+   await navigator.share({files:[file]});
+  }catch(e){if(e.name!=='AbortError')status.textContent='Не удалось поделиться напрямую. Скачайте открытку и отправьте её из галереи телефона.';}
+  finally{share.disabled=false;}
+ };
+})();
