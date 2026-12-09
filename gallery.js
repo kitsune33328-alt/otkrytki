@@ -49,15 +49,25 @@ document.addEventListener('click', async function(e) {
   dl.href=download?.href||previewUrl;dl.download=download?.getAttribute('download')||'otkrytka.webp';
   status.textContent='';dialog.showModal();
  });
- share.onclick=async()=>{
-  if(!navigator.share){status.textContent='На этом устройстве используйте кнопку «Скачать». ';return;}
-  share.disabled=true;status.textContent='';
-  try{
-   const res=await fetch(dl.href,{mode:'cors',credentials:'omit'});if(!res.ok)throw Error('HTTP');
-   const blob=await res.blob();const file=new File([blob],dl.download,{type:blob.type});
-   if(!navigator.canShare?.({files:[file]}))throw Error('Unsupported');
-   await navigator.share({files:[file]});
-  }catch(e){if(e.name!=='AbortError')status.textContent='Не удалось поделиться напрямую. Скачайте открытку и отправьте её из галереи телефона.';}
-  finally{share.disabled=false;}
+ let prepared=null, generation=0;
+ const prepare=async()=>{
+  const token=++generation;prepared=null;share.disabled=true;share.textContent='Подготовка…';
+  for(const url of [dl.href,previewUrl]){
+   try{const res=await fetch(url,{mode:'cors',credentials:'omit'});if(!res.ok)continue;
+    const blob=await res.blob();if(!blob.size||!blob.type.startsWith('image/'))continue;
+    const ext=({'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif'})[blob.type]||'jpg';
+    const file=new File([blob],'otkrytka.'+ext,{type:blob.type});
+    if(token!==generation)return;prepared=file;break;
+   }catch(e){}
+  }
+  if(token===generation){share.disabled=false;share.textContent='Поделиться';}
  };
+ document.addEventListener('click',e=>{if(e.target.closest('a.media-open img')&&dialog.open)prepare()});
+ dialog.addEventListener('close',()=>{generation++;prepared=null;});
+ share.onclick=()=>{
+  if(prepared&&navigator.share&&navigator.canShare?.({files:[prepared]})){
+   navigator.share({files:[prepared]}).catch(e=>{if(e.name!=='AbortError')status.textContent='Откройте сайт в Safari или скачайте открытку для отправки.';});
+  }else{status.textContent='Для отправки картинки откройте сайт в Safari или скачайте открытку.';}
+ };
+ const polish=document.createElement('style');polish.textContent='.postcard-preview{max-height:calc(100dvh - 32px);border-radius:20px}.postcard-preview img{max-height:65dvh}.postcard-preview .postcard-preview-close{width:36px;height:36px;padding:0;border-radius:50%;font-size:23px;line-height:1}.postcard-preview p:empty{display:none}.postcard-preview button:disabled{opacity:.6}';document.head.append(polish);
 })();
