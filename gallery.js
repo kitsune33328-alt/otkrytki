@@ -93,5 +93,10 @@ document.addEventListener('click', async function(e) {
    }else fallback();
   }catch(e){fallback();}
  };
+ document.querySelectorAll('.live-card').forEach(card=>{
+ const a=card.querySelector('a.media-open'),download=card.querySelector('a[download]');if(!a||!download)return;
+ const b=document.createElement('button');b.type='button';b.textContent='Поделиться';b.style.cssText='display:block;width:100%;margin-top:8px;padding:10px;border:1px solid #8d596b;border-radius:12px;background:#fff;color:#8d596b;font:inherit;cursor:pointer';
+ download.after(b);b.onclick=()=>{a.click();};
+ });
  const polish=document.createElement('style');polish.textContent='.postcard-preview{max-height:calc(100dvh - 48px);border-radius:20px;overflow:auto}.postcard-preview img{max-height:56dvh}.postcard-preview .postcard-preview-close{width:36px;height:36px;padding:0;border-radius:50%;font-size:23px;line-height:1}.postcard-preview p:empty{display:none}.postcard-preview button:disabled{opacity:.6}';document.head.append(polish);
 })();
