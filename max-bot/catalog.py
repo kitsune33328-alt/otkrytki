@@ -19,10 +19,30 @@ SITE = 'https://otkrytki-365.ru/'
 BUCKET = '/otkrytki-kazhdiy-den-media/'
 MONTHS = 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split()
 FORMATS = {'JPEG': '.jpg', 'PNG': '.png', 'GIF': '.gif', 'WEBP': '.png'}
-DATED = re.compile(r'^(\d{1,2}) (' + '|'.join(MONTHS) + r')\b')
+DATED = re.compile(r'\b(\d{1,2}) (' + '|'.join(MONTHS) + r')\b')
 ALIASES = {
     'героев отечества': (12, 9), 'конституции': (12, 12),
     'святителя николая': (12, 19), 'энергетика': (12, 22),
+    'день спасателя': (12, 27), 'днем спасателя': (12, 27),
+    'новым годом': (1, 1), 'рождеством христовым': (1, 7),
+    'защитника отечества': (2, 23), 'днем победы': (5, 9),
+    'международным женским днем': (3, 8), 'днем россии': (6, 12),
+}
+
+
+# The printed greeting on these site assets differs from the search title.
+REVIEWED = {
+    '3e2b1d14a9e747879689b00a': ('holiday', (12, 19), 'День святителя Николая'),
+    '2de864df42a96a5a040a7df1': ('holiday', (12, 12), 'День Конституции России'),
+    '7f2bb4cdb57e48abe7ec36a5': ('general', None, None),
+    '1b3489178a02cbee7df2a5d2': ('general', None, None),
+    'b60be0bc26e7f2ddac8434ae': ('general', None, None),
+    'ea7436413b9ac82104592785': ('general', None, None),
+    '0b4a11cd9afa5285e9b2d249': ('morning', None, None),
+    '782e1ab14beb510e5b73d47a': ('morning', None, None),
+    '60982ca94b6aacdbe62027ba': ('morning', None, None),
+    '768515343abc67c6a97c73ae': ('morning', None, None),
+    '5c772488fd9d201504185df1': ('birthday', None, None),
 }
 
 
@@ -73,7 +93,7 @@ class Articles(HTMLParser):
         if tag != 'article' or not self.url or not self.title:
             return
         name = normalize(self.title)
-        dated = DATED.match(name)
+        dated = DATED.search(name)
         holiday = None
         if dated:
             month = MONTHS.index(dated[2]) + 1
@@ -81,14 +101,12 @@ class Articles(HTMLParser):
                 holiday = (month, date(2000, month, int(dated[1])).day)
             except ValueError:
                 return
-        for alias, when in ALIASES.items():
-            if alias in name:
-                holiday = when
-                break
+        if holiday is None:
+            holiday = next((when for alias, when in ALIASES.items() if alias in name), None)
         category = 'general'
         for kind, pattern in (
             ('birthday', r'рождени|юбиле'),
-            ('holiday', r'праздни|^с днем |рождеств|новым годом'),
+            ('holiday', r'праздни|\bс днем |рождеств|нов[ыо][мг] ?год|маслениц|пасх|день (?:матери|семьи|учителя|знаний)'),
             ('night', r'ноч[иь]|снов|сны'),
             ('evening', r'вечер'),
             ('morning', r'утр[оаеи]|рассвет|утренн'),
@@ -97,10 +115,13 @@ class Articles(HTMLParser):
             if re.search(pattern, name):
                 category = kind
                 break
+        asset_id = self.asset or Path(urlsplit(self.url).path).stem
         if holiday:
             category = 'holiday'
-        asset_id = self.asset or Path(urlsplit(self.url).path).stem
-        self.cards.setdefault(asset_id, Card(asset_id, self.url, self.title, category, holiday))
+        elif re.match(r'^(?:ностальги|открытка · (?:авторский сюжет|поздравление|новый вариант))', name):
+            category = 'unverified'
+        category, holiday, reviewed_title = REVIEWED.get(asset_id, (category, holiday, None))
+        self.cards.setdefault(asset_id, Card(asset_id, self.url, reviewed_title or self.title, category, holiday))
         self.url = None
 
 
@@ -163,13 +184,7 @@ def media(card, folder):
 def preferences(card, kind, day, occasion=''):
     if card.holiday:
         return 0 if kind == 'holiday' and card.holiday == (day.month, day.day) else None
-    if card.category == 'holiday':
-        title = normalize(card.title)
-        holiday = normalize(occasion)
-        if kind == 'holiday' and holiday and holiday in title:
-            return 1
-        if kind == 'holiday' and 'с праздником ·' in title:
-            return 2
+    if card.category in ('holiday', 'unverified'):
         return None
     if card.category == kind:
         return 1
@@ -247,6 +262,27 @@ class Publisher:
                        ('tomorrow_complete_' + day.isoformat(),))
             self.bot.set_setting(db, 'site_catalog_version', '1')
 
+    def audit_dates(self, db):
+        cards = {card.asset_id: card for card in self.cards}
+        sent = db.execute("""
+            SELECT c.day,c.asset_id FROM catalog_cards c JOIN jobs j USING(day,slot)
+              WHERE j.status='sent' ORDER BY c.day,c.slot
+        """).fetchall()
+        checked = 0
+        mismatches = 0
+        for row in sent:
+            card = cards.get(row['asset_id'])
+            if card is None:
+                continue
+            checked += 1
+            day = date.fromisoformat(row['day'])
+            if card.holiday and card.holiday != (day.month, day.day):
+                mismatches += 1
+                month, number = card.holiday
+                print(f'CATALOG DATE MISMATCH: sent {day.isoformat()}, '
+                      f'expected {number:02d}.{month:02d}, {card.title}', flush=True)
+        print(f'CATALOG DATE AUDIT: {checked}/{len(sent)} identified, {mismatches} wrong dates', flush=True)
+
     def refresh(self):
         if time.monotonic() < self.refresh_at:
             return
@@ -287,9 +323,11 @@ class Publisher:
         _, kind, head, variant, occasion = rows[slot]
         known = db.execute('SELECT asset_id FROM catalog_cards WHERE day=? AND slot=?',
                            (job['day'], slot)).fetchone()
-        if known and job['image'] and Path(job['image']).is_file():
-            if sha256(Path(job['image']).read_bytes()).hexdigest() == job['digest']:
-                return job
+        assigned = next((card for card in self.cards if known and card.asset_id == known['asset_id']), None)
+        if assigned and preferences(assigned, kind, day, occasion) is not None:
+            if job['image'] and Path(job['image']).is_file():
+                if sha256(Path(job['image']).read_bytes()).hexdigest() == job['digest']:
+                    return job
         with db:
             db.execute('DELETE FROM catalog_cards WHERE day=? AND slot=?', (job['day'], slot))
         used = {row[0] for row in db.execute('SELECT asset_id FROM catalog_cards')}
@@ -362,6 +400,9 @@ class Publisher:
 
             self.bot.publish(Path(job['image']), job['caption'], token, before_send=before_send)
             self.bot.update_job(db, job, 'sent')
+            asset = db.execute('SELECT asset_id FROM catalog_cards WHERE day=? AND slot=?',
+                               (job['day'], job['slot'])).fetchone()
+            print(f'CATALOG SENT {day.isoformat()} slot={job["slot"] + 1} asset={asset[0]}', flush=True)
         except self.bot.UncertainSend:
             self.bot.update_job(db, job, 'uncertain')
             print('MAX не подтвердил отправку. Повтор отключён.', flush=True)
