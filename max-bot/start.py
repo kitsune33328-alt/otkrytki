@@ -40,6 +40,7 @@ publisher = catalog.Publisher(max_bot, cards, state / 'cards')
 publisher.install()
 with closing(max_bot.state_db(database)) as db:
     publisher.migrate(db, max_bot.datetime.now(max_bot.MOSCOW).date())
+    publisher.audit_dates(db)
     print(max_bot.command(db, 'статус', True), flush=True)
 
 os.environ.pop('MAX_STATE_SEED', None)
