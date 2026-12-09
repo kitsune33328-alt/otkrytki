@@ -1,0 +1,47 @@
+name: Audit postcard watermarks
+on:
+  push:
+    paths:
+      - '.github/workflows/watermark-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y tesseract-ocr tesseract-ocr-rus
+      - run: pip install pillow requests
+      - name: Scan unique images
+        run: |
+          python - <<'PY'
+          import re,io,requests,subprocess,concurrent.futures, tempfile, pathlib
+          from PIL import Image,ImageOps
+          urls={}
+          for p in pathlib.Path('.').glob('*.html'):
+              for tag in re.findall(r'<img\b[^>]*>',p.read_text()):
+                  m=re.search(r'\bsrc="(https://[^"]+)"',tag)
+                  if not m:continue
+                  u=m[1]
+                  if '/otkrytki-kazhdiy-den-media/' not in u:continue
+                  a=re.search(r'\balt="([^"]*)"',tag)
+                  urls.setdefault(u,a[1] if a else '')
+          def scan(pair):
+              u,a=pair
+              try:
+                  r=requests.get(u,timeout=30);r.raise_for_status()
+                  im=Image.open(io.BytesIO(r.content)).convert('RGB')
+                  crop=im.crop((0,int(im.height*.70),im.width,im.height))
+                  crop=ImageOps.autocontrast(ImageOps.grayscale(crop));crop=crop.resize((max(1400,crop.width),int(crop.height*max(1400,crop.width)/crop.width)))
+                  buf=io.BytesIO();crop.save(buf,'PNG')
+                  t=subprocess.run(['tesseract','stdin','stdout','-l','rus+eng','--psm','11'],input=buf.getvalue(),capture_output=True,timeout=30).stdout.decode(errors='replace')
+                  norm=re.sub(r'[^a-zа-я0-9]','',t.lower())
+                  result='DOMAIN' if 'otkrytki365ru' in norm else 'OLD' if 'открыткинакаждыйдень' in norm else 'UNCERTAIN'
+                  return result,u.split('/')[-1],a,t.strip().replace('\n',' ')[:200]
+              except Exception as e:return 'ERROR',u.split('/')[-1],a,type(e).__name__
+          from collections import Counter
+          with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex: results=list(ex.map(scan,urls.items()))
+          for x in results:print('|'.join(x))
+          print('SUMMARY',dict(Counter(x[0] for x in results)),'TOTAL',len(results))
+          PY
