@@ -38,6 +38,9 @@ document.addEventListener('click', async function(e) {
  document.body.append(dialog);
  const img=dialog.querySelector('img'),dl=dialog.querySelector('a'),share=dialog.querySelector('.postcard-preview-actions button'),status=dialog.querySelector('p');
  let previewUrl='';
+ const metric=(goal,details={})=>{try{if(location.hostname==='otkrytki-365.ru'&&localStorage.getItem('privacyChoiceV2')==='analytics'&&typeof window.ym==='function')window.ym(114958834,'reachGoal',goal,details);}catch(e){}};
+ let cardDetails={};
+
  dialog.querySelector('.postcard-preview-close').onclick=()=>dialog.close();
  dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
  dialog.addEventListener('close',()=>{img.removeAttribute('src');status.textContent=''});
@@ -47,7 +50,7 @@ document.addEventListener('click', async function(e) {
   e.preventDefault();const download=a.closest('article')?.querySelector('a[download]');
   previewUrl=source.currentSrc||source.src;img.src=previewUrl;img.alt=source.alt;
   dl.href=download?.href||previewUrl;dl.download=download?.getAttribute('download')||'otkrytka.webp';
-  status.textContent='';dialog.showModal();
+  cardDetails={card:source.alt||'',image:new URL(previewUrl,location.href).pathname};status.textContent='';dialog.showModal();metric('card_open',cardDetails);
  });
  let prepared=null, generation=0;
  const prepare=async()=>{
@@ -78,13 +81,14 @@ document.addEventListener('click', async function(e) {
   else manualLink(url);
  }
  function manualLink(url){status.textContent='Скопируйте ссылку на открытку: ';const field=document.createElement('input');field.readOnly=true;field.value=url;field.style.width='100%';status.append(field);field.focus();field.select();}
- linkButton.onclick=shareLink;
+ linkButton.onclick=()=>{metric('card_share_link_click',cardDetails);shareLink();};
  dialog.addEventListener('close',()=>{linkButton.hidden=true;});
  function fallback(){status.textContent='Отправка файла недоступна. Можно скачать открытку или поделиться ссылкой.';linkButton.hidden=false;}
  share.onclick=()=>{
+  const details={...cardDetails};metric('card_share_click',details);
   try{
    if(prepared&&navigator.share&&(!navigator.canShare||navigator.canShare({files:[prepared]}))){
-    navigator.share({files:[prepared]}).catch(e=>{if(e.name!=='AbortError')fallback();});
+    navigator.share({files:[prepared]}).then(()=>metric('card_share_success',details)).catch(e=>{if(e.name!=='AbortError')fallback();});
    }else fallback();
   }catch(e){fallback();}
  };
