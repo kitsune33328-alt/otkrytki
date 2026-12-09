@@ -56,7 +56,10 @@ document.addEventListener('click', async function(e) {
    try{const res=await fetch(url,{mode:'cors',credentials:'omit'});if(!res.ok)continue;
     const blob=await res.blob();if(!blob.size||!blob.type.startsWith('image/'))continue;
     const ext=({'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif'})[blob.type]||'jpg';
-    const file=new File([blob],'otkrytka.'+ext,{type:blob.type});
+    let file=new File([blob],'otkrytka.'+ext,{type:blob.type});
+    if(blob.type!=='image/jpeg'){
+     try{const bitmap=await createImageBitmap(blob);const canvas=document.createElement('canvas');canvas.width=bitmap.width;canvas.height=bitmap.height;const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0);bitmap.close();const jpeg=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.95));if(jpeg)file=new File([jpeg],'otkrytka.jpg',{type:'image/jpeg'});}catch(e){}
+    }
     if(token!==generation)return;prepared=file;break;
    }catch(e){}
   }
@@ -65,9 +68,9 @@ document.addEventListener('click', async function(e) {
  document.addEventListener('click',e=>{if(e.target.closest('a.media-open img')&&dialog.open)prepare()});
  dialog.addEventListener('close',()=>{generation++;prepared=null;});
  share.onclick=()=>{
-  if(prepared&&navigator.share&&navigator.canShare?.({files:[prepared]})){
+  if(prepared&&navigator.share&&(!navigator.canShare||navigator.canShare({files:[prepared]}))){
    navigator.share({files:[prepared]}).catch(e=>{if(e.name!=='AbortError')status.textContent='Откройте сайт в Safari или скачайте открытку для отправки.';});
-  }else{status.textContent='Для отправки картинки откройте сайт в Safari или скачайте открытку.';}
+  }else{status.textContent=!prepared?'Не удалось получить файл для отправки. Скачайте открытку.':'Этот браузер не поддерживает отправку файлов. Скачайте открытку.';}
  };
  const polish=document.createElement('style');polish.textContent='.postcard-preview{max-height:calc(100dvh - 32px);border-radius:20px}.postcard-preview img{max-height:65dvh}.postcard-preview .postcard-preview-close{width:36px;height:36px;padding:0;border-radius:50%;font-size:23px;line-height:1}.postcard-preview p:empty{display:none}.postcard-preview button:disabled{opacity:.6}';document.head.append(polish);
 })();
