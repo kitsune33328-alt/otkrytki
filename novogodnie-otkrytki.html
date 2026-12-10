@@ -86,4 +86,15 @@ footer{border-top:1px solid #ebdfda}
 <section class="seo-bottom" aria-labelledby="seo-title"><h2 id="seo-title">Новогодние открытки бесплатно</h2><p>Выберите и скачайте бесплатную открытку «С Новым годом 2027!» для близких, друзей или коллег. Здесь есть зимние сюжеты, открытки с Дедом Морозом и Снегурочкой и картинки к году Козы.</p><p>В отдельной подборке «С наступающим Новым годом 2027» можно бесплатно скачать красивые открытки и отправить пожелания родным, друзьям и коллегам ещё до праздника.</p></section>
 <p style="margin:20px 0;line-height:1.6" aria-label="Полезные разделы"><a href="novogodnie-otkrytki.html">Новогодние открытки 2027</a> · <a href="novogodnie-otkrytki.html#upcoming">Открытки с наступающим Новым годом</a> · <a href="constructor.html">Создать открытку со своим фото онлайн бесплатно</a></p></main>
 <footer><a href="pozdravleniya-s-novym-godom.html">Поздравления с Новым годом своими словами</a> · <a href="otkrytki-s-prazdnikami.html">Другие открытки к праздникам</a></footer>
+<style>
+#ny-preview{border:0;border-radius:16px;padding:12px;max-width:94vw;max-height:94dvh;background:#fffaf7;color:#49353d}#ny-preview::backdrop{background:#21151ccc}#ny-preview img{display:block;max-width:85vw;max-height:70dvh;object-fit:contain;margin:auto}#ny-preview button{padding:10px 16px;margin:6px;border:0;border-radius:10px;cursor:pointer}#ny-status{font-size:13px}
+</style>
+<dialog id="ny-preview"><button type="button" id="ny-close" aria-label="Закрыть">✕</button><img alt=""><button type="button" id="ny-save">Скачать открытку</button><p id="ny-status" role="status"></p></dialog>
+<script>
+(()=>{const d=document.getElementById('ny-preview'),im=d.querySelector('img'),status=document.getElementById('ny-status');let current='';
+async function save(url,button){const old=button.textContent;button.textContent='Скачиваем…';try{const response=await fetch(url,{mode:'cors'});if(!response.ok)throw Error('HTTP '+response.status);const blob=await response.blob();if(!blob.type.startsWith('image/'))throw Error('Not image');const local=URL.createObjectURL(blob);const a=document.createElement('a');a.href=local;a.download=new URL(url).pathname.split('/').pop();document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(local),60000);}catch(e){if(!d.open){current=url;im.src=url;im.alt='Новогодняя открытка';d.showModal();}status.textContent='Не удалось скачать автоматически. Нажмите и удерживайте изображение, чтобы сохранить его.';}finally{button.textContent=old;}}
+document.querySelectorAll('.ny-card').forEach(card=>{const preview=card.querySelector('a:has(img)'),download=card.querySelector('a[download]');if(preview)preview.addEventListener('click',e=>{e.preventDefault();current=preview.href;im.src=current;im.alt=preview.querySelector('img').alt;status.textContent='';d.showModal();});if(download)download.addEventListener('click',e=>{e.preventDefault();save(download.href,download);});});
+document.getElementById('ny-close').onclick=()=>d.close();document.getElementById('ny-save').onclick=e=>save(current,e.currentTarget);d.addEventListener('click',e=>{if(e.target===d)d.close();});
+})();
+</script>
 </body></html>
