@@ -6,7 +6,7 @@
 <description>Авторские открытки и душевные пожелания</description>
 <language>ru</language>
 <atom:link href="https://otkrytki-365.ru/vk-feed.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Fri, 11 Dec 2026 14:55:02 GMT</lastBuildDate>
+<lastBuildDate>Fri, 11 Dec 2026 18:30:27 GMT</lastBuildDate>
 <!-- vk-slot:2026-12-09-16 -->
 <!-- vk-slot:2026-12-09-20 -->
 <!-- vk-slot:2026-12-10-6 -->
@@ -16,6 +16,17 @@
 <!-- vk-slot:2026-12-11-6 -->
 <!-- vk-slot:2026-12-11-11 -->
 <!-- vk-slot:2026-12-11-16 -->
+<!-- vk-slot:2026-12-11-20 -->
+<item>
+<title>Открытка — Добрый вечер!</title>
+<link>https://otkrytki-365.ru/dobry-vecher.html</link>
+<guid isPermaLink="false">otkrytki365-vk-fd235192-42e2-4d29-8efc-b0c02d35fb0f</guid>
+<pubDate>Fri, 11 Dec 2026 18:30:27 GMT</pubDate>
+<description><![CDATA[Пусть вечер будет спокойным, уютным и добрым. 🌙 Больше открыток бесплатно на otkrytki-365.ru.<br/><img src="https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/postcards/fd235192-42e2-4d29-8efc-b0c02d35fb0f.jpg" alt="Открытка — Добрый вечер!"/>]]></description>
+<content:encoded><![CDATA[<p>Пусть вечер будет спокойным, уютным и добрым. 🌙 Больше открыток бесплатно на otkrytki-365.ru.</p><p><img src="https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/postcards/fd235192-42e2-4d29-8efc-b0c02d35fb0f.jpg" alt="Открытка — Добрый вечер!"/></p>]]></content:encoded>
+<media:content url="https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/postcards/fd235192-42e2-4d29-8efc-b0c02d35fb0f.jpg" type="image/jpeg" medium="image"/>
+<media:thumbnail url="https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/postcards/fd235192-42e2-4d29-8efc-b0c02d35fb0f.jpg"/>
+</item>
 <item>
 <title>Тёплые пожелания</title>
 <link>https://otkrytki-365.ru/otkrytki-dlya-blizkih.html</link>
