@@ -6,7 +6,7 @@
 <description>Авторские открытки и душевные пожелания</description>
 <language>ru</language>
 <atom:link href="https://otkrytki-365.ru/vk-feed.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Fri, 11 Dec 2026 04:47:20 GMT</lastBuildDate>
+<lastBuildDate>Fri, 11 Dec 2026 09:56:26 GMT</lastBuildDate>
 <!-- vk-slot:2026-12-09-16 -->
 <!-- vk-slot:2026-12-09-20 -->
 <!-- vk-slot:2026-12-10-6 -->
@@ -14,6 +14,17 @@
 <!-- vk-slot:2026-12-10-16 -->
 <!-- vk-slot:2026-12-10-20 -->
 <!-- vk-slot:2026-12-11-6 -->
+<!-- vk-slot:2026-12-11-11 -->
+<item>
+<title>Открытка — С днём рождения</title>
+<link>https://otkrytki-365.ru/den-rozhdeniya.html</link>
+<guid isPermaLink="false">otkrytki365-vk-2a8ec632-8a21-41f8-b06b-e7d7d6b16419</guid>
+<pubDate>Fri, 11 Dec 2026 09:56:26 GMT</pubDate>
+<description><![CDATA[Пусть сбываются мечты, а каждый день дарит счастье! ❤️ Больше открыток бесплатно на otkrytki-365.ru.<br/><img src="https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/postcards/2a8ec632-8a21-41f8-b06b-e7d7d6b16419.jpg" alt="Открытка — С днём рождения · Яркая праздничная композиция"/>]]></description>
+<content:encoded><![CDATA[<p>Пусть сбываются мечты, а каждый день дарит счастье! ❤️ Больше открыток бесплатно на otkrytki-365.ru.</p><p><img src="https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/postcards/2a8ec632-8a21-41f8-b06b-e7d7d6b16419.jpg" alt="Открытка — С днём рождения · Яркая праздничная композиция"/></p>]]></content:encoded>
+<media:content url="https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/postcards/2a8ec632-8a21-41f8-b06b-e7d7d6b16419.jpg" type="image/jpeg" medium="image"/>
+<media:thumbnail url="https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/postcards/2a8ec632-8a21-41f8-b06b-e7d7d6b16419.jpg"/>
+</item>
 <item>
 <title>Открытка — Доброе утро!</title>
 <link>https://otkrytki-365.ru/dobroe-utro.html</link>
