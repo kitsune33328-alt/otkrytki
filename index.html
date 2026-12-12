@@ -306,7 +306,9 @@ header{padding-block:9px}header a:first-child{font-size:20px}main{padding-top:5p
 <meta property="og:image:alt" content="Открытка — Доброе утро · Альпийское шале">
 <style>/* Wider mobile postcards: two columns, nearly edge to edge */
 @media(max-width:760px){
-  #imagePanel>.grid{margin-inline:-8px;column-gap:5px!important;row-gap:10px!important;}
+  #imagePanel>.grid{margin-inline:-10px;column-gap:4px!important;row-gap:4px!important;}
+  /* Use the image's own proportions once loaded; no blank letterbox space or cropping. */
+  #imagePanel>.grid>article>a.media-open>img{aspect-ratio:auto 3/4!important;width:100%!important;height:auto!important;object-fit:contain!important;}
 }
 </style><style>/* Image-only gallery: keep download controls on the image tile. */
 #imagePanel>.grid>article:has(>a.media-open){
