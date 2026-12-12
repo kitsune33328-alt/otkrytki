@@ -1,0 +1,62 @@
+name: Copy December 12 postcards to Object Storage
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-postcards-dec12.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install boto3
+      - name: Copy and verify the watermarked image files
+        run: |
+          python - <<'PY'
+          from concurrent.futures import ThreadPoolExecutor
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+
+          import boto3
+
+          host = 'https://storage.yandexcloud.net'
+          bucket = 'otkrytki-kazhdiy-den-media'
+          storage = boto3.client('s3', endpoint_url=host, region_name='ru-central1')
+          originals = sorted(p for p in Path('images').glob('dec12-*.webp')
+                             if not p.stem.endswith('-preview'))
+          assert len(originals) == 23, f'Expected 23 postcards, found {len(originals)}'
+
+          def copy(source, key, attachment=False):
+              data = source.read_bytes()
+              assert data[:4] == b'RIFF' and data[8:12] == b'WEBP', source.name
+              options = dict(Bucket=bucket, Key=key, Body=data, ContentType='image/webp',
+                             CacheControl='public,max-age=31536000,immutable')
+              if attachment:
+                  options['ContentDisposition'] = f'attachment; filename="otkrytka-{source.name}"'
+              storage.put_object(**options)
+              url = f'{host}/{bucket}/{key}'
+              with urlopen(Request(url, method='HEAD'), timeout=20) as result:
+                  assert result.headers.get('Content-Type') == 'image/webp', key
+                  assert int(result.headers['Content-Length']) == len(data), key
+                  if attachment:
+                      assert result.headers['Content-Disposition'].startswith('attachment;'), key
+
+          def publish(source):
+              preview = source.with_name(source.stem + '-preview.webp')
+              copy(source, f'postcards/{source.name}')
+              copy(preview, f'images/{preview.name}')
+              copy(source, f'downloads/{source.name}', attachment=True)
+
+          with ThreadPoolExecutor(max_workers=6) as pool:
+              list(pool.map(publish, originals))
+          print(f'Verified {len(originals)} watermarked originals, previews and downloads.')
+          PY
