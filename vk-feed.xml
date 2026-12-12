@@ -6,7 +6,7 @@
 <description>Авторские открытки и душевные пожелания</description>
 <language>ru</language>
 <atom:link href="https://otkrytki-365.ru/vk-feed.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Fri, 11 Dec 2026 18:30:27 GMT</lastBuildDate>
+<lastBuildDate>Sat, 12 Dec 2026 04:39:36 GMT</lastBuildDate>
 <!-- vk-slot:2026-12-09-16 -->
 <!-- vk-slot:2026-12-09-20 -->
 <!-- vk-slot:2026-12-10-6 -->
@@ -17,6 +17,17 @@
 <!-- vk-slot:2026-12-11-11 -->
 <!-- vk-slot:2026-12-11-16 -->
 <!-- vk-slot:2026-12-11-20 -->
+<!-- vk-slot:2026-12-12-6 -->
+<item>
+<title>Открытка — Доброе утро</title>
+<link>https://otkrytki-365.ru/dobroe-utro.html</link>
+<guid isPermaLink="false">otkrytki365-vk-05609fb7-be0a-4d49-a0f8-3d8d6b75a97e</guid>
+<pubDate>Sat, 12 Dec 2026 04:39:36 GMT</pubDate>
+<description><![CDATA[Пусть утро принесёт радость, уют и улыбки! ☀️ Больше открыток бесплатно на otkrytki-365.ru.<br/><img src="https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/postcards/05609fb7-be0a-4d49-a0f8-3d8d6b75a97e.jpg" alt="Открытка — Доброе утро · Снегири на морозных ветках"/>]]></description>
+<content:encoded><![CDATA[<p>Пусть утро принесёт радость, уют и улыбки! ☀️ Больше открыток бесплатно на otkrytki-365.ru.</p><p><img src="https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/postcards/05609fb7-be0a-4d49-a0f8-3d8d6b75a97e.jpg" alt="Открытка — Доброе утро · Снегири на морозных ветках"/></p>]]></content:encoded>
+<media:content url="https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/postcards/05609fb7-be0a-4d49-a0f8-3d8d6b75a97e.jpg" type="image/jpeg" medium="image"/>
+<media:thumbnail url="https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/postcards/05609fb7-be0a-4d49-a0f8-3d8d6b75a97e.jpg"/>
+</item>
 <item>
 <title>Открытка — Добрый вечер!</title>
 <link>https://otkrytki-365.ru/dobry-vecher.html</link>
