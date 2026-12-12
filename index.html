@@ -565,7 +565,7 @@ header{padding-block:9px}header a:first-child{font-size:20px}main{padding-top:5p
  const search=document.querySelector('#q');
  const normalize=s=>(s||'').toLocaleLowerCase('ru-RU').replace(/ё/g,'е').trim();
  const categories={
-  'с днём рождения': t=>t.includes('день рождения')||t.includes('днем рождения')||t.includes('цвет')||t.includes('букет'),
+  'с днем рождения': t=>/д(?:ень|нем|ня) рождения/.test(t),
   'доброе утро': t=>t.includes('доброе утро')||t.includes('с добрым утром')||t.includes('утрен'),
   'для близких': t=>t.includes('для близких')||t.includes('любим')||t.includes('родител')||t.includes('семь')||t.includes('доч')||t.includes('сын')||t.includes('вну'),
   'добрый вечер': t=>t.includes('добрый вечер')||t.includes('вечер')||t.includes('спокойной ночи')
@@ -574,6 +574,8 @@ header{padding-block:9px}header a:first-child{font-size:20px}main{padding-top:5p
  function apply(){
   const term=normalize(search.value);
   const predicate=categories[activeFilter];
+  const album=document.querySelector('.live-album');
+  if(album) album.style.setProperty('display',activeFilter||term?'none':'','important');
   cards.forEach(card=>{
    const hay=normalize(card.dataset.search+' '+card.innerText);
    const categoryMatch=!predicate||predicate(hay);
@@ -584,7 +586,8 @@ header{padding-block:9px}header a:first-child{font-size:20px}main{padding-top:5p
   });
  }
  search.addEventListener('input',apply);
- document.querySelectorAll('nav [data-filter]').forEach(a=>a.addEventListener('click',()=>{
+ document.querySelectorAll('[data-filter]').forEach(a=>a.addEventListener('click',(event)=>{
+  event.preventDefault();
   activeFilter=normalize(a.dataset.filter);
   search.value='';
   apply();
