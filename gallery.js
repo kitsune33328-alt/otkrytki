@@ -1,4 +1,4 @@
-document.querySelectorAll('.grid article img').forEach(i=>{i.removeAttribute('width');i.removeAttribute('height');i.loading='lazy';i.decoding='async';const bad=()=>i.setAttribute('data-broken','');i.addEventListener('error',bad);if(i.complete&&!i.naturalWidth)bad();});
+document.querySelectorAll('.grid article img').forEach(i=>{if(!i.hasAttribute('data-trimmed')){i.removeAttribute('width');i.removeAttribute('height');i.loading='lazy';}i.decoding='async';const bad=()=>i.setAttribute('data-broken','');i.addEventListener('error',bad);if(i.complete&&!i.naturalWidth)bad();});
 (()=>{const s=document.createElement('script');s.src='privacy-settings.js?v=2';document.body.append(s)})();
 
 /* Save actual media bytes rather than navigating to external preview URLs. */
