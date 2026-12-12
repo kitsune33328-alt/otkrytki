@@ -1,8 +1,77 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="utf-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://otkrytki-365.ru/</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
+    <image:image>
+      <image:loc>https://otkrytki-365.ru/images/dec12-noisy-piggy-bank-preview.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://otkrytki-365.ru/images/dec12-podrugi-na-skameike-preview.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://otkrytki-365.ru/images/dec12-koty-za-kofe-preview.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://otkrytki-365.ru/images/dec12-sova-s-vyazaniem-preview.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://otkrytki-365.ru/images/dec12-medved-pod-pledom-preview.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://otkrytki-365.ru/images/dec12-eksklyuzivnee-preview.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://otkrytki-365.ru/images/dec12-kot-v-ochkah-preview.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://otkrytki-365.ru/images/dec12-kot-na-maldivah-preview.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://otkrytki-365.ru/images/dec12-krolik-za-chaem-preview.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://otkrytki-365.ru/images/dec12-utenok-v-sapozhkah-preview.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://otkrytki-365.ru/images/dec12-pingvin-v-gorode-preview.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://otkrytki-365.ru/images/dec12-enot-na-zabore-preview.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://otkrytki-365.ru/images/dec12-lisa-s-bloknotom-preview.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://otkrytki-365.ru/images/dec12-tantsuyushchaya-babushka-preview.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://otkrytki-365.ru/images/dec12-yozhik-s-chaem-preview.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://otkrytki-365.ru/images/dec12-sova-s-kofe-preview.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://otkrytki-365.ru/images/dec12-kot-energosberezhenie-preview.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://otkrytki-365.ru/images/dec12-shchenok-v-plede-preview.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://otkrytki-365.ru/images/dec12-rozy-i-kofe-preview.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://otkrytki-365.ru/images/dec12-yozhik-u-samovara-preview.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://otkrytki-365.ru/images/dec12-sinitsa-na-ryabine-preview.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://otkrytki-365.ru/images/dec12-zimnee-okno-preview.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://otkrytki-365.ru/images/dec12-kotenok-s-serdtsem-preview.webp</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/images/runway-84efa182-503c-4bd2-9a58-bab738e2fa2b.webp</image:loc>
     </image:image>
@@ -372,11 +441,11 @@
   </url>
   <url>
     <loc>https://otkrytki-365.ru/constructor.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://otkrytki-365.ru/den-rozhdeniya.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <image:image>
       <image:loc>https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/images/1cd877a5e89f0d88433e97d5.webp</image:loc>
     </image:image>
@@ -473,7 +542,22 @@
   </url>
   <url>
     <loc>https://otkrytki-365.ru/dobroe-utro.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
+    <image:image>
+      <image:loc>https://otkrytki-365.ru/images/dec12-shchenok-v-plede-preview.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://otkrytki-365.ru/images/dec12-rozy-i-kofe-preview.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://otkrytki-365.ru/images/dec12-yozhik-u-samovara-preview.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://otkrytki-365.ru/images/dec12-sinitsa-na-ryabine-preview.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://otkrytki-365.ru/images/dec12-zimnee-okno-preview.webp</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/images/runway-84efa182-503c-4bd2-9a58-bab738e2fa2b.webp</image:loc>
     </image:image>
@@ -531,7 +615,7 @@
   </url>
   <url>
     <loc>https://otkrytki-365.ru/dobry-vecher.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <image:image>
       <image:loc>https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/images/runway-fd235192-42e2-4d29-8efc-b0c02d35fb0f.webp</image:loc>
     </image:image>
@@ -556,19 +640,19 @@
   </url>
   <url>
     <loc>https://otkrytki-365.ru/dushevnye-pozdravleniya.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://otkrytki-365.ru/imennye-pozdravleniya.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://otkrytki-365.ru/korotkie-pozdravleniya.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://otkrytki-365.ru/novogodnie-otkrytki.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <image:image>
       <image:loc>https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/images/new-year-2027-zolotye-tsifry-2027.webp</image:loc>
     </image:image>
@@ -620,7 +704,10 @@
   </url>
   <url>
     <loc>https://otkrytki-365.ru/otkrytki-dlya-blizkih.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
+    <image:image>
+      <image:loc>https://otkrytki-365.ru/images/dec12-kotenok-s-serdtsem-preview.webp</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/images/runway-37e29c46-0fdf-4557-9ac4-2c4718cb600f.webp</image:loc>
     </image:image>
@@ -693,7 +780,7 @@
   </url>
   <url>
     <loc>https://otkrytki-365.ru/otkrytki-dlya-zhenshchiny.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <image:image>
       <image:loc>https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/images/bea2c77caa76eb04b1219c69.webp</image:loc>
     </image:image>
@@ -706,7 +793,7 @@
   </url>
   <url>
     <loc>https://otkrytki-365.ru/otkrytki-dochke.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <image:image>
       <image:loc>https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/images/runway-e75c8fcc-5064-485e-ad7f-18e07d253e0c.webp</image:loc>
     </image:image>
@@ -725,7 +812,7 @@
   </url>
   <url>
     <loc>https://otkrytki-365.ru/otkrytki-horoshego-dnya.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <image:image>
       <image:loc>https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/images/306c7f82e646473719a39342.webp</image:loc>
     </image:image>
@@ -738,7 +825,7 @@
   </url>
   <url>
     <loc>https://otkrytki-365.ru/otkrytki-kollege.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <image:image>
       <image:loc>https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/images/runway-081a6e6f-ec62-41bb-83fd-e9b0357d2715.webp</image:loc>
     </image:image>
@@ -757,7 +844,7 @@
   </url>
   <url>
     <loc>https://otkrytki-365.ru/otkrytki-mame.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <image:image>
       <image:loc>https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/images/46445f53b6b2997e662951e9.webp</image:loc>
     </image:image>
@@ -770,7 +857,7 @@
   </url>
   <url>
     <loc>https://otkrytki-365.ru/otkrytki-s-prazdnikami.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <image:image>
       <image:loc>https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/images/runway-5c0c53dd-2ee0-485c-a3c7-93750af21efa.webp</image:loc>
     </image:image>
@@ -807,7 +894,7 @@
   </url>
   <url>
     <loc>https://otkrytki-365.ru/otkrytki-s-yubileem.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <image:image>
       <image:loc>https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/images/1cd877a5e89f0d88433e97d5.webp</image:loc>
     </image:image>
@@ -820,7 +907,7 @@
   </url>
   <url>
     <loc>https://otkrytki-365.ru/otkrytki-synu.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <image:image>
       <image:loc>https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/images/runway-b61deb6d-0855-4c55-9e29-56d2632afaac.webp</image:loc>
     </image:image>
@@ -839,7 +926,7 @@
   </url>
   <url>
     <loc>https://otkrytki-365.ru/otkrytki-vnuchke.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <image:image>
       <image:loc>https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/images/runway-486287f5-7c9f-4c8c-91b2-7b32c7292cec.webp</image:loc>
     </image:image>
@@ -861,7 +948,7 @@
   </url>
   <url>
     <loc>https://otkrytki-365.ru/otkrytki-vnuku.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <image:image>
       <image:loc>https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/images/runway-09329c3f-642e-43b1-b4b4-84d03ef901ed.webp</image:loc>
     </image:image>
@@ -877,35 +964,35 @@
   </url>
   <url>
     <loc>https://otkrytki-365.ru/pozdravleniya-dochke.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://otkrytki-365.ru/pozdravleniya-mame.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://otkrytki-365.ru/pozdravleniya-podruge.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://otkrytki-365.ru/pozdravleniya-s-novym-godom.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://otkrytki-365.ru/pozdravleniya-svoimi-slovami.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://otkrytki-365.ru/pozdravleniya-synu.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://otkrytki-365.ru/pozdravleniya.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://otkrytki-365.ru/smeshnye-kartinki.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <image:image>
       <image:loc>https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/images/af33324e3c21c5bbfd07be91.webp</image:loc>
     </image:image>
@@ -920,6 +1007,57 @@
     </image:image>
     <image:image>
       <image:loc>https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/images/c38f1eb6125f224ec0f31600.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://otkrytki-365.ru/images/dec12-noisy-piggy-bank-preview.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://otkrytki-365.ru/images/dec12-podrugi-na-skameike-preview.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://otkrytki-365.ru/images/dec12-koty-za-kofe-preview.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://otkrytki-365.ru/images/dec12-sova-s-vyazaniem-preview.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://otkrytki-365.ru/images/dec12-medved-pod-pledom-preview.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://otkrytki-365.ru/images/dec12-eksklyuzivnee-preview.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://otkrytki-365.ru/images/dec12-kot-v-ochkah-preview.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://otkrytki-365.ru/images/dec12-kot-na-maldivah-preview.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://otkrytki-365.ru/images/dec12-krolik-za-chaem-preview.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://otkrytki-365.ru/images/dec12-utenok-v-sapozhkah-preview.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://otkrytki-365.ru/images/dec12-pingvin-v-gorode-preview.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://otkrytki-365.ru/images/dec12-enot-na-zabore-preview.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://otkrytki-365.ru/images/dec12-lisa-s-bloknotom-preview.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://otkrytki-365.ru/images/dec12-tantsuyushchaya-babushka-preview.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://otkrytki-365.ru/images/dec12-yozhik-s-chaem-preview.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://otkrytki-365.ru/images/dec12-sova-s-kofe-preview.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://otkrytki-365.ru/images/dec12-kot-energosberezhenie-preview.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/images/runway-8749808e-c758-4621-b758-9bcacc3d66e4.webp</image:loc>
@@ -954,7 +1092,7 @@
   </url>
   <url>
     <loc>https://otkrytki-365.ru/spokoinoi-nochi.html</loc>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <image:image>
       <image:loc>https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/images/runway-ebfd9965-8338-4534-a85a-28d930b4d1d5.webp</image:loc>
     </image:image>
