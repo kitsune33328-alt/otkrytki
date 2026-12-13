@@ -49,7 +49,7 @@ document.querySelectorAll('[data-template]').forEach(b=>b.addEventListener('clic
 $('logo').addEventListener('change',()=>{const file=$('logo').files[0];if(!file)return;if(!/^image\//.test(file.type)||file.size>12*1024*1024){setStatus('Выберите изображение до 12 МБ.');$('logo').value='';return}const u=URL.createObjectURL(file),im=new Image;im.onload=()=>{URL.revokeObjectURL(u);logo=im;draw();setStatus('Логотип добавлен')};im.onerror=()=>{URL.revokeObjectURL(u);setStatus('Не удалось прочитать изображение')};im.src=u});
 $('removeLogo').onclick=()=>{logo=null;$('logo').value='';draw();setStatus('Логотип удалён')};
 function asBlob(c,type='image/png'){return new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(new Error('Не удалось создать файл')),type,.95))}
-function pairCanvas(){const c=document.createElement('canvas');c.width=1824;c.height=1200;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(front,0,0);g.drawImage(back,924,0);return c}
+function pairCanvas(){const c=document.createElement('canvas');c.width=1800;c.height=1200;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(front,0,0);g.drawImage(back,900,0);return c}
 // Prepare the complete side-by-side PNG before a tap. iOS requires native share to start within the tap.
 function prepareShare(){const v=++renderVersion;shareFile=null;shareButton.disabled=true;const name='priglashenie-'+assetName+'.png';pairCanvas().toBlob(b=>{if(v!==renderVersion||!b)return;shareFile=new File([b],name,{type:'image/png'});shareButton.disabled=!ready},'image/png')}
 function canNativeShare(file){try{return typeof navigator.share==='function'&&(!navigator.canShare||navigator.canShare({files:[file]}))}catch(e){return false}}
