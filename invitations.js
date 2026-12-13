@@ -4,11 +4,11 @@ const $=id=>document.getElementById(id), front=$('front'),back=$('back');
 if(!front||!back)return;
 const data=JSON.parse($('invitation-data').textContent), templates=data.templates;
 const controls=['title','subtitle','coverExtra','greeting','message','date','time','place','footer','font','frontColor','backColor'];
-const buttons=[...document.querySelectorAll('[data-export]')];let design,photo=null,logo=null,serial=0,ready=false,assetName='';
+const buttons=[...document.querySelectorAll('[data-export]')];let design,photo=null,logo=null,serial=0,ready=false,assetName='',shareFile=null,renderVersion=0;const shareButton=document.querySelector('[data-export="share"]');
 const images=new Map();
 const setStatus=s=>$('status').textContent=s;
 const goal=name=>{if(typeof window.ym==='function')window.ym(114958834,'reachGoal',name)};
-function setReady(v){ready=v;buttons.forEach(b=>b.disabled=!v)}
+function setReady(v){ready=v;buttons.forEach(b=>b.disabled=!v||(b===shareButton&&!shareFile))}
 function load(src){if(!images.has(src))images.set(src,new Promise((resolve,reject)=>{const im=new Image;im.onload=()=>resolve(im);im.onerror=()=>{images.delete(src);reject(new Error('Фон не загрузился'))};im.src=src}));return images.get(src)}
 function wrap(g,text,width){let output=[];for(const paragraph of String(text).split('\n')){let line='';for(let word of paragraph.trim().split(/\s+/)){while(g.measureText(word).width>width&&word.length>1){let end=word.length-1;while(end>1&&g.measureText(word.slice(0,end)).width>width)end--;if(line){output.push(line);line=''}output.push(word.slice(0,end));word=word.slice(end)}const next=line?line+' '+word:word;if(line&&g.measureText(next).width>width){output.push(line);line=word}else line=next}output.push(line)}return output}
 function drawText(g,text,x,y,width,height,size,style,color){if(!text.trim())return;let lines=[];do{g.font=style.replace('SIZE',size);lines=wrap(g,text,width);if(lines.length*size*1.15<=height)break;size--}while(size>15);g.fillStyle=color;g.textAlign='center';g.textBaseline='middle';const step=size*1.15;lines.forEach((s,i)=>g.fillText(s,x,y+(i-(lines.length-1)/2)*step,width))}
@@ -37,8 +37,9 @@ function draw(){
  drawText(h,$('footer').value,450,994,700,92,36,italic,backInk);
  if(logo){const r=Math.min(150/logo.naturalWidth,65/logo.naturalHeight);h.drawImage(logo,450-logo.naturalWidth*r/2,1060,logo.naturalWidth*r,logo.naturalHeight*r)}
  watermark(h,backInk);
+ prepareShare();
 }
-async function choose(id,reset=true){const d=templates.find(t=>t.id===id);if(!d)return;design=d;const v=++serial;setReady(false);setStatus('Загрузка шаблона…');document.querySelectorAll('[data-template]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.template===id)));
+async function choose(id,reset=true){const d=templates.find(t=>t.id===id);if(!d)return;design=d;photo=null;shareFile=null;++renderVersion;const v=++serial;setReady(false);setStatus('Загрузка шаблона…');document.querySelectorAll('[data-template]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.template===id)));
  if(reset){for(const k of ['title','subtitle','coverExtra','greeting','message','date','time','place','footer'])$(k).value=d[k]||'';$('frontColor').value=d.ink;$('backColor').value=d.body;$('font').value='serif'}
  try{const [im]=await Promise.all([load(d.bg),document.fonts?Promise.all([document.fonts.load('80px InviteSerif'),document.fonts.load('italic 35px InviteSerif'),document.fonts.load('35px InviteSans')]).catch(()=>{}):null]);if(v!==serial)return;photo=im;assetName=id;draw();setReady(true);setStatus('');if(reset)goal('invitation_template_select')}
  catch(e){if(v===serial)setStatus('Не удалось загрузить фон. Выберите другой шаблон.')}
@@ -49,6 +50,11 @@ $('logo').addEventListener('change',()=>{const file=$('logo').files[0];if(!file)
 $('removeLogo').onclick=()=>{logo=null;$('logo').value='';draw();setStatus('Логотип удалён')};
 function asBlob(c,type='image/png'){return new Promise((resolve,reject)=>c.toBlob(b=>b?resolve(b):reject(new Error('Не удалось создать файл')),type,.95))}
 function pairCanvas(){const c=document.createElement('canvas');c.width=1824;c.height=1200;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(front,0,0);g.drawImage(back,924,0);return c}
+// Prepare the complete side-by-side PNG before a tap. iOS requires native share to start within the tap.
+function prepareShare(){const v=++renderVersion;shareFile=null;shareButton.disabled=true;const name='priglashenie-'+assetName+'.png';pairCanvas().toBlob(b=>{if(v!==renderVersion||!b)return;shareFile=new File([b],name,{type:'image/png'});shareButton.disabled=!ready},'image/png')}
+function canNativeShare(file){try{return typeof navigator.share==='function'&&(!navigator.canShare||navigator.canShare({files:[file]}))}catch(e){return false}}
+function saveImage(b,n){if(typeof window.postcardSaveToPhotos==='function'){window.postcardSaveToPhotos(b,n);setStatus('Выберите сохранение изображения в меню телефона.');return}download(b,n);setStatus('Приглашение скачано.')}
+function shareFallback(file){if(typeof window.postcardSaveToPhotos==='function'){window.postcardSaveToPhotos(file,file.name);setStatus('Если меню отправки недоступно, сохраните общую картинку в Фото и отправьте из галереи.')}else{download(file,file.name);setStatus('Общая картинка скачана. Прикрепите её к сообщению.')}goal('invitation_download')}
 function download(b,n){const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
 // Standard two-page PDF with JPEG image XObjects, page size 3:4, no external library.
 async function pdf(){
@@ -57,9 +63,10 @@ async function pdf(){
  for(let i=0;i<2;i++){const n=3+i*3,bytes=new Uint8Array(await imgs[i].arrayBuffer());obj(n,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 297.64 419.53] /Resources << /XObject << /Im '+(n+1)+' 0 R >> >> /Contents '+(n+2)+' 0 R >>');offsets[n+1]=size;push((n+1)+' 0 obj\n<< /Type /XObject /Subtype /Image /Width 900 /Height 1200 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+bytes.length+' >>\nstream\n');push(bytes);push('\nendstream\nendobj\n');const commands='q\n297.64 0 0 396.85 0 11.34 cm\n/Im Do\nQ\n';obj(n+2,'<< /Length '+enc.encode(commands).length+' >>\nstream\n'+commands+'endstream')}
  const xref=size;push('xref\n0 9\n0000000000 65535 f \n');for(let j=1;j<=8;j++)push(String(offsets[j]).padStart(10,'0')+' 00000 n \n');push('trailer\n<< /Size 9 /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n');return new Blob(parts,{type:'application/pdf'})
 }
-buttons.forEach(button=>button.onclick=async()=>{if(!ready)return;const type=button.dataset.export;try{setReady(false);draw();const name='priglashenie-'+assetName;let b,n;if(type==='pdf'){b=await pdf();n=name+'.pdf'}else{b=await asBlob(type==='front'?front:type==='back'?back:pairCanvas());n=name+(type==='front'?'-lico':type==='back'?'-oborot':'')+'.png'}
- if(type==='share'){const file=new File([b],n,{type:b.type});if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});goal('invitation_share');setStatus('Приглашение готово к отправке');return}}
- download(b,n);goal('invitation_download');setStatus(type==='share'?'Приглашение скачано — отправьте его в мессенджере.':'Приглашение скачано.');
- }catch(e){if(e.name!=='AbortError')setStatus('Не удалось сохранить. Попробуйте ещё раз.')}finally{setReady(true)}});
+buttons.forEach(button=>button.onclick=async()=>{if(!ready)return;const type=button.dataset.export;
+ if(type==='share'){const file=shareFile;if(!file)return;try{if(canNativeShare(file)){await navigator.share({files:[file]});goal('invitation_share');setStatus('Обе стороны переданы в меню отправки.')}else shareFallback(file)}catch(e){if(e.name!=='AbortError')shareFallback(file)}return}
+ const v=serial;try{setReady(false);const name='priglashenie-'+assetName;let b,n;if(type==='pdf'){b=await pdf();n=name+'.pdf'}else{b=type==='pair'&&shareFile?shareFile:await asBlob(type==='front'?front:type==='back'?back:pairCanvas());n=name+(type==='front'?'-lico':type==='back'?'-oborot':'')+'.png'}
+ if(type==='pdf'){download(b,n);setStatus('PDF скачан.')}else saveImage(b,n);goal('invitation_download');
+ }catch(e){if(e.name!=='AbortError')setStatus('Не удалось сохранить. Попробуйте ещё раз.')}finally{if(v===serial)setReady(true)}});
 const requested=new URLSearchParams(location.search).get('template');choose(templates.some(t=>t.id===requested)?requested:templates[0].id);
 })();
