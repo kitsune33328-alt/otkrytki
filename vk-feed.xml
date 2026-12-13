@@ -6,7 +6,7 @@
 <description>Авторские открытки и душевные пожелания</description>
 <language>ru</language>
 <atom:link href="https://otkrytki-365.ru/vk-feed.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Sat, 12 Dec 2026 14:32:54 GMT</lastBuildDate>
+<lastBuildDate>Sun, 13 Dec 2026 04:57:43 GMT</lastBuildDate>
 <!-- vk-slot:2026-12-09-16 -->
 <!-- vk-slot:2026-12-09-20 -->
 <!-- vk-slot:2026-12-10-6 -->
@@ -20,6 +20,17 @@
 <!-- vk-slot:2026-12-12-6 -->
 <!-- vk-slot:2026-12-12-11 -->
 <!-- vk-slot:2026-12-12-16 -->
+<!-- vk-slot:2026-12-13-6 -->
+<item>
+<title>Открытка — Доброе утро</title>
+<link>https://otkrytki-365.ru/dobroe-utro.html</link>
+<guid isPermaLink="false">otkrytki365-vk-eed1c786-af4e-46f6-97fc-c703fe1eea8a</guid>
+<pubDate>Sun, 13 Dec 2026 04:57:43 GMT</pubDate>
+<description><![CDATA[Пусть утро принесёт радость, уют и улыбки! ☀️ Больше открыток бесплатно на otkrytki-365.ru.<br/><img src="https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/postcards/eed1c786-af4e-46f6-97fc-c703fe1eea8a.jpg" alt="Открытка — Доброе утро · Круассан и абрикосовый джем"/>]]></description>
+<content:encoded><![CDATA[<p>Пусть утро принесёт радость, уют и улыбки! ☀️ Больше открыток бесплатно на otkrytki-365.ru.</p><p><img src="https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/postcards/eed1c786-af4e-46f6-97fc-c703fe1eea8a.jpg" alt="Открытка — Доброе утро · Круассан и абрикосовый джем"/></p>]]></content:encoded>
+<media:content url="https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/postcards/eed1c786-af4e-46f6-97fc-c703fe1eea8a.jpg" type="image/jpeg" medium="image"/>
+<media:thumbnail url="https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/postcards/eed1c786-af4e-46f6-97fc-c703fe1eea8a.jpg"/>
+</item>
 <item>
 <title>Тёплые пожелания</title>
 <link>https://otkrytki-365.ru/smeshnye-kartinki.html</link>
