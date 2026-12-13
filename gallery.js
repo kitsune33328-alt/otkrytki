@@ -35,7 +35,7 @@ document.addEventListener('click', async function(e) {
  const dialog=document.createElement('dialog');
  dialog.className='postcard-preview';dialog.setAttribute('aria-label','Просмотр открытки');
  dialog.innerHTML='<button type="button" class="postcard-preview-close" aria-label="Закрыть">×</button><img alt=""><video controls loop playsinline hidden style="width:100%;max-height:56dvh;object-fit:contain"></video><div class="postcard-preview-actions"><a download>Скачать</a><button type="button">Поделиться</button></div><p role="status" style="text-align:center;font-size:13px"></p>';
- document.body.append(dialog);const detailLink=document.createElement('a');detailLink.textContent='Страница открытки';detailLink.hidden=true;detailLink.style.cssText='display:block;text-align:center;margin-top:10px;background:transparent;color:#8d596b';dialog.append(detailLink);
+ const detailLink=document.createElement('a');detailLink.textContent='Страница открытки';detailLink.hidden=true;detailLink.style.cssText='display:block;text-align:center;margin-top:10px;background:transparent;color:#8d596b';dialog.append(detailLink);
  const img=dialog.querySelector('img'),dl=dialog.querySelector('a'),share=dialog.querySelector('.postcard-preview-actions button'),status=dialog.querySelector('p');
  const video=dialog.querySelector('video');let isVideo=false;
  let previewUrl='';
@@ -51,7 +51,7 @@ document.addEventListener('click', async function(e) {
   e.preventDefault();const article=a.closest('article');const download=article?.querySelector('a[download]');const detail=article?.dataset.detail;detailLink.hidden=!detail;detailLink.style.display=detail?'block':'none';if(detail)detailLink.href=detail;else detailLink.removeAttribute('href');
   isVideo=source.tagName==='VIDEO';previewUrl=isVideo?(source.currentSrc||source.querySelector('source')?.dataset.src||source.querySelector('source')?.src||a.href):(source.src||source.currentSrc);img.hidden=isVideo;img.style.display=isVideo?'none':'block';video.hidden=!isVideo;img.alt=source.alt||source.getAttribute('aria-label')||'';if(isVideo){video.src=previewUrl;video.play().catch(()=>{});}else img.src=previewUrl;
   dl.href=download?.href||previewUrl;dl.download=download?.getAttribute('download')||'otkrytka.webp';
-  cardDetails={card:source.alt||source.getAttribute('aria-label')||'',image:new URL(previewUrl,location.href).pathname};status.textContent='';dialog.showModal();metric('card_open',cardDetails);
+  cardDetails={card:source.alt||source.getAttribute('aria-label')||'',image:new URL(previewUrl,location.href).pathname};status.textContent='';if(!dialog.isConnected)document.body.append(dialog);dialog.showModal();metric('card_open',cardDetails);
  });
  let prepared=null, generation=0;
  const prepare=async()=>{
