@@ -16,8 +16,42 @@ const setStatus=s=>$('status').textContent=s;
 const goal=name=>{if(typeof window.ym==='function')window.ym(114958834,'reachGoal',name)};
 function setReady(v){ready=v;buttons.forEach(b=>b.disabled=!v||(b===shareButton&&!shareFile))}
 function load(src){if(!images.has(src))images.set(src,new Promise((resolve,reject)=>{const im=new Image;im.onload=()=>resolve(im);im.onerror=()=>{images.delete(src);reject(new Error('Фон не загрузился'))};im.src=src}));return images.get(src)}
-function wrap(g,text,width){let output=[];for(const paragraph of String(text).split('\n')){let line='';for(let word of paragraph.trim().split(/\s+/)){while(g.measureText(word).width>width&&word.length>1){let end=word.length-1;while(end>1&&g.measureText(word.slice(0,end)).width>width)end--;if(line){output.push(line);line=''}output.push(word.slice(0,end));word=word.slice(end)}const next=line?line+' '+word:word;if(line&&g.measureText(next).width>width){output.push(line);line=word}else line=next}output.push(line)}return output}
-function drawText(g,text,x,y,width,height,size,style,color,minSize=15){if(!text.trim())return;let lines=[];do{g.font=style.replace('SIZE',size);lines=wrap(g,text,width);if(lines.length*size*1.15<=height)break;size--}while(size>minSize);g.fillStyle=color;g.textAlign='center';g.textBaseline='middle';const step=size*1.15;lines.forEach((s,i)=>g.fillText(s,x,y+(i-(lines.length-1)/2)*step,width))}
+// Only wrap at spaces or explicit line breaks; never split a word into letters.
+function wrap(g,text,width){
+ const output=[];
+ for(const paragraph of String(text).split('\n')){
+  let line='';
+  for(const word of paragraph.trim().split(/\s+/).filter(Boolean)){
+   const next=line?line+' '+word:word;
+   if(line&&g.measureText(next).width>width){output.push(line);line=word}
+   else line=next;
+  }
+  output.push(line);
+ }
+ return output;
+}
+function drawText(g,text,x,y,width,height,size,style,color,minSize=15){
+ if(!text.trim())return;
+ let lines=[], fits=false;
+ size=Math.max(1,Math.floor(size));
+ // Shrink before wrapping a long word; preserve the complete word even at the minimum.
+ const floor=Math.max(1,Math.min(size,minSize));
+ for(;;){
+  g.font=style.replace('SIZE',size);lines=wrap(g,text,width);
+  fits=lines.length*size*1.15<=height&&lines.every(line=>g.measureText(line).width<=width);
+  if(fits||size<=floor)break;
+  size--;
+ }
+ // Exceptionally long user-supplied text may require a smaller font to fit its area.
+ while(!fits&&size>1&&lines.length*size*1.15>height){
+  size--;g.font=style.replace('SIZE',size);lines=wrap(g,text,width);
+  fits=lines.length*size*1.15<=height&&lines.every(line=>g.measureText(line).width<=width);
+ }
+ g.fillStyle=color;g.textAlign='center';g.textBaseline='middle';
+ const step=size*1.15;
+ // maxWidth safely compresses any remaining very long unbroken token without cutting it.
+ lines.forEach((s,i)=>g.fillText(s,x,y+(i-(lines.length-1)/2)*step,width));
+}
 function cap(g,s,x,y,col,size=24,width=760){drawText(g,s,x,y,width,52,size,'SIZEpx InviteSans, sans-serif',col)}
 function rule(g,x,y,c,span=90){g.strokeStyle=c;g.fillStyle=c;g.lineWidth=1.5;g.beginPath();g.moveTo(x-span,y);g.lineTo(x-15,y);g.moveTo(x+15,y);g.lineTo(x+span,y);g.stroke();g.beginPath();g.moveTo(x,y-9);g.lineTo(x+6,y);g.lineTo(x,y+9);g.lineTo(x-6,y);g.closePath();g.fill()}
 function strokeFrame(g,d){g.strokeStyle=d.accent;g.lineWidth=2;const m=52;if(d.frame==='corner'){for(const [x,y,sx,sy] of [[m,m,1,1],[900-m,m,-1,1],[m,1200-m,1,-1],[900-m,1200-m,-1,-1]]){g.beginPath();g.moveTo(x+sx*112,y);g.lineTo(x,y);g.lineTo(x,y+sy*112);g.stroke()}}else if(d.frame==='minimal'){for(let y of [m,1200-m]){g.beginPath();g.moveTo(m,y);g.lineTo(900-m,y);g.stroke()}}else if(d.frame==='arch'&&g.roundRect){for(const k of [0,10]){g.beginPath();g.roundRect(m+k,m+k,900-2*(m+k),1200-2*(m+k),145-k);g.stroke()}}else{g.strokeRect(m,m,900-2*m,1200-2*m);g.lineWidth=1;g.strokeRect(m+10,m+10,900-2*m-20,1200-2*m-20)}}
@@ -69,6 +103,26 @@ async function choose(id,reset=true){const d=templates.find(t=>t.id===id);if(!d)
 }
 controls.forEach(id=>$(id).addEventListener('input',()=>{edited=true;if(id==='font'&&$('font').value==='script'&&document.fonts)document.fonts.load('70px "Great Vibes"').then(draw).catch(()=>{});draw()}));
 const modeSwitch=$('format-switch'),grid=$('design-list'),more=$('more-designs');
+// The gallery has a smaller safe text area than the editor. Adjust the font to
+// the longest whole word at the actual card size, including after fonts load.
+const miniMeasure=document.createElement('canvas').getContext('2d');
+function fitMiniTitles(){
+ for(const head of grid.querySelectorAll('.mini-front > span')){
+  head.style.removeProperty('font-size');
+  const width=head.clientWidth,css=getComputedStyle(head),size=parseFloat(css.fontSize);
+  if(!width||!size||!miniMeasure)continue;
+  miniMeasure.font=css.fontStyle+' '+css.fontWeight+' '+size+'px '+css.fontFamily;
+  const words=head.textContent.trim().split(/\s+/);
+  const longest=Math.max(0,...words.map(word=>miniMeasure.measureText(word).width));
+  if(longest>width*.97)head.style.fontSize=(size*width*.97/longest)+'px';
+ }
+}
+let miniFrame=0;
+function scheduleMiniFit(){cancelAnimationFrame(miniFrame);miniFrame=requestAnimationFrame(fitMiniTitles)}
+if(typeof ResizeObserver==='function')new ResizeObserver(scheduleMiniFit).observe(grid);
+else window.addEventListener('resize',scheduleMiniFit);
+if(document.fonts)document.fonts.ready.then(scheduleMiniFit).catch(()=>{});
+
 function available(){return single?singleTemplates:[...originals,...pairVariants]}
 function renderGallery(){
  const items=available(),idx=items.findIndex(t=>t.id===design?.id);if(idx>=visibleCount)visibleCount=Math.ceil((idx+1)/6)*6;
@@ -88,7 +142,7 @@ function renderGallery(){
   }
   b.onclick=()=>{choose(t.id,!edited);$('editor').scrollIntoView({block:'start',behavior:'smooth'})};grid.append(b);
  }
- more.hidden=items.length<=visibleCount;
+ more.hidden=items.length<=visibleCount;scheduleMiniFit();
 }
 function updateMode(){document.querySelector('.workspace').classList.toggle('single-mode',single);modeSwitch.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.mode==='single')===single)));front.setAttribute('aria-label',single?'Приглашение':'Обложка приглашения');front.parentElement.querySelector('figcaption').textContent=single?'Приглашение':'Обложка';back.parentElement.hidden=single;document.querySelector('[data-export="front"]').hidden=single;document.querySelector('[data-export="back"]').hidden=single;$('backColor').parentElement.hidden=single;document.querySelector('label[for="frontColor"]').textContent=single?'Цвет текста':'Цвет обложки (текст)';document.querySelector('.fields h2').textContent=single?'Текст приглашения':'Обложка';document.querySelector('.preview .hint').textContent=single&&design.area[3]<350?'Для этого компактного шаблона лучше выбрать короткий текст. Нажмите на карточку, чтобы увеличить.':'Нажмите на карточку, чтобы увеличить.';document.querySelectorAll('.categories a').forEach(a=>{const u=new URL(a.href);if(single)u.searchParams.set('format','single');else u.searchParams.delete('format');a.href=u.pathname+u.search})}
 more.onclick=()=>{visibleCount+=6;renderGallery()};
