@@ -151,7 +151,7 @@ function renderGallery(){
  }
  more.hidden=items.length<=visibleCount;scheduleMiniFit();
 }
-function updateMode(){document.querySelector('.workspace').classList.toggle('single-mode',single);modeSwitch.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.mode==='single')===single)));front.setAttribute('aria-label',single?'Приглашение':'Обложка приглашения');front.parentElement.querySelector('figcaption').textContent=single?'Приглашение':'Обложка';back.parentElement.hidden=single;document.querySelector('[data-export="front"]').hidden=single;document.querySelector('[data-export="back"]').hidden=single;$('backColor').parentElement.hidden=single;document.querySelector('label[for="frontColor"]').textContent=single?'Цвет текста':'Цвет обложки (текст)';document.querySelector('.fields h2').textContent=single?'Текст приглашения':'Обложка';document.querySelector('.preview .hint').textContent=single&&design.area[3]<350?'Для компактного шаблона выбирайте короткий текст. Нажмите на надпись и печатайте прямо на карточке.':'Нажмите на надпись и печатайте прямо на карточке. Лупа — увеличение.';document.querySelectorAll('.categories a').forEach(a=>{const u=new URL(a.href);if(single)u.searchParams.set('format','single');else u.searchParams.delete('format');a.href=u.pathname+u.search})}
+function updateMode(){document.querySelector('.workspace').classList.toggle('single-mode',single);modeSwitch.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.mode==='single')===single)));front.setAttribute('aria-label',single?'Приглашение':'Обложка приглашения');front.parentElement.querySelector('figcaption').textContent=single?'Приглашение':'Обложка';back.parentElement.hidden=single;document.querySelector('[data-export="front"]').hidden=single;document.querySelector('[data-export="back"]').hidden=single;$('backColor').parentElement.hidden=single;document.querySelector('label[for="frontColor"]').textContent=single?'Цвет текста':'Цвет обложки (текст)';document.querySelector('.fields h2').textContent=single?'Текст приглашения':'Обложка';document.querySelector('.preview .hint').textContent=single&&design.area[3]<350?'Для компактного шаблона выбирайте короткий текст. Нажмите на карточку, чтобы увеличить её и изменить текст.':'Нажмите на карточку, чтобы увеличить её и изменить текст.';document.querySelectorAll('.categories a').forEach(a=>{const u=new URL(a.href);if(single)u.searchParams.set('format','single');else u.searchParams.delete('format');a.href=u.pathname+u.search})}
 more.onclick=()=>{visibleCount+=6;renderGallery()};
 modeSwitch.querySelectorAll('button').forEach(b=>b.onclick=()=>{const next=b.dataset.mode==='single';if(next===single)return;const match=(next?singleTemplates:[...originals,...pairVariants]).find(t=>t.bg===design.bg);visibleCount=6;choose(match?.id||(next?lastSingle:lastPair),false)});
 $('logo').addEventListener('change',()=>{const file=$('logo').files[0];if(!file)return;if(!/^image\//.test(file.type)||file.size>12*1024*1024){setStatus('Выберите изображение до 12 МБ.');$('logo').value='';return}const u=URL.createObjectURL(file),im=new Image;im.onload=()=>{URL.revokeObjectURL(u);logo=im;draw();setStatus('Логотип добавлен')};im.onerror=()=>{URL.revokeObjectURL(u);setStatus('Не удалось прочитать изображение')};im.src=u});
@@ -189,17 +189,33 @@ buttons.forEach(button=>button.onclick=async()=>{if(!ready)return;const type=but
  const v=serial;try{setReady(false);const name='priglashenie-'+assetName;let b,n;if(type==='pdf'){b=await pdf();n=name+'.pdf'}else{b=type==='pair'&&shareFile?shareFile:await asBlob(type==='front'?front:type==='back'?back:pairCanvas());n=name+(type==='front'?'-lico':type==='back'?'-oborot':'')+'.png'}
  if(type==='pdf'){download(b,n);setStatus('PDF скачан.');goal('invitation_download')}else if(saveImage(b,n))goal('invitation_download');
  }catch(e){if(e.name!=='AbortError')setStatus('Не удалось сохранить. Попробуйте ещё раз.')}finally{if(v===serial)setReady(true)}});
-// Each rendered text area opens a native input on the preview; zoom is separate.
+// Move the actual editable canvas into a large modal; exports still use the same canvas.
+let editingDialog=null;
+function enlargeEditor(c){
+ if(!ready||editingDialog)return;
+ ImageTextEditor.close();
+ const host=c.parentElement,marker=document.createComment('canvas position');
+ c.before(marker);
+ const dialog=document.createElement('dialog');dialog.className='inv-edit-dialog';
+ const done=document.createElement('button');done.type='button';done.className='inv-edit-done';done.textContent='Готово';
+ const hint=document.createElement('p');hint.textContent='Нажмите на надпись и измените текст';
+ const frame=document.createElement('div');frame.className='inv-edit-frame';
+ dialog.append(done,hint,frame);frame.append(c);document.body.append(dialog);editingDialog=dialog;
+ const restore=()=>{ImageTextEditor.close();marker.replaceWith(c);dialog.remove();editingDialog=null;};
+ dialog.addEventListener('close',restore,{once:true});done.onclick=()=>dialog.close();
+ dialog.showModal();
+}
+const editStyle=document.createElement('style');editStyle.textContent='.inv-edit-dialog{border:0;border-radius:16px;padding:10px;width:min(96vw,540px);max-height:94dvh;overflow:auto;background:#fffaf7;color:#493841;margin:auto}.inv-edit-dialog::backdrop{background:#21171bdb}.inv-edit-done{display:block;margin:0 0 6px auto;border:0;border-radius:9px;padding:10px 20px;background:#8e596d;color:white;font:inherit}.inv-edit-dialog p{text-align:center;font-size:13px;margin:6px 0 10px}.inv-edit-frame{position:relative;width:100%;margin:auto}.inv-edit-frame canvas{display:block;width:100%;height:auto;aspect-ratio:3/4;touch-action:manipulation}.inv-edit-dialog .image-text-surface{z-index:5}';document.head.append(editStyle);
 for(const [c,side] of [[front,'lico'],[back,'oborot']]){
- c.tabIndex=0;c.style.cursor='text';
- const zoom=async()=>{if(!ready)return;try{openImagePreview(await asBlob(c),'priglashenie-'+assetName+'-'+side+'.png')}catch(e){setStatus('Не удалось открыть изображение.')}};
- ImageTextEditor.zoomButton(c.parentElement,c,zoom,side==='lico'?'Увеличить обложку':'Увеличить детали приглашения');
+ c.tabIndex=0;c.style.cursor='pointer';
+ ImageTextEditor.zoomButton(c.parentElement,c,()=>enlargeEditor(c),'Увеличить и редактировать');
  function edit(box){if(ready&&box)ImageTextEditor.open(c,c.parentElement,box,box.id)}
  c.addEventListener('click',e=>{
+  if(!editingDialog){enlargeEditor(c);return}
   const r=c.getBoundingClientRect(),x=(e.clientX-r.left)*c.width/r.width,y=(e.clientY-r.top)*c.height/r.height;
   const box=editBoxes.get(c).filter(b=>Math.abs(x-b.x)<=b.w/2+22&&Math.abs(y-b.y)<=b.h/2+18).sort((a,b)=>Math.abs(a.y-y)-Math.abs(b.y-y))[0];edit(box);
  });
- c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();edit(editBoxes.get(c)[0])}});
+ c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!editingDialog)enlargeEditor(c);else edit(editBoxes.get(c)[0])}});
 }
 // Browse designs directly from the live preview, without resetting invitation details.
 const form=document.querySelector('.fields');
