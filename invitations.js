@@ -190,32 +190,42 @@ buttons.forEach(button=>button.onclick=async()=>{if(!ready)return;const type=but
  if(type==='pdf'){download(b,n);setStatus('PDF скачан.');goal('invitation_download')}else if(saveImage(b,n))goal('invitation_download');
  }catch(e){if(e.name!=='AbortError')setStatus('Не удалось сохранить. Попробуйте ещё раз.')}finally{if(v===serial)setReady(true)}});
 // Move the actual editable canvas into a large modal; exports still use the same canvas.
-let editingDialog=null;
+let editingDialog=null,selectEditField=null;
 function enlargeEditor(c){
  if(!ready||editingDialog)return;
  ImageTextEditor.close();
- const host=c.parentElement,marker=document.createComment('canvas position');
- c.before(marker);
+ const marker=document.createComment('canvas position');c.before(marker);
  const dialog=document.createElement('dialog');dialog.className='inv-edit-dialog';
  const done=document.createElement('button');done.type='button';done.className='inv-edit-done';done.textContent='Готово';
- const hint=document.createElement('p');hint.textContent='Нажмите на надпись и измените текст';
+ const hint=document.createElement('p');hint.textContent='Нажмите на надпись или выберите поле';
  const frame=document.createElement('div');frame.className='inv-edit-frame';
- dialog.append(done,hint,frame);frame.append(c);document.body.append(dialog);editingDialog=dialog;
- const restore=()=>{ImageTextEditor.close();marker.replaceWith(c);dialog.remove();editingDialog=null;};
- dialog.addEventListener('close',restore,{once:true});done.onclick=()=>dialog.close();
- dialog.showModal();
+ const outline=document.createElement('div');outline.className='inv-active-outline';
+ const controls=document.createElement('div');controls.className='inv-edit-controls';
+ const chooser=document.createElement('select');chooser.setAttribute('aria-label','Редактируемая надпись');
+ const entry=document.createElement('textarea');entry.rows=2;entry.placeholder='Введите текст';entry.setAttribute('aria-label','Текст надписи');
+ const ids=()=>[...new Set((editBoxes.get(c)||[]).flatMap(b=>Array.isArray(b.id)?b.id:[b.id]))].filter(id=>document.getElementById(id));
+ for(const id of ids()){const option=document.createElement('option');option.value=id;option.textContent=document.querySelector('label[for="'+id+'"]')?.textContent||id;chooser.append(option)}
+ let field=null,input=entry;
+ function highlight(){const box=(editBoxes.get(c)||[]).find(b=>b.id===field?.id||Array.isArray(b.id)&&b.id.includes(field?.id));outline.hidden=!box;if(!box)return;Object.assign(outline.style,{left:100*(box.x-box.w/2)/c.width+'%',top:100*(box.y-box.h/2)/c.height+'%',width:100*box.w/c.width+'%',height:100*box.h/c.height+'%'})}
+ function bind(id,focus){field=document.getElementById(id);if(!field)return;chooser.value=id;const picker=['date','time'].includes(field.type);const newInput=document.createElement(picker?'input':'textarea');if(picker)newInput.type=field.type;else{newInput.rows=2;newInput.maxLength=field.maxLength>0?field.maxLength:240}newInput.setAttribute('aria-label',chooser.selectedOptions[0]?.textContent||'Текст');newInput.value=field.value;input.replaceWith(newInput);input=newInput;input.oninput=()=>{field.value=input.value;field.dispatchEvent(new Event('input',{bubbles:true}));requestAnimationFrame(highlight)};highlight();if(focus)input.focus({preventScroll:true})}
+ selectEditField=box=>{const id=Array.isArray(box.id)?box.id[0]:box.id;bind(id,true)};
+ chooser.onchange=()=>bind(chooser.value,true);
+ controls.append(chooser,entry);dialog.append(done,hint,frame,controls);frame.append(c,outline);document.body.append(dialog);editingDialog=dialog;
+ const vv=window.visualViewport;
+ function fit(){const height=vv?.height||window.innerHeight;dialog.style.maxHeight=Math.max(150,height-12)+'px';dialog.style.top=(vv?.offsetTop||0)+'px';dialog.style.margin='0 auto';const reserved=done.offsetHeight+hint.offsetHeight+controls.offsetHeight+65;frame.style.width=Math.max(60,Math.min(dialog.clientWidth-20,(height-reserved)*c.width/c.height))+'px';highlight()}
+ const restore=()=>{vv?.removeEventListener('resize',fit);vv?.removeEventListener('scroll',fit);window.removeEventListener('resize',fit);marker.replaceWith(c);dialog.remove();editingDialog=null;selectEditField=null};
+ dialog.addEventListener('close',restore,{once:true});done.onclick=()=>dialog.close();dialog.showModal();bind(chooser.value,false);fit();vv?.addEventListener('resize',fit);vv?.addEventListener('scroll',fit);window.addEventListener('resize',fit);
 }
-const editStyle=document.createElement('style');editStyle.textContent='.inv-edit-dialog{border:0;border-radius:16px;padding:10px;width:min(96vw,540px);max-height:94dvh;overflow:auto;background:#fffaf7;color:#493841;margin:auto}.inv-edit-dialog::backdrop{background:#21171bdb}.inv-edit-done{display:block;margin:0 0 6px auto;border:0;border-radius:9px;padding:10px 20px;background:#8e596d;color:white;font:inherit}.inv-edit-dialog p{text-align:center;font-size:13px;margin:6px 0 10px}.inv-edit-frame{position:relative;width:100%;margin:auto}.inv-edit-frame canvas{display:block;width:100%;height:auto;aspect-ratio:3/4;touch-action:manipulation}.inv-edit-dialog .image-text-surface{z-index:5}';document.head.append(editStyle);
-for(const [c,side] of [[front,'lico'],[back,'oborot']]){
+const editStyle=document.createElement('style');editStyle.textContent='.inv-edit-dialog{border:0;border-radius:16px;padding:10px;width:min(96vw,540px);max-height:94dvh;overflow:auto;background:#fffaf7;color:#493841;position:fixed;bottom:auto;left:0;right:0;box-sizing:border-box}.inv-edit-dialog::backdrop{background:#21171bdb}.inv-edit-done{display:block;margin:0 0 6px auto;border:0;border-radius:9px;padding:8px 20px;background:#8e596d;color:white;font:inherit}.inv-edit-dialog p{text-align:center;font-size:12px;margin:4px 0}.inv-edit-frame{position:relative;width:100%;margin:auto}.inv-edit-frame canvas{display:block;width:100%;height:auto;aspect-ratio:3/4;touch-action:manipulation}.inv-active-outline{position:absolute;border:1px solid #a76d89;box-shadow:0 0 0 1px white;pointer-events:none;box-sizing:border-box}.inv-edit-controls{display:grid;gap:5px;margin-top:8px}.inv-edit-controls select,.inv-edit-controls textarea,.inv-edit-controls input{box-sizing:border-box;width:100%;font-size:16px;border:1px solid #dfcfd5;border-radius:8px;padding:7px;background:white;color:#493841;min-height:34px}.inv-edit-controls textarea{resize:none}';document.head.append(editStyle);
+for(const c of [front,back]){
  c.tabIndex=0;c.style.cursor='pointer';
  ImageTextEditor.zoomButton(c.parentElement,c,()=>enlargeEditor(c),'Увеличить и редактировать');
- function edit(box){if(ready&&box)ImageTextEditor.open(c,c.parentElement,box,box.id)}
  c.addEventListener('click',e=>{
   if(!editingDialog){enlargeEditor(c);return}
   const r=c.getBoundingClientRect(),x=(e.clientX-r.left)*c.width/r.width,y=(e.clientY-r.top)*c.height/r.height;
-  const box=editBoxes.get(c).filter(b=>Math.abs(x-b.x)<=b.w/2+22&&Math.abs(y-b.y)<=b.h/2+18).sort((a,b)=>Math.abs(a.y-y)-Math.abs(b.y-y))[0];edit(box);
+  const box=(editBoxes.get(c)||[]).filter(b=>Math.abs(x-b.x)<=b.w/2+22&&Math.abs(y-b.y)<=b.h/2+18).sort((a,b)=>Math.abs(a.y-y)-Math.abs(b.y-y))[0];if(box)selectEditField?.(box);
  });
- c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!editingDialog)enlargeEditor(c);else edit(editBoxes.get(c)[0])}});
+ c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!editingDialog)enlargeEditor(c)}});
 }
 // Browse designs directly from the live preview, without resetting invitation details.
 const form=document.querySelector('.fields');
