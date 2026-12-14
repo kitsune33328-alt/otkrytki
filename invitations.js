@@ -96,7 +96,7 @@ function draw(){
  watermark(h,backInk);
  prepareShare();
 }
-async function choose(id,reset=true){const d=templates.find(t=>t.id===id);if(!d)return;const previous=design;design=d;single=!!d.single;if(single)lastSingle=id;else lastPair=id;updateMode();renderGallery();photo=null;shareFile=null;++renderVersion;const v=++serial;setReady(false);setStatus('Загрузка шаблона…');document.querySelectorAll('[data-template]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.template===id)));
+async function choose(id,reset=true){const d=templates.find(t=>t.id===id);if(!d)return;const previous=design;design=d;single=!!d.single;if(single)lastSingle=id;else lastPair=id;updateMode();renderGallery();updatePreviewNav();photo=null;shareFile=null;++renderVersion;const v=++serial;setReady(false);setStatus('Загрузка шаблона…');document.querySelectorAll('[data-template]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.template===id)));
  if(!reset&&previous?.bg!==d.bg){$('frontColor').value=d.ink;$('backColor').value=d.body}if(reset){for(const k of ['title','subtitle','coverExtra','greeting','message','date','time','place','footer'])$(k).value=d[k]||'';$('frontColor').value=d.ink;$('backColor').value=d.body;$('font').value='serif'}
  try{const [im]=await Promise.all([load(d.bg),document.fonts?Promise.all([document.fonts.load('80px InviteSerif'),document.fonts.load('italic 35px InviteSerif'),document.fonts.load('35px InviteSans')]).catch(()=>{}):null]);if(v!==serial)return;photo=im;assetName=id;draw();setReady(true);setStatus('');if(reset)goal('invitation_template_select')}
  catch(e){if(v===serial)setStatus('Не удалось загрузить фон. Выберите другой шаблон.')}
@@ -184,5 +184,39 @@ buttons.forEach(button=>button.onclick=async()=>{if(!ready)return;const type=but
  }catch(e){if(e.name!=='AbortError')setStatus('Не удалось сохранить. Попробуйте ещё раз.')}finally{if(v===serial)setReady(true)}});
 // A tap on either preview side opens the image inside the site instead of the OS file viewer.
 for(const [c,side] of [[front,'lico'],[back,'oborot']]){c.tabIndex=0;c.style.cursor='zoom-in';const open=async()=>{if(!ready)return;try{openImagePreview(await asBlob(c),'priglashenie-'+assetName+'-'+side+'.png')}catch(e){setStatus('Не удалось открыть изображение.')}};c.addEventListener('click',open);c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})}
+// Browse designs directly from the live preview, without resetting invitation details.
+const previewPair=document.querySelector('.preview .pair');
+const previewNav=document.createElement('div');previewNav.className='inv-preview-nav';
+previewPair.before(previewNav);previewNav.append(previewPair);
+function makeNavButton(dir,label,symbol){
+ const b=document.createElement('button');b.type='button';b.className='inv-design-arrow '+dir;b.setAttribute('aria-label',label);b.textContent=symbol;return b;
+}
+const prevDesign=makeNavButton('prev','Предыдущий дизайн','‹'),nextDesign=makeNavButton('next','Следующий дизайн','›');
+previewNav.append(prevDesign,nextDesign);
+const designCount=document.createElement('p');designCount.className='inv-design-count';designCount.setAttribute('aria-live','polite');previewNav.after(designCount);
+function updatePreviewNav(){
+ const items=available(),idx=items.findIndex(t=>t.id===design?.id);
+ prevDesign.hidden=nextDesign.hidden=items.length<2;
+ designCount.textContent=idx<0?'':'Дизайн '+(idx+1)+' из '+items.length;
+}
+function stepDesign(delta){
+ const items=available(),idx=items.findIndex(t=>t.id===design?.id);if(items.length<2||idx<0)return;
+ edited=true;choose(items[(idx+delta+items.length)%items.length].id,false);goal('invitation_template_select');
+}
+prevDesign.onclick=()=>stepDesign(-1);nextDesign.onclick=()=>stepDesign(1);
+let swipe=null,suppressPreviewClick=0;
+previewPair.addEventListener('pointerdown',e=>{
+ if(e.pointerType!=='touch'||!e.isPrimary)return;
+ swipe={id:e.pointerId,x:e.clientX,y:e.clientY};
+});
+previewPair.addEventListener('pointercancel',e=>{if(swipe?.id===e.pointerId)swipe=null});
+previewPair.addEventListener('pointerup',e=>{
+ if(swipe?.id!==e.pointerId)return;
+ const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;swipe=null;
+ if(Math.abs(dx)>=42&&Math.abs(dx)>Math.abs(dy)*1.35){
+  suppressPreviewClick=Date.now()+400;stepDesign(dx<0?1:-1);
+ }
+});
+previewPair.addEventListener('click',e=>{if(Date.now()<suppressPreviewClick){e.preventDefault();e.stopImmediatePropagation()}},true);
 const params=new URLSearchParams(location.search),requested=params.get('template');choose(templates.some(t=>t.id===requested)?requested:params.get('format')==='single'?lastSingle:templates[0].id);
 })();
