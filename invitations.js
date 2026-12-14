@@ -32,8 +32,8 @@ function wrap(g,text,width){
 }
 const editBoxes=new Map([[front,[]],[back,[]]]);
 function editableText(g,id,text,x,y,width,height,size,style,color,minSize=15){
- if(text.trim())editBoxes.get(g.canvas).push({id,x,y,w:width,h:height});
- drawText(g,text,x,y,width,height,size,style,color,minSize);
+ const metrics=drawText(g,text,x,y,width,height,size,style,color,minSize);
+ if(metrics){const m=g.getTransform(),cx=m.a*x+m.c*y+m.e,cy=m.b*x+m.d*y+m.f;editBoxes.get(g.canvas).push({id,x:cx,y:cy,w:width,h:height,width,color,angle:Math.atan2(m.b,m.a),...metrics})}
 }
 function drawText(g,text,x,y,width,height,size,style,color,minSize=15){
  if(!text.trim())return;
@@ -56,6 +56,7 @@ function drawText(g,text,x,y,width,height,size,style,color,minSize=15){
  const step=size*1.15;
  // maxWidth safely compresses any remaining very long unbroken token without cutting it.
  lines.forEach((s,i)=>g.fillText(s,x,y+(i-(lines.length-1)/2)*step,width));
+ return {size,step,lines:lines.length,font:g.font};
 }
 function cap(g,s,x,y,col,size=24,width=760){drawText(g,s,x,y,width,52,size,'SIZEpx InviteSans, sans-serif',col)}
 function rule(g,x,y,c,span=90){g.strokeStyle=c;g.fillStyle=c;g.lineWidth=1.5;g.beginPath();g.moveTo(x-span,y);g.lineTo(x-15,y);g.moveTo(x+15,y);g.lineTo(x+span,y);g.stroke();g.beginPath();g.moveTo(x,y-9);g.lineTo(x+6,y);g.lineTo(x,y+9);g.lineTo(x-6,y);g.closePath();g.fill()}
@@ -65,7 +66,7 @@ function formatDate(s){if(!s)return '';const date=new Date(s+'T12:00:00');return
 function watermark(g,ink){g.save();g.globalAlpha=.85;cap(g,'♡ otkrytki-365.ru ♡',450,1160,ink,17,400);g.restore()}
 function drawSingle(g,d,ser,italic,sans,ink){
  const [x,top,w,height]=d.area, width=w*.97;g.save();if(d.id==="single-teddy"){g.translate(x,top+height/2);g.rotate(-3*Math.PI/180);g.translate(-x,-top-height/2);}g.beginPath();g.rect(x-w/2,top,w,height);g.clip();
- const items=[['title',$('title').value,2.0,68,ser],['subtitle',$('subtitle').value,1,31,italic],['coverExtra',$('coverExtra').value,1,39,ser],['greeting',$('greeting').value,1.15,42,italic],['message',$('message').value,2.6,32,sans],[['date','time'],[formatDate($('date').value),$('time').value].filter(Boolean).join(' • '),1.35,38,ser],['place',$('place').value,1.6,31,sans],['footer',$('footer').value,1.15,28,italic]].filter(t=>t[1].trim());
+ const items=[['title',$('title').value,2.0,68,ser],['subtitle',$('subtitle').value,1,31,italic],['coverExtra',$('coverExtra').value,1,39,ser],['greeting',$('greeting').value,1.15,42,italic],['message',$('message').value,2.6,32,sans],['date',formatDate($('date').value),.8,38,ser],['time',$('time').value,.55,32,ser],['place',$('place').value,1.6,31,sans],['footer',$('footer').value,1.15,28,italic]].filter(t=>t[1].trim());
  const markHeight=Math.max(13,height*.045), logoHeight=logo?Math.min(55,height*.12):0, available=height-markHeight-logoHeight, unit=available/Math.max(1,items.reduce((n,t)=>n+t[2],0));let y=top;
  for(const [id,value,weight,size,style] of items){const row=unit*weight;editableText(g,id,value,x,y+row/2,width,row*.93,Math.min(size,Math.max(10,Math.floor(row*.69))),style,ink,6);y+=row;}
  if(logo){const r=Math.min(w*.3/logo.naturalWidth,logoHeight/logo.naturalHeight);g.drawImage(logo,x-logo.naturalWidth*r/2,y,logo.naturalWidth*r,logo.naturalHeight*r);y+=logoHeight;}
@@ -82,7 +83,7 @@ function drawNewCover(g,d,ser,italic,ink){
 }
 function draw(){
  if(!photo||!design)return;editBoxes.set(front,[]);editBoxes.set(back,[]);const d=design,g=front.getContext('2d'),h=back.getContext('2d'),f=$('font').value==='modern'?'InviteSans, sans-serif':$('font').value==='script'?'"Great Vibes", InviteSerif, Georgia':'InviteSerif, Georgia',ser='SIZEpx '+f,italic='italic SIZEpx InviteSerif, Georgia',sans='SIZEpx InviteSans, sans-serif',frontInk=$('frontColor').value,backInk=$('backColor').value;
- g.clearRect(0,0,900,1200);cover(g,photo);if(single){drawSingle(g,d,ser,italic,sans,frontInk);h.clearRect(0,0,900,1200);prepareShare();return}if(d.area){drawNewCover(g,d,ser,italic,frontInk)}else{const [x,y,w]=d.safe;
+ g.clearRect(0,0,900,1200);cover(g,photo);if(single){drawSingle(g,d,ser,italic,sans,frontInk);h.clearRect(0,0,900,1200);ImageTextEditor.refresh(front,editBoxes.get(front));prepareShare();return}if(d.area){drawNewCover(g,d,ser,italic,frontInk)}else{const [x,y,w]=d.safe;
  cap(g,'ПРИГЛАШЕНИЕ',x,y-155,frontInk,22,w);rule(g,x,y-115,frontInk,56);
  editableText(g,'title',$('title').value,x,y,w,180,81,ser,frontInk);
  editableText(g,'subtitle',$('subtitle').value,x,y+132,w,76,35,italic,frontInk);
@@ -99,9 +100,10 @@ function draw(){
  editableText(h,'footer',$('footer').value,450,994,700,92,36,italic,backInk);
  if(logo){const r=Math.min(150/logo.naturalWidth,65/logo.naturalHeight);h.drawImage(logo,450-logo.naturalWidth*r/2,1060,logo.naturalWidth*r,logo.naturalHeight*r)}
  watermark(h,backInk);
+ ImageTextEditor.refresh(front,editBoxes.get(front));ImageTextEditor.refresh(back,editBoxes.get(back));
  prepareShare();
 }
-async function choose(id,reset=true){const d=templates.find(t=>t.id===id);if(!d)return;ImageTextEditor.close();const previous=design;design=d;single=!!d.single;if(single)lastSingle=id;else lastPair=id;updateMode();renderGallery();updatePreviewNav();photo=null;shareFile=null;++renderVersion;const v=++serial;setReady(false);setStatus('Загрузка шаблона…');document.querySelectorAll('[data-template]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.template===id)));
+async function choose(id,reset=true,fromPreview=false){const d=templates.find(t=>t.id===id);if(!d)return;ImageTextEditor.close();const previous=design;design=d;single=!!d.single;if(single)lastSingle=id;else lastPair=id;if(!fromPreview){updateMode();renderGallery()}updatePreviewNav();photo=null;shareFile=null;++renderVersion;const v=++serial;setReady(false);setStatus('Загрузка шаблона…');document.querySelectorAll('[data-template]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.template===id)));
  if(!reset&&previous?.bg!==d.bg){$('frontColor').value=d.ink;$('backColor').value=d.body}if(reset){for(const k of ['title','subtitle','coverExtra','greeting','message','date','time','place','footer'])$(k).value=d[k]||'';$('frontColor').value=d.ink;$('backColor').value=d.body;$('font').value='serif'}
  try{const [im]=await Promise.all([load(d.bg),document.fonts?Promise.all([document.fonts.load('80px InviteSerif'),document.fonts.load('italic 35px InviteSerif'),document.fonts.load('35px InviteSans')]).catch(()=>{}):null]);if(v!==serial)return;photo=im;assetName=id;draw();setReady(true);setStatus('');if(reset)goal('invitation_template_select')}
  catch(e){if(v===serial)setStatus('Не удалось загрузить фон. Выберите другой шаблон.')}
@@ -149,7 +151,7 @@ function renderGallery(){
  }
  more.hidden=items.length<=visibleCount;scheduleMiniFit();
 }
-function updateMode(){document.querySelector('.workspace').classList.toggle('single-mode',single);modeSwitch.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.mode==='single')===single)));front.setAttribute('aria-label',single?'Приглашение':'Обложка приглашения');front.parentElement.querySelector('figcaption').textContent=single?'Приглашение':'Обложка';back.parentElement.hidden=single;document.querySelector('[data-export="front"]').hidden=single;document.querySelector('[data-export="back"]').hidden=single;$('backColor').parentElement.hidden=single;document.querySelector('label[for="frontColor"]').textContent=single?'Цвет текста':'Цвет обложки (текст)';document.querySelector('.fields h2').textContent=single?'Текст приглашения':'Обложка';document.querySelector('.preview .hint').textContent=single&&design.area[3]<350?'Для этого компактного шаблона лучше выбрать короткий текст. Нажмите на текст карточки, чтобы изменить его. Лупа — увеличение.':'Нажмите на текст карточки, чтобы изменить его. Лупа — увеличение.';document.querySelectorAll('.categories a').forEach(a=>{const u=new URL(a.href);if(single)u.searchParams.set('format','single');else u.searchParams.delete('format');a.href=u.pathname+u.search})}
+function updateMode(){document.querySelector('.workspace').classList.toggle('single-mode',single);modeSwitch.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.mode==='single')===single)));front.setAttribute('aria-label',single?'Приглашение':'Обложка приглашения');front.parentElement.querySelector('figcaption').textContent=single?'Приглашение':'Обложка';back.parentElement.hidden=single;document.querySelector('[data-export="front"]').hidden=single;document.querySelector('[data-export="back"]').hidden=single;$('backColor').parentElement.hidden=single;document.querySelector('label[for="frontColor"]').textContent=single?'Цвет текста':'Цвет обложки (текст)';document.querySelector('.fields h2').textContent=single?'Текст приглашения':'Обложка';document.querySelector('.preview .hint').textContent=single&&design.area[3]<350?'Для компактного шаблона выбирайте короткий текст. Нажмите на надпись и печатайте прямо на карточке.':'Нажмите на надпись и печатайте прямо на карточке. Лупа — увеличение.';document.querySelectorAll('.categories a').forEach(a=>{const u=new URL(a.href);if(single)u.searchParams.set('format','single');else u.searchParams.delete('format');a.href=u.pathname+u.search})}
 more.onclick=()=>{visibleCount+=6;renderGallery()};
 modeSwitch.querySelectorAll('button').forEach(b=>b.onclick=()=>{const next=b.dataset.mode==='single';if(next===single)return;const match=(next?singleTemplates:[...originals,...pairVariants]).find(t=>t.bg===design.bg);visibleCount=6;choose(match?.id||(next?lastSingle:lastPair),false)});
 $('logo').addEventListener('change',()=>{const file=$('logo').files[0];if(!file)return;if(!/^image\//.test(file.type)||file.size>12*1024*1024){setStatus('Выберите изображение до 12 МБ.');$('logo').value='';return}const u=URL.createObjectURL(file),im=new Image;im.onload=()=>{URL.revokeObjectURL(u);logo=im;draw();setStatus('Логотип добавлен')};im.onerror=()=>{URL.revokeObjectURL(u);setStatus('Не удалось прочитать изображение')};im.src=u});
@@ -192,7 +194,7 @@ for(const [c,side] of [[front,'lico'],[back,'oborot']]){
  c.tabIndex=0;c.style.cursor='text';
  const zoom=async()=>{if(!ready)return;try{openImagePreview(await asBlob(c),'priglashenie-'+assetName+'-'+side+'.png')}catch(e){setStatus('Не удалось открыть изображение.')}};
  ImageTextEditor.zoomButton(c.parentElement,c,zoom,side==='lico'?'Увеличить обложку':'Увеличить детали приглашения');
- function edit(box){if(ready&&box)ImageTextEditor.open(c,document.querySelector('.inv-preview-nav'),box,box.id)}
+ function edit(box){if(ready&&box)ImageTextEditor.open(c,c.parentElement,box,box.id)}
  c.addEventListener('click',e=>{
   const r=c.getBoundingClientRect(),x=(e.clientX-r.left)*c.width/r.width,y=(e.clientY-r.top)*c.height/r.height;
   const box=editBoxes.get(c).filter(b=>Math.abs(x-b.x)<=b.w/2+22&&Math.abs(y-b.y)<=b.h/2+18).sort((a,b)=>Math.abs(a.y-y)-Math.abs(b.y-y))[0];edit(box);
@@ -216,18 +218,19 @@ function updatePreviewNav(){
 }
 function stepDesign(delta){
  const items=available(),idx=items.findIndex(t=>t.id===design?.id);if(items.length<2||idx<0)return;
- edited=true;choose(items[(idx+delta+items.length)%items.length].id,false);goal('invitation_template_select');
+ edited=true;choose(items[(idx+delta+items.length)%items.length].id,false,true);goal('invitation_template_select');
 }
 prevDesign.onclick=()=>stepDesign(-1);nextDesign.onclick=()=>stepDesign(1);
 let swipe=null,suppressPreviewClick=0;
 previewPair.addEventListener('pointerdown',e=>{
- if(e.pointerType!=='touch'||!e.isPrimary)return;
+ if(e.pointerType!=='touch'||!e.isPrimary||e.target.classList.contains('image-text-direct'))return;
  swipe={id:e.pointerId,x:e.clientX,y:e.clientY};
 });
-previewPair.addEventListener('pointercancel',e=>{if(swipe?.id===e.pointerId)swipe=null});
+previewPair.addEventListener('pointercancel',e=>{if(swipe?.id===e.pointerId){swipe=null;suppressPreviewClick=Date.now()+400}});
 previewPair.addEventListener('pointerup',e=>{
  if(swipe?.id!==e.pointerId)return;
  const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y;swipe=null;
+ if(Math.hypot(dx,dy)>12)suppressPreviewClick=Date.now()+400;
  if(Math.abs(dx)>=42&&Math.abs(dx)>Math.abs(dy)*1.35){
   suppressPreviewClick=Date.now()+400;stepDesign(dx<0?1:-1);
  }
