@@ -33,7 +33,7 @@ function wrap(g,text,width){
 const editBoxes=new Map([[front,[]],[back,[]]]);
 function editableText(g,id,text,x,y,width,height,size,style,color,minSize=15){
  const metrics=drawText(g,text,x,y,width,height,size,style,color,minSize);
- if(metrics){const m=g.getTransform(),cx=m.a*x+m.c*y+m.e,cy=m.b*x+m.d*y+m.f;editBoxes.get(g.canvas).push({id,x:cx,y:cy,w:width,h:height,width,color,angle:Math.atan2(m.b,m.a),...metrics})}
+ {const m=g.getTransform(),cx=m.a*x+m.c*y+m.e,cy=m.b*x+m.d*y+m.f;editBoxes.get(g.canvas).push({id,x:cx,y:cy,w:width,h:height,width,color,angle:Math.atan2(m.b,m.a),...(metrics||{size,step:size*1.15,lines:1,font:style.replace('SIZE',size)})})}
 }
 function drawText(g,text,x,y,width,height,size,style,color,minSize=15){
  if(!text.trim())return;
@@ -66,7 +66,7 @@ function formatDate(s){if(!s)return '';const date=new Date(s+'T12:00:00');return
 function watermark(g,ink){g.save();g.globalAlpha=.85;cap(g,'♡ otkrytki-365.ru ♡',450,1160,ink,17,400);g.restore()}
 function drawSingle(g,d,ser,italic,sans,ink){
  const [x,top,w,height]=d.area, width=w*.97;g.save();if(d.id==="single-teddy"){g.translate(x,top+height/2);g.rotate(-3*Math.PI/180);g.translate(-x,-top-height/2);}g.beginPath();g.rect(x-w/2,top,w,height);g.clip();
- const items=[['title',$('title').value,2.0,68,ser],['subtitle',$('subtitle').value,1,31,italic],['coverExtra',$('coverExtra').value,1,39,ser],['greeting',$('greeting').value,1.15,42,italic],['message',$('message').value,2.6,32,sans],['date',formatDate($('date').value),.8,38,ser],['time',$('time').value,.55,32,ser],['place',$('place').value,1.6,31,sans],['footer',$('footer').value,1.15,28,italic]].filter(t=>t[1].trim());
+ const items=[['title',$('title').value,2.0,68,ser],['subtitle',$('subtitle').value,1,31,italic],['coverExtra',$('coverExtra').value,1,39,ser],['greeting',$('greeting').value,1.15,42,italic],['message',$('message').value,2.6,32,sans],['date',formatDate($('date').value),.8,38,ser],['time',$('time').value,.55,32,ser],['place',$('place').value,1.6,31,sans],['footer',$('footer').value,1.15,28,italic]];
  const markHeight=Math.max(13,height*.045), logoHeight=logo?Math.min(55,height*.12):0, available=height-markHeight-logoHeight, unit=available/Math.max(1,items.reduce((n,t)=>n+t[2],0));let y=top;
  for(const [id,value,weight,size,style] of items){const row=unit*weight;editableText(g,id,value,x,y+row/2,width,row*.93,Math.min(size,Math.max(10,Math.floor(row*.69))),style,ink,6);y+=row;}
  if(logo){const r=Math.min(w*.3/logo.naturalWidth,logoHeight/logo.naturalHeight);g.drawImage(logo,x-logo.naturalWidth*r/2,y,logo.naturalWidth*r,logo.naturalHeight*r);y+=logoHeight;}
@@ -103,7 +103,7 @@ function draw(){
  ImageTextEditor.refresh(front,editBoxes.get(front));ImageTextEditor.refresh(back,editBoxes.get(back));
  prepareShare();
 }
-async function choose(id,reset=true,fromPreview=false){const d=templates.find(t=>t.id===id);if(!d)return;ImageTextEditor.close();const previous=design;design=d;single=!!d.single;if(single)lastSingle=id;else lastPair=id;if(!fromPreview){updateMode();renderGallery()}updatePreviewNav();photo=null;shareFile=null;++renderVersion;const v=++serial;setReady(false);setStatus('Загрузка шаблона…');document.querySelectorAll('[data-template]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.template===id)));
+async function choose(id,reset=true,fromPreview=false){const d=templates.find(t=>t.id===id);if(!d)return;ImageTextEditor.close();const previous=design;design=d;single=!!d.single;if(single)lastSingle=id;else lastPair=id;if(!fromPreview){updateMode();renderGallery()}else{document.querySelectorAll('[data-template]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.template===id)))}updatePreviewNav();photo=null;shareFile=null;++renderVersion;const v=++serial;setReady(false);setStatus('Загрузка шаблона…');document.querySelectorAll('[data-template]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.template===id)));
  if(!reset&&previous?.bg!==d.bg){$('frontColor').value=d.ink;$('backColor').value=d.body}if(reset){for(const k of ['title','subtitle','coverExtra','greeting','message','date','time','place','footer'])$(k).value=d[k]||'';$('frontColor').value=d.ink;$('backColor').value=d.body;$('font').value='serif'}
  try{const [im]=await Promise.all([load(d.bg),document.fonts?Promise.all([document.fonts.load('80px InviteSerif'),document.fonts.load('italic 35px InviteSerif'),document.fonts.load('35px InviteSans')]).catch(()=>{}):null]);if(v!==serial)return;photo=im;assetName=id;draw();setReady(true);setStatus('');if(reset)goal('invitation_template_select')}
  catch(e){if(v===serial)setStatus('Не удалось загрузить фон. Выберите другой шаблон.')}
@@ -147,7 +147,7 @@ function renderGallery(){
    const date=document.createElement('span');date.className='mini-date';date.textContent=formatDate(t.date)||t.time||'';
    detail.append(greeting,lines,date);pair.append(f,detail);b.append(pair)
   }
-  b.onclick=()=>{choose(t.id,!edited);$('editor').scrollIntoView({block:'start',behavior:'smooth'})};grid.append(b);
+  b.onclick=()=>{choose(t.id,!edited)};grid.append(b);
  }
  more.hidden=items.length<=visibleCount;scheduleMiniFit();
 }
@@ -202,6 +202,10 @@ for(const [c,side] of [[front,'lico'],[back,'oborot']]){
  c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();edit(editBoxes.get(c)[0])}});
 }
 // Browse designs directly from the live preview, without resetting invitation details.
+const form=document.querySelector('.fields');
+const settings=document.createElement('details');settings.className='inv-settings';
+const summary=document.createElement('summary');summary.textContent='Настройки текста и оформления';settings.append(summary);form.before(settings);settings.append(form);
+const style=document.createElement('style');style.textContent='.workspace{display:block;overflow-anchor:none}.preview{position:relative;top:auto;max-width:820px;margin:auto}.inv-settings{max-width:820px;margin:12px auto}.inv-settings summary{cursor:pointer;text-align:center;padding:12px;color:#814c61}.inv-settings .fields{margin-top:8px}.preview .pair{gap:0}.preview .pair figure{position:relative}.template-list{overflow-anchor:none}@media(max-width:650px){.template-list,.template-list.design-single{display:flex;overflow-x:auto;scroll-snap-type:x proximity;touch-action:pan-x pan-y;padding:4px;gap:8px}.template-list .template{flex:0 0 72%;scroll-snap-align:start}.template-list.design-single .template{flex-basis:42%}.preview{padding:8px}.inv-preview-nav{padding:0 4px}}@media print{.inv-settings{display:none!important}}';document.head.append(style);
 const previewPair=document.querySelector('.preview .pair');
 const previewNav=document.createElement('div');previewNav.className='inv-preview-nav';
 previewPair.before(previewNav);previewNav.append(previewPair);
