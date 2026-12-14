@@ -38,27 +38,45 @@ document.addEventListener('click', async function(e) {
  const detailLink=document.createElement('a');detailLink.textContent='Страница открытки';detailLink.hidden=true;detailLink.style.cssText='display:block;text-align:center;margin-top:10px;background:transparent;color:#8d596b';dialog.append(detailLink);
  const img=dialog.querySelector('img'),dl=dialog.querySelector('a'),share=dialog.querySelector('.postcard-preview-actions button'),status=dialog.querySelector('p');
  const video=dialog.querySelector('video');let isVideo=false;
- let previewUrl='';
+ let previewUrl='', previewFallback='', prepareController=null;
  const metric=(goal,details={})=>{try{if(location.hostname==='otkrytki-365.ru'&&localStorage.getItem('privacyChoiceV2')==='analytics'&&typeof window.ym==='function')window.ym(114958834,'reachGoal',goal,details);}catch(e){}};
  let cardDetails={};
 
  dialog.querySelector('.postcard-preview-close').onclick=()=>dialog.close();
  dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
- dialog.addEventListener('close',()=>{img.removeAttribute('src');video.pause();video.removeAttribute('src');video.load();generation++;prepared=null;status.textContent=''});
+ dialog.addEventListener('close',()=>{if(prepareController)prepareController.abort();prepareController=null;img.removeAttribute('src');img.style.removeProperty('width');img.style.removeProperty('aspect-ratio');video.pause();video.removeAttribute('src');video.load();generation++;prepared=null;status.textContent=''});
+ img.addEventListener('error',()=>{if(dialog.open&&previewFallback&&img.src!==previewFallback){const fallback=previewFallback;previewFallback='';img.src=fallback;}else if(dialog.open&&!isVideo){status.textContent='Не удалось открыть превью. Попробуйте скачать открытку.';}});
  document.addEventListener('click',e=>{
   const a=e.target.closest('a.media-open');const source=a?.querySelector('img,video');
   if(!source||e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||typeof dialog.showModal!=='function')return;
   e.preventDefault();const article=a.closest('article');const download=article?.querySelector('a[download]');const detail=article?.dataset.detail;detailLink.hidden=!detail;detailLink.style.display=detail?'block':'none';if(detail)detailLink.href=detail;else detailLink.removeAttribute('href');
-  isVideo=source.tagName==='VIDEO';previewUrl=isVideo?(source.currentSrc||source.querySelector('source')?.dataset.src||source.querySelector('source')?.src||a.href):(source.src||source.currentSrc);img.hidden=isVideo;img.style.display=isVideo?'none':'block';video.hidden=!isVideo;img.alt=source.alt||source.getAttribute('aria-label')||'';if(isVideo){video.src=previewUrl;video.play().catch(()=>{});}else img.src=previewUrl;
+  isVideo=source.tagName==='VIDEO';previewUrl=isVideo?(source.currentSrc||source.querySelector('source')?.dataset.src||source.querySelector('source')?.src||a.href):(source.currentSrc||source.src);previewFallback=isVideo?'':source.src;
+  img.hidden=isVideo;img.style.display=isVideo?'none':'block';video.hidden=!isVideo;img.alt=source.alt||source.getAttribute('aria-label')||'';
+  if(isVideo){video.src=previewUrl;video.play().catch(()=>{});}
+  else{
+   // Reuse the decoded responsive thumbnail already visible in the catalog.
+   // Known dimensions reserve space even before the image is decoded.
+   const w=source.naturalWidth||Number(source.getAttribute('width'));
+   const h=source.naturalHeight||Number(source.getAttribute('height'));
+   if(w>0&&h>0){img.style.width='min(100%, '+(56*w/h)+'dvh)';img.style.aspectRatio=w+' / '+h;}
+   else{img.style.removeProperty('width');img.style.removeProperty('aspect-ratio');}
+   img.decoding='async';img.src=previewUrl;
+  }
   dl.href=download?.href||previewUrl;dl.download=download?.getAttribute('download')||'otkrytka.webp';
-  cardDetails={card:source.alt||source.getAttribute('aria-label')||'',image:new URL(previewUrl,location.href).pathname};status.textContent='';if(!dialog.isConnected)document.body.append(dialog);dialog.showModal();metric('card_open',cardDetails);
+  cardDetails={card:source.alt||source.getAttribute('aria-label')||'',image:new URL(isVideo?previewUrl:(source.src||previewUrl),location.href).pathname};status.textContent='';if(!dialog.isConnected)document.body.append(dialog);dialog.showModal();metric('card_open',cardDetails);
  });
  let prepared=null, generation=0;
  const prepare=async()=>{
+  if(prepareController)prepareController.abort();
+  const controller=new AbortController();prepareController=controller;
   const token=++generation;prepared=null;share.disabled=true;share.textContent='Подготовка…';
-  for(const url of [dl.href,previewUrl]){
-   try{const res=await fetch(url,{mode:'cors',credentials:'omit'});if(!res.ok)continue;
-    const blob=await res.blob();if(!blob.size)continue;if(isVideo){if(!/^(video\/mp4|application\/octet-stream)/i.test(blob.type))continue;if(token!==generation)return;prepared=new File([blob],'otkrytka.mp4',{type:'video/mp4'});break;}if(!blob.type.startsWith('image/'))continue;
+  // Let the already-cached image paint before requesting full-resolution sharing bytes.
+  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+  if(token!==generation||controller.signal.aborted)return;
+  for(const url of new Set([dl.href,previewFallback||previewUrl,previewUrl])){
+   if(token!==generation||controller.signal.aborted)return;
+   try{const res=await fetch(url,{mode:'cors',credentials:new URL(url,location.href).origin===location.origin?'same-origin':'omit',signal:controller.signal});if(!res.ok)continue;
+    const blob=await res.blob();if(token!==generation||controller.signal.aborted)return;if(!blob.size)continue;if(isVideo){if(!/^(video\/mp4|application\/octet-stream)/i.test(blob.type))continue;if(token!==generation)return;prepared=new File([blob],'otkrytka.mp4',{type:'video/mp4'});break;}if(!blob.type.startsWith('image/'))continue;
     const ext=({'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif'})[blob.type]||'jpg';
     let file=new File([blob],'otkrytka.'+ext,{type:blob.type});
     if(blob.type!=='image/jpeg'){
@@ -67,13 +85,13 @@ document.addEventListener('click', async function(e) {
     if(token!==generation)return;prepared=file;break;
    }catch(e){}
   }
-  if(token===generation){share.disabled=false;share.textContent='Поделиться';}
+  if(token===generation){share.disabled=false;share.textContent='Поделиться';if(prepareController===controller)prepareController=null;}
  };
- document.addEventListener('click',e=>{if(e.target.closest('a.media-open')&&dialog.open)prepare()});
+ document.addEventListener('click',e=>{if(e.target.closest('a.media-open')&&dialog.open&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey)prepare()});
  dialog.addEventListener('close',()=>{generation++;prepared=null;});
  const linkButton=document.createElement('button');linkButton.type='button';linkButton.textContent='Поделиться ссылкой';linkButton.hidden=true;share.after(linkButton);
  const shareLink=()=>{
-  const url=previewUrl;
+  const url=previewFallback||previewUrl;
   if(navigator.share){navigator.share({title:img.alt||'Открытка',url}).catch(e=>{if(e.name!=='AbortError')showLink(url)});}
   else showLink(url);
  };
