@@ -219,9 +219,40 @@ for(const [c,side] of [[front,'lico'],[back,'oborot']]){
 }
 // Browse designs directly from the live preview, without resetting invitation details.
 const form=document.querySelector('.fields');
-const settings=document.createElement('details');settings.className='inv-settings';
-const summary=document.createElement('summary');summary.textContent='Настройки текста и оформления';settings.append(summary);form.before(settings);settings.append(form);
+const settings=document.createElement('div');settings.className='inv-settings';form.before(settings);settings.append(form);
+const appearance=document.createElement('details');appearance.className='inv-appearance';const appearanceTitle=document.createElement('summary');appearanceTitle.textContent='Шрифт, цвет и логотип';appearance.append(appearanceTitle);
+const heading=[...form.querySelectorAll('h2')].find(h=>h.textContent==='Оформление');if(heading){let node=heading.nextSibling;while(node){const next=node.nextSibling;appearance.append(node);node=next}heading.remove();form.append(appearance)}
+const variants={
+ 'novyy-god':['Приглашаем встретить Новый год вместе! Пусть этот вечер будет наполнен теплом и чудесами.','Давайте проводим старый год и встретим новый в кругу близких.','Ждём вас на праздничном вечере с улыбками, подарками и хорошим настроением.'],
+ 'korporativ':['Приглашаем вас на праздничный корпоратив. Отметим наши достижения вместе!','Пора отложить рабочие дела и провести прекрасный вечер в кругу коллег.','Будем рады видеть вас на торжественном вечере нашей команды.'],
+ 'den-rozhdeniya':['Приглашаю вас разделить со мной радость этого особенного дня.','Буду счастлива видеть вас на своём празднике! Давайте проведём этот день вместе.','Приглашаю на день рождения! Обещаю тёплую атмосферу и хорошее настроение.'],
+ 'svadba':['Приглашаем вас разделить с нами радость рождения нашей семьи.','В этот особенный день мы хотим быть рядом с самыми дорогими людьми. Ждём вас!','Будем счастливы видеть вас на нашей свадьбе и разделить с вами наше счастье.'],
+ 'yubiley':['Приглашаю вас на праздничный вечер в честь моего юбилея.','Хочу отметить этот важный день в кругу дорогих людей. Буду рад нашей встрече!','Приглашаю разделить со мной радость юбилея и провести незабываемый вечер.'],
+ 'detskiy-prazdnik':['Приглашаем на весёлый праздник с играми и сюрпризами!','Ждём маленьких гостей на праздник, полный улыбок и приключений.','Приходите веселиться, играть и праздновать вместе с нами!'],
+ 'vypusknoy':['Приглашаем отметить завершение важного этапа и начало новых приключений.','Разделите с нами радость выпускного вечера!','Ждём вас на торжественном празднике в честь нашего выпуска.'],
+ 'krestiny':['Приглашаем разделить с нашей семьёй радость крещения малыша.','Будем рады видеть близких в этот светлый и особенный день.','Приглашаем вас на крестины нашего малыша и семейный праздник.']
+};
+const textButton=document.createElement('button');textButton.type='button';textButton.className='inv-text-button';textButton.textContent='✦ Готовые тексты';$('message').before(textButton);
+let previousText=null;
+const undo=document.createElement('button');undo.type='button';undo.textContent='Отменить замену текста';undo.hidden=true;$('message').after(undo);undo.onclick=()=>{$('message').value=previousText;$('message').dispatchEvent(new Event('input',{bubbles:true}));undo.hidden=true};
+textButton.onclick=()=>{
+ const key=category||Object.keys(bases).find(k=>bases[k].kicker===design.kicker)||'';
+ const options=[...new Set([design.message,...(variants[key]||['Приглашаем вас на праздник! Будем рады встрече.','Разделите с нами радость этого особенного дня.','Ждём вас на торжественном вечере в кругу близких.'])])].filter(Boolean);
+ const d=document.createElement('dialog');d.className='inv-text-sheet';let index=0;
+ const close=document.createElement('button');close.type='button';close.textContent='Закрыть';close.onclick=()=>d.close();
+ const title=document.createElement('h2');title.textContent='Готовые тексты';
+ const body=document.createElement('div');body.className='inv-text-option';body.setAttribute('aria-live','polite');
+ const nav=document.createElement('div');nav.className='inv-text-nav';
+ const prev=document.createElement('button'),next=document.createElement('button'),count=document.createElement('span');prev.textContent='‹';next.textContent='›';prev.setAttribute('aria-label','Предыдущий текст');next.setAttribute('aria-label','Следующий текст');nav.append(prev,count,next);
+ function show(){body.textContent=options[index];count.textContent=(index+1)+' / '+options.length}
+ function step(n){index=(index+n+options.length)%options.length;show()}prev.onclick=()=>step(-1);next.onclick=()=>step(1);
+ let start=null;body.addEventListener('touchstart',e=>{start=e.touches[0].clientX},{passive:true});body.addEventListener('touchend',e=>{if(start!==null){const dx=e.changedTouches[0].clientX-start;if(Math.abs(dx)>40)step(dx<0?1:-1);start=null}},{passive:true});
+ const apply=document.createElement('button');apply.type='button';apply.className='primary';apply.textContent='Использовать этот текст';apply.onclick=()=>{previousText=$('message').value;$('message').value=options[index];$('message').dispatchEvent(new Event('input',{bubbles:true}));undo.hidden=false;d.close()};
+ d.append(close,title,body,nav,apply);document.body.append(d);d.addEventListener('close',()=>d.remove(),{once:true});show();d.showModal();
+};
+const seo=document.querySelector('article.seo');if(seo){const info=document.createElement('details');info.className='inv-help';const label=document.createElement('summary');label.textContent='Как создать приглашение';info.append(label);seo.before(info);info.append(seo)}
 const style=document.createElement('style');style.textContent='.workspace{display:block;overflow-anchor:none}.preview{position:relative;top:auto;max-width:820px;margin:auto}.inv-settings{max-width:820px;margin:12px auto}.inv-settings summary{cursor:pointer;text-align:center;padding:12px;color:#814c61}.inv-settings .fields{margin-top:8px}.preview .pair{gap:0}.preview .pair figure{position:relative}.template-list{overflow-anchor:none}@media(max-width:650px){.template-list,.template-list.design-single{display:flex;overflow-x:auto;scroll-snap-type:x proximity;touch-action:pan-x pan-y;padding:4px;gap:8px}.template-list .template{flex:0 0 72%;scroll-snap-align:start}.template-list.design-single .template{flex-basis:42%}.preview{padding:8px}.inv-preview-nav{padding:0 4px}}@media print{.inv-settings{display:none!important}}';document.head.append(style);
+const extraStyle=document.createElement('style');extraStyle.textContent='.inv-settings .fields{margin-top:0}.inv-appearance{margin-top:16px;border-top:1px solid #e7d9d8}.inv-help{max-width:820px;margin:20px auto;color:#725f65}.inv-help summary{cursor:pointer;font-size:14px}.inv-help .seo{margin:12px 0}.inv-text-button{display:block;margin:0 0 8px auto!important}.inv-text-sheet{border:0;border-radius:20px 20px 0 0;width:min(100%,540px);max-width:100%;margin:auto auto 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));background:#fffaf7;color:#493841}.inv-text-sheet::backdrop{background:#21171b99}.inv-text-sheet h2{margin:12px 0}.inv-text-sheet button{min-height:44px;border:1px solid #dfcfd5;border-radius:10px;padding:8px 14px;background:white;color:#814c61}.inv-text-sheet .primary{width:100%;background:#8e596d;color:white}.inv-text-option{background:#f5eeea;border-radius:14px;min-height:130px;display:grid;place-items:center;text-align:center;padding:20px;touch-action:pan-y}.inv-text-nav{display:flex;align-items:center;justify-content:space-between;margin:12px 0}.inv-text-nav button{font-size:24px}.inv-settings [hidden]{display:none!important}';document.head.append(extraStyle);
 const previewPair=document.querySelector('.preview .pair');
 const previewNav=document.createElement('div');previewNav.className='inv-preview-nav';
 previewPair.before(previewNav);previewNav.append(previewPair);
