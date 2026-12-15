@@ -1,0 +1,29 @@
+name: MAX catalog compatibility
+on:
+  push:
+    paths:
+      - index.html
+      - smeshnye-kartinki.html
+      - den-rozhdeniya.html
+      - max-catalog.json
+      - scripts/check_max_catalog.py
+      - .github/workflows/max-catalog-check.yml
+  pull_request:
+    paths:
+      - index.html
+      - smeshnye-kartinki.html
+      - den-rozhdeniya.html
+      - max-catalog.json
+      - scripts/check_max_catalog.py
+      - .github/workflows/max-catalog-check.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify previous MAX postcard IDs and URLs
+        run: python3 scripts/check_max_catalog.py
