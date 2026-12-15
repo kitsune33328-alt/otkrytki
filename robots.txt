@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 Sitemap: https://otkrytki-365.ru/sitemap.xml
 Sitemap: https://otkrytki-365.ru/video-sitemap.xml
+Sitemap: https://otkrytki-365.ru/image-sitemap.xml
