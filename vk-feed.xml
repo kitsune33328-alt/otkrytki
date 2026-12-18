@@ -6,7 +6,7 @@
 <description>Авторские открытки и душевные пожелания</description>
 <language>ru</language>
 <atom:link href="https://otkrytki-365.ru/vk-feed.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Fri, 18 Dec 2026 08:56:22 GMT</lastBuildDate>
+<lastBuildDate>Fri, 18 Dec 2026 13:57:53 GMT</lastBuildDate>
 <!-- vk-slot:2026-12-09-16 -->
 <!-- vk-slot:2026-12-09-20 -->
 <!-- vk-slot:2026-12-10-6 -->
@@ -34,6 +34,17 @@
 <!-- vk-slot:2026-12-17-11 -->
 <!-- vk-slot:2026-12-17-16 -->
 <!-- vk-slot:2026-12-18-11 -->
+<!-- vk-slot:2026-12-18-16 -->
+<item>
+<title>Тёплые пожелания</title>
+<link>https://otkrytki-365.ru/otkrytki-dlya-blizkih.html</link>
+<guid isPermaLink="false">otkrytki365-vk-abf267d4-9f0f-4a4d-afcd-f8dc0d142dc4</guid>
+<pubDate>Fri, 18 Dec 2026 13:57:53 GMT</pubDate>
+<description><![CDATA[Подарите близким улыбку и немного тепла! 🌷 Больше открыток бесплатно на otkrytki-365.ru.<br/><img src="https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/postcards/abf267d4-9f0f-4a4d-afcd-f8dc0d142dc4.jpg" alt="Открытка — Любимому сыну"/>]]></description>
+<content:encoded><![CDATA[<p>Подарите близким улыбку и немного тепла! 🌷 Больше открыток бесплатно на otkrytki-365.ru.</p><p><img src="https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/postcards/abf267d4-9f0f-4a4d-afcd-f8dc0d142dc4.jpg" alt="Открытка — Любимому сыну"/></p>]]></content:encoded>
+<media:content url="https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/postcards/abf267d4-9f0f-4a4d-afcd-f8dc0d142dc4.jpg" type="image/jpeg" medium="image"/>
+<media:thumbnail url="https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/postcards/abf267d4-9f0f-4a4d-afcd-f8dc0d142dc4.jpg"/>
+</item>
 <item>
 <title>Открытка — С днём рождения, коллега!</title>
 <link>https://otkrytki-365.ru/otkrytki-kollege.html</link>
