@@ -118,3 +118,20 @@
     }
   },true);
 })();
+
+/* Shared detail-page controls, including catalog pages without seo-detail.js. */
+(()=>{
+ const detail=document.querySelector('.detail'), actions=detail?.querySelector('.actions'), download=actions?.querySelector('a[download]');
+ if(!actions||!download)return;
+ const status=detail.querySelector('.status')||Object.assign(document.createElement('p'),{className:'status'});
+ if(!status.isConnected){status.setAttribute('role','status');actions.after(status);}
+ const apple=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ if(apple)download.textContent='Сохранить в Фото';
+ const add=(label,handler)=>{const b=document.createElement('button');b.type='button';b.className='btn secondary';b.textContent=label;b.addEventListener('click',handler);actions.append(b);return b;};
+ if(!actions.querySelector('[data-share-page]'))add('Поделиться ссылкой',async()=>{try{if(navigator.share){await navigator.share({title:document.title,url:location.href});return;}await navigator.clipboard.writeText(location.href);status.textContent='Ссылка скопирована.';}catch(e){if(e.name!=='AbortError')status.textContent='Скопируйте адрес страницы из браузера.';}});
+ if(!actions.querySelector('[data-share-image]')){
+ let file;
+ const b=add('Поделиться открыткой',async()=>{try{if(!navigator.share)throw Error('share');if(!file){b.disabled=true;const response=await fetch(download.href,{mode:'cors',credentials:'omit'});if(!response.ok)throw Error('download');const blob=await response.blob();if(!blob.type.startsWith('image/'))throw Error('format');file=new File([blob],'otkrytka.'+(blob.type.split('/')[1]==='jpeg'?'jpg':blob.type.split('/')[1]),{type:blob.type});if(navigator.userActivation&&!navigator.userActivation.isActive){status.textContent='Открытка готова. Нажмите кнопку ещё раз.';return;}}if(navigator.canShare&&!navigator.canShare({files:[file]}))throw Error('share');await navigator.share({files:[file]});}catch(e){if(e.name!=='AbortError')status.textContent='Отправка файла недоступна. Сохраните открытку или поделитесь ссылкой.';}finally{b.disabled=false;}});
+ }
+ if(!apple&&!document.querySelector('script[src*="seo-detail.js"]')&&download.origin!==location.origin)download.addEventListener('click',async e=>{e.preventDefault();if(download.dataset.busy)return;download.dataset.busy='1';try{const response=await fetch(download.href,{mode:'cors',credentials:'omit'});if(!response.ok)throw Error('download');const url=URL.createObjectURL(await response.blob());const a=document.createElement('a');a.href=url;a.download=download.getAttribute('download')||new URL(download.href).pathname.split('/').pop()||'otkrytka.jpg';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}catch(e){status.textContent='Не удалось скачать файл. Откройте изображение и сохраните его через меню браузера.';}finally{delete download.dataset.busy;}});
+})();
