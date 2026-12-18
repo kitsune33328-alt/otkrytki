@@ -28,3 +28,11 @@ body:has(.detail) .tiles .tile span{display:block;padding:9px 10px}
  body:has(.detail) main>h2{font-size:23px;margin:22px 0 12px}
  body:has(.detail) .tiles .tile{font-size:13px}
 }
+
+/* Shared detail layout: actions before descriptive copy, without removing indexable text. */
+.detail>div:nth-child(2){display:flex;flex-direction:column;min-width:0}
+.detail>div:nth-child(2)>.actions{order:-2;margin:0 0 12px}
+.detail>div:nth-child(2)>.status{order:-1}
+.detail>div:nth-child(2)>h2{font:600 15px/1.45 system-ui,sans-serif;margin:12px 0 4px;color:#704454}
+.detail>div:nth-child(2)>p{font-size:14px;line-height:1.5;margin:5px 0}
+@media(max-width:700px){body:has(.detail) h1{font-size:20px;line-height:1.25;margin:8px 0 10px}.detail{padding:0;border:0;background:transparent;box-shadow:none;gap:10px}.detail .visual:not(.video){width:100%;max-width:100%;max-height:none;height:auto;object-fit:contain}.detail .actions{grid-template-columns:1fr 1fr}.detail .actions .btn{padding:10px 8px;font-size:14px}.detail .actions .btn:first-child{grid-column:1/-1}}
