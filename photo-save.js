@@ -127,6 +127,8 @@
  if(!status.isConnected){status.setAttribute('role','status');actions.after(status);}
  const apple=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  if(apple)download.textContent='Сохранить в Фото';
+ // Video detail pages have their own file-sharing control. Do not append URL or image-share buttons.
+ if(actions.querySelector('[data-share-video]'))return;
  const add=(label,handler)=>{const b=document.createElement('button');b.type='button';b.className='btn secondary';b.textContent=label;b.addEventListener('click',handler);actions.append(b);return b;};
  if(!actions.querySelector('[data-share-page]'))add('Поделиться ссылкой',async()=>{try{if(navigator.share){await navigator.share({title:document.title,url:location.href});return;}await navigator.clipboard.writeText(location.href);status.textContent='Ссылка скопирована.';}catch(e){if(e.name!=='AbortError')status.textContent='Скопируйте адрес страницы из браузера.';}});
  if(!actions.querySelector('[data-share-image]')){
