@@ -1,0 +1,126 @@
+/* Mobile postcard catalog: equal columns and aligned controls, without cropping artwork. */
+@media (max-width:760px) {
+  main .grid, main .ny-grid, main .live-collection,
+  #imagePanel > .grid {
+    display:grid!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    columns:auto!important;
+    gap:10px!important;
+    align-items:stretch!important;
+    min-width:0;
+    margin-inline:0!important;
+  }
+  main .grid > article, main .ny-grid > article, main .live-collection > article,
+  #imagePanel > .grid > article, #imagePanel > .grid > .live-album {
+    display:flex!important;
+    flex-direction:column;
+    align-self:stretch!important;
+    width:100%!important;
+    max-width:none!important;
+    min-width:0!important;
+    height:auto!important;
+    margin:0!important;
+    box-sizing:border-box;
+    overflow:hidden;
+  }
+  main .grid > article[hidden], main .grid > article:has(img[data-broken]),
+  main .ny-grid > article[hidden], main .live-collection > article[hidden],
+  #imagePanel > .grid > article[hidden], #imagePanel > .grid > article:has(img[data-broken]) {
+    display:none!important;
+  }
+  /* A consistent 3:4 frame; contain retains the entire source image, including text. */
+  main .grid > article > a:has(> img, > video),
+  main .ny-grid > article > a:has(> img, > video),
+  main .live-collection > article > .live-tile-media,
+  #imagePanel > .grid > article > a.media-open {
+    display:block!important;
+    flex:none;
+    width:100%!important;
+    height:auto!important;
+    aspect-ratio:3/4!important;
+    overflow:hidden;
+    background:#f5efeb;
+    line-height:0;
+  }
+  main .grid > article > a > :is(img,video),
+  main .ny-grid > article > a > :is(img,video),
+  main .live-collection > article > .live-tile-media > img,
+  #imagePanel > .grid > article > a.media-open > :is(img,video) {
+    display:block!important;
+    width:100%!important;
+    height:100%!important;
+    max-height:none!important;
+    aspect-ratio:auto!important;
+    object-fit:contain!important;
+  }
+  main .grid > article > :is(img,video) {
+    display:block!important;
+    flex:none;
+    width:100%!important;
+    max-width:100%;
+    height:auto!important;
+    aspect-ratio:3/4!important;
+    object-fit:contain!important;
+    background:#f5efeb;
+  }
+  main .grid > article > div, main .live-collection .live-tile-content {
+    flex:1;
+    min-width:0;
+    display:flex;
+    flex-direction:column;
+  }
+  main .grid > article > div > :is(h2,h3,strong),
+  main .live-collection .live-tile-title {overflow-wrap:anywhere}
+  main .grid > article > div > .download {
+    margin-top:auto!important;
+    align-self:stretch;
+    text-align:center;
+    max-width:100%;
+    overflow-wrap:anywhere;
+  }
+  main .ny-grid > .ny-card > div {
+    margin-top:auto;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  }
+  main .ny-grid > .ny-card > div > :is(a[download],button) {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:40px;
+    box-sizing:border-box;
+  }
+  main .live-collection .live-tile .actions {
+    grid-template-columns:minmax(0,1fr);
+    margin-top:auto;
+    padding-top:8px;
+  }
+  /* The homepage keeps its existing compact overlaid download icon. */
+  #imagePanel > .grid > article:has(> a.media-open) {position:relative!important}
+  #imagePanel > .grid > article > div:has(>.download) {display:contents!important}
+  #imagePanel > .grid > article > div > .download {margin:0!important}
+  #imagePanel > .grid > .live-album .live-album-picture {aspect-ratio:3/4!important}
+  #imagePanel > .grid > .live-album .live-album-picture :is(img,video) {object-fit:contain!important}
+  #liveShade .live-grid {align-items:stretch!important}
+  #liveShade .live-card {display:flex;flex-direction:column;min-width:0}
+  #liveShade .live-art {flex:none}
+  #liveShade .live-art :is(img,video) {
+    width:100%;height:100%;object-fit:contain!important;animation:none;
+  }
+  #liveShade .live-copy {flex:1;display:flex!important;flex-direction:column}
+  #liveShade .live-copy a[download] {margin-top:auto!important}
+  /* Ads remain independent full-width rows, never widen or split a column. */
+  main .grid > :is(.catalog-ad,.inline-rtb,[data-inline-rtb]),
+  main .ny-grid > :is(.catalog-ad,.inline-rtb,[data-inline-rtb]),
+  main .live-collection > :is(.catalog-ad,.inline-rtb,[data-inline-rtb]),
+  #imagePanel > .grid > :is(.catalog-ad,.inline-rtb,[data-inline-rtb]) {
+    grid-column:1/-1!important;
+    column-span:none!important;
+    min-width:0!important;
+    max-width:100%!important;
+    width:100%!important;
+    overflow:hidden;
+    margin:0!important;
+    box-sizing:border-box;
+  }
+  main .grid > :is(.catalog-ad,.inline-rtb,[data-inline-rtb])[hidden] {display:none!important}
+}
