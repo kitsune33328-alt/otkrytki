@@ -18,7 +18,7 @@ SM = "http://www.sitemaps.org/schemas/sitemap/0.9"
 IMG = "http://www.google.com/schemas/sitemap-image/1.1"
 ET.register_namespace("media", MEDIA)
 ET.register_namespace("atom", ATOM)
-TARGETS = {"morning": 5, "birthday": 4, "holiday": 3, "daily": 3}
+TARGETS = {"morning": 4, "birthday": 3, "holiday": 2, "daily": 3, "backgrounds": 3}
 NOW = datetime.now(timezone.utc)
 MSK = ZoneInfo("Europe/Moscow")
 TODAY = NOW.astimezone(MSK).date()
@@ -92,6 +92,29 @@ def load_candidates():
         cards.append((date, priority, url, img, title, desc, g))
     return sorted(cards, reverse=True)
 
+def load_backgrounds():
+    """Only offer actual constructor backgrounds with their exact bg parameter."""
+    html = Path("constructor.html").read_text(encoding="utf-8")
+    labels = re.search(r"b\.setAttribute\('aria-label',\(\{(.*?)\}\[src\.split", html, re.S)
+    if not labels:
+        print("Constructor background labels not found; skip rather than guess.")
+        return []
+    cards = []
+    for match in re.finditer(r"""['"]([a-zA-Z0-9_-]+\.webp)['"]\s*:\s*['"]([^'"]+)['"]""", labels.group(1)):
+        filename, name = match.groups()
+        path = Path("constructor-backgrounds") / filename
+        if not path.is_file():
+            continue
+        seasonal = filename.startswith("new-year-") or bool(re.search(r"зимн|снежин", name.lower()))
+        if seasonal and not (TODAY.month == 12 or (TODAY.month == 1 and TODAY.day <= 7)):
+            continue
+        url = BASE + "/constructor.html?bg=" + filename
+        img = BASE + "/" + path.as_posix()
+        title = name + " — создать открытку"
+        desc = name + ". Откройте этот фон в бесплатном конструкторе, добавьте своё поздравление и скачайте открытку."
+        cards.append(("9999", int(seasonal), url, img, title, desc, "backgrounds"))
+    return sorted(cards, reverse=True)
+
 def main(dry_run=False):
     trees, channels, seen, images = {}, {}, set(), set()
     used_today = 0
@@ -114,7 +137,7 @@ def main(dry_run=False):
             if parsedate_to_datetime(item.findtext("pubDate")).astimezone(MSK).date() == TODAY:
                 used_today += 1
     limit = max(0, 15 - used_today)
-    candidates = load_candidates()
+    candidates = load_candidates() + load_backgrounds()
     chosen, counts = [], Counter()
     def take(card):
         date, priority, url, img, title, desc, g = card
@@ -129,12 +152,13 @@ def main(dry_run=False):
             if card[-1] == g and counts[g] < quota:
                 take(card)
     for card in candidates:
-        take(card)
+        if card[-1] != "backgrounds":
+            take(card)
     for _, _, url, img, title, desc, g in chosen:
         c = channels[g]
         i = ET.SubElement(c, "item")
         ET.SubElement(i, "title").text = shorten(title, 100)
-        ET.SubElement(i, "link").text = url + "?utm_source=pinterest&utm_medium=organic&utm_campaign=" + g
+        ET.SubElement(i, "link").text = url + ("&" if "?" in url else "?") + "utm_source=pinterest&utm_medium=organic&utm_campaign=" + g
         ET.SubElement(i, "guid", {"isPermaLink": "false"}).text = url
         ET.SubElement(i, "pubDate").text = format_datetime(NOW, usegmt=True)
         ET.SubElement(i, "description").text = shorten(desc, 800)
