@@ -1,0 +1,40 @@
+name: Pinterest RSS schedule
+on:
+  push:
+    paths:
+      - '.github/workflows/pinterest-rss.yml'
+      - 'scripts/update_pinterest_feeds.py'
+  schedule:
+    - cron: '5 5 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: pinterest-rss
+  cancel-in-progress: false
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate or update feeds
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            python3 scripts/update_pinterest_feeds.py
+          else
+            python3 scripts/update_pinterest_feeds.py --dry-run
+          fi
+      - name: Publish updated Pinterest feeds
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! git diff --quiet -- pinterest/; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add pinterest/morning.xml pinterest/birthday.xml pinterest/holiday.xml pinterest/daily.xml
+            git commit -m "Publish scheduled Pinterest postcards"
+            git pull --rebase origin main
+            git push
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          fi
