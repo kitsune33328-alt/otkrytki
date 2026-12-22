@@ -18,7 +18,7 @@ SM = "http://www.sitemaps.org/schemas/sitemap/0.9"
 IMG = "http://www.google.com/schemas/sitemap-image/1.1"
 ET.register_namespace("media", MEDIA)
 ET.register_namespace("atom", ATOM)
-TARGETS = {"morning": 4, "birthday": 3, "holiday": 2, "daily": 3, "backgrounds": 3}
+TARGETS = {"morning": 5, "holiday": 4, "daily": 2, "birthday": 1, "backgrounds": 3}
 NOW = datetime.now(timezone.utc)
 MSK = ZoneInfo("Europe/Moscow")
 TODAY = NOW.astimezone(MSK).date()
@@ -53,8 +53,8 @@ def category(title, url):
     t = (title + " " + url).lower().replace("ё", "е")
     if re.search(r"дн[еям]м? рождения|день рождения|rozhdeniya|den-rozhdeniya", t):
         return "birthday"
-    if re.search(r"новым годом|новогодн|наступающ|рождеств|novogod|novym-god|nastupayush|rozhdestvo", t):
-        if TODAY.month == 12 or (TODAY.month == 1 and TODAY.day <= 7):
+    if re.search(r"новым годом|нового года|новый год|новогодн|наступающ|рождеств|novogod|novym-god|nastupayush|rozhdestvo", t):
+        if TODAY.month == 12 or (TODAY.month == 1 and TODAY.day <= 7 and not re.search(r"наступающ|nastupayush", t)):
             return "holiday"
         return None
     if re.search(r"\d{1,2}\s+(января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)|с праздником|днем святителя|den-spasatelya|s-prazdnikom", t):
@@ -88,9 +88,13 @@ def load_candidates():
         if not g:
             continue
         date = node.findtext(f"{{{SM}}}lastmod", "")
-        priority = int(bool(re.search(r"снегир|птиц|зимн|уют|домик|кот", title.lower())))
+        priority = int(bool(re.search(r"снегир|птиц|зимн|уют|домик|кот", (title + " " + desc).lower())))
+        if TODAY.month in (12, 1, 2) and re.search(r"зим|снег|мороз|елк|ёлк|снежин|декабр|снегир|синиц|санк", (title + " " + desc).lower()):
+            priority += 3
+        if g == "holiday" and TODAY.month == 12 and re.search(r"наступающ|nastupayush", (title + " " + url).lower()):
+            priority += 2
         cards.append((date, priority, url, img, title, desc, g))
-    return sorted(cards, reverse=True)
+    return sorted(cards, key=lambda card: (card[1], card[0], card[2]), reverse=True)
 
 def load_backgrounds():
     """Only offer actual constructor backgrounds with their exact bg parameter."""
@@ -147,7 +151,8 @@ def main(dry_run=False):
         counts[g] += 1
         seen.add(url)
         images.add(img)
-    for g, quota in TARGETS.items():
+    targets = TARGETS if TODAY.month in (12, 1) and (TODAY.month == 12 or TODAY.day <= 7) else {"morning": 5, "holiday": 0, "daily": 3, "birthday": 4, "backgrounds": 3}
+    for g, quota in targets.items():
         for card in candidates:
             if card[-1] == g and counts[g] < quota:
                 take(card)
