@@ -13,6 +13,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = ROOT / "max-catalog.json"
 VALID = re.compile(r"https://storage\.yandexcloud\.net/otkrytki-kazhdiy-den-media/(?:originals|postcards)/[a-zA-Z0-9_-]+\.(?:jpe?g|png|webp|gif)", re.I)
+LOCAL = re.compile(r"https://otkrytki-365\.ru/images/[a-zA-Z0-9_-]+\.(?:jpe?g|png|webp|gif)", re.I)
 PAGES = ("index.html", "smeshnye-kartinki.html", "den-rozhdeniya.html")
 
 
@@ -34,6 +35,11 @@ class LegacyLinks(HTMLParser):
             href = a.get("href") or ""
             if VALID.fullmatch(href):
                 self.url = href
+        elif tag == "a" and "download" in (a.get("class") or "").split():
+            href = a.get("href") or ""
+            absolute = "https://otkrytki-365.ru" + href if href.startswith("/") else href
+            if LOCAL.fullmatch(absolute) and not self.url:
+                self.url = absolute
         elif tag == "img" and self.url and not self.title:
             self.title = a.get("alt") or ""
 
@@ -51,21 +57,21 @@ def main():
     assert data["version"] == 1
     expected = data["page_links"]
     ids = [c["asset_id"] for c in data["cards"]]
-    if len(set(ids)) != len(ids) or set(expected) != set(PAGES):
+    if len(set(ids)) != len(ids) or not set(PAGES).issubset(expected):
         raise SystemExit("Invalid catalog contract: duplicate ID or page missing")
     contract_ids = {key for links in expected.values() for key in links}
     if set(ids) != contract_ids:
         raise SystemExit("Invalid catalog contract: page and card IDs disagree")
     failures = []
     current_ids = set()
-    for page in PAGES:
+    for page in expected:
         parser = LegacyLinks()
         parser.feed((ROOT / page).read_text(encoding="utf-8"))
         parser.close()
         current_ids.update(parser.links)
         lost = set(expected[page]) - set(parser.links)
         changed = {k for k, u in expected[page].items() if k in parser.links and parser.links[k] != u}
-        invalid = {k for k, u in expected[page].items() if not VALID.fullmatch(u)}
+        invalid = {k for k, u in expected[page].items() if not (VALID.fullmatch(u) or (LOCAL.fullmatch(u) and (ROOT / urlsplit(u).path.lstrip("/")).is_file()))}
         if lost or changed or invalid or parser.conflicts:
             failures.append((page, sorted(lost), sorted(changed), sorted(invalid), parser.conflicts))
         print(f"{page}: {len(parser.links)} readable; {len(lost)} missing; {len(changed)} changed; {len(set(parser.links)-set(expected[page]))} new")
