@@ -1,43 +1,51 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">
-<channel>
-<title>С днём рождения | Открытки 365</title>
-<link>https://otkrytki-365.ru/</link>
-<description>С днём рождения — авторские бесплатные открытки для близких.</description>
-<language>ru</language>
-<atom:link href="https://otkrytki-365.ru/pinterest/birthday.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Tue, 22 Dec 2026 08:15:00 GMT</lastBuildDate>
-<item>
-<title>С днём рождения · Акварельный букет</title>
-<link>https://otkrytki-365.ru/otkrytka/catalog-s-dnyom-rozhdeniya-akvarelnyy-buket.html?utm_source=pinterest&amp;utm_medium=organic&amp;utm_campaign=birthday</link>
-<guid isPermaLink="false">https://otkrytki-365.ru/otkrytka/catalog-s-dnyom-rozhdeniya-akvarelnyy-buket.html</guid>
-<pubDate>Tue, 22 Dec 2026 08:15:00 GMT</pubDate>
-<description>Яркий акварельный букет гортензий и роз. Пусть сбываются самые красивые мечты! Сохраните картинку и отправьте адресату в мессенджере.</description>
-<media:content url="https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/images/recovered-4c44bd18-f590-4401-99c9-5c8a88642ec9.webp" medium="image" type="image/webp"/>
-</item>
-<item>
-<title>С днём рождения · Пионы и розы</title>
-<link>https://otkrytki-365.ru/otkrytka/catalog-s-dnyom-rozhdeniya-piony-i-rozy.html?utm_source=pinterest&amp;utm_medium=organic&amp;utm_campaign=birthday</link>
-<guid isPermaLink="false">https://otkrytki-365.ru/otkrytka/catalog-s-dnyom-rozhdeniya-piony-i-rozy.html</guid>
-<pubDate>Tue, 22 Dec 2026 08:15:00 GMT</pubDate>
-<description>С днём рождения · Пионы и розы. Сохраните картинку и отправьте адресату в мессенджере.</description>
-<media:content url="https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/images/recovered-244e43e5-4bea-4996-a0c2-95fb1a02ccef.webp" medium="image" type="image/webp"/>
-</item>
-<item>
-<title>День рождения · Доченьке</title>
-<link>https://otkrytki-365.ru/otkrytka/catalog-den-rozhdeniya-dochenke.html?utm_source=pinterest&amp;utm_medium=organic&amp;utm_campaign=birthday</link>
-<guid isPermaLink="false">https://otkrytki-365.ru/otkrytka/catalog-den-rozhdeniya-dochenke.html</guid>
-<pubDate>Tue, 22 Dec 2026 08:15:00 GMT</pubDate>
-<description>День рождения · Доченьке. Пусть сердце всегда будет согрето любовью Сохраните картинку и отправьте адресату в мессенджере.</description>
-<media:content url="https://otkrytki-365.ru/images/bez-poley/recovered-c2e24aee-e605-4582-9ca6-c99a2bd6241d.webp" medium="image" type="image/webp"/>
-</item>
-<item>
-<title>С днём рождения любимому сыну — торт со свечами и подарки</title>
-<link>https://otkrytki-365.ru/otkrytka/catalog-s-dnyom-rozhdeniya-lyubimomu-synu-tort-so-svechami-i-podarki.html?utm_source=pinterest&amp;utm_medium=organic&amp;utm_campaign=birthday</link>
-<guid isPermaLink="false">https://otkrytki-365.ru/otkrytka/catalog-s-dnyom-rozhdeniya-lyubimomu-synu-tort-so-svechami-i-podarki.html</guid>
-<pubDate>Tue, 22 Dec 2026 08:15:00 GMT</pubDate>
-<description>С днём рождения любимому сыну — торт со свечами и подарки. Сохраните картинку и отправьте адресату в мессенджере.</description>
-<media:content url="https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/images/0d2b4ae2cc12d929fdc9f32b.webp" medium="image" type="image/webp"/>
-</item>
-</channel>
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" version="2.0">
+  <channel>
+    <title>С днём рождения | Открытки 365</title>
+    <link>https://otkrytki-365.ru/</link>
+    <description>С днём рождения — авторские бесплатные открытки для близких.</description>
+    <language>ru</language>
+    <atom:link href="https://otkrytki-365.ru/pinterest/birthday.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Wed, 23 Dec 2026 05:48:13 GMT</lastBuildDate>
+    <item>
+      <title>С днём рождения · Акварельный букет</title>
+      <link>https://otkrytki-365.ru/otkrytka/catalog-s-dnyom-rozhdeniya-akvarelnyy-buket.html?utm_source=pinterest&amp;utm_medium=organic&amp;utm_campaign=birthday</link>
+      <guid isPermaLink="false">https://otkrytki-365.ru/otkrytka/catalog-s-dnyom-rozhdeniya-akvarelnyy-buket.html</guid>
+      <pubDate>Tue, 22 Dec 2026 08:15:00 GMT</pubDate>
+      <description>Яркий акварельный букет гортензий и роз. Пусть сбываются самые красивые мечты! Сохраните картинку и отправьте адресату в мессенджере.</description>
+      <media:content url="https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/images/recovered-4c44bd18-f590-4401-99c9-5c8a88642ec9.webp" medium="image" type="image/webp" />
+    </item>
+    <item>
+      <title>С днём рождения · Пионы и розы</title>
+      <link>https://otkrytki-365.ru/otkrytka/catalog-s-dnyom-rozhdeniya-piony-i-rozy.html?utm_source=pinterest&amp;utm_medium=organic&amp;utm_campaign=birthday</link>
+      <guid isPermaLink="false">https://otkrytki-365.ru/otkrytka/catalog-s-dnyom-rozhdeniya-piony-i-rozy.html</guid>
+      <pubDate>Tue, 22 Dec 2026 08:15:00 GMT</pubDate>
+      <description>С днём рождения · Пионы и розы. Сохраните картинку и отправьте адресату в мессенджере.</description>
+      <media:content url="https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/images/recovered-244e43e5-4bea-4996-a0c2-95fb1a02ccef.webp" medium="image" type="image/webp" />
+    </item>
+    <item>
+      <title>День рождения · Доченьке</title>
+      <link>https://otkrytki-365.ru/otkrytka/catalog-den-rozhdeniya-dochenke.html?utm_source=pinterest&amp;utm_medium=organic&amp;utm_campaign=birthday</link>
+      <guid isPermaLink="false">https://otkrytki-365.ru/otkrytka/catalog-den-rozhdeniya-dochenke.html</guid>
+      <pubDate>Tue, 22 Dec 2026 08:15:00 GMT</pubDate>
+      <description>День рождения · Доченьке. Пусть сердце всегда будет согрето любовью Сохраните картинку и отправьте адресату в мессенджере.</description>
+      <media:content url="https://otkrytki-365.ru/images/bez-poley/recovered-c2e24aee-e605-4582-9ca6-c99a2bd6241d.webp" medium="image" type="image/webp" />
+    </item>
+    <item>
+      <title>С днём рождения любимому сыну — торт со свечами и подарки</title>
+      <link>https://otkrytki-365.ru/otkrytka/catalog-s-dnyom-rozhdeniya-lyubimomu-synu-tort-so-svechami-i-podarki.html?utm_source=pinterest&amp;utm_medium=organic&amp;utm_campaign=birthday</link>
+      <guid isPermaLink="false">https://otkrytki-365.ru/otkrytka/catalog-s-dnyom-rozhdeniya-lyubimomu-synu-tort-so-svechami-i-podarki.html</guid>
+      <pubDate>Tue, 22 Dec 2026 08:15:00 GMT</pubDate>
+      <description>С днём рождения любимому сыну — торт со свечами и подарки. Сохраните картинку и отправьте адресату в мессенджере.</description>
+      <media:content url="https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/images/0d2b4ae2cc12d929fdc9f32b.webp" medium="image" type="image/webp" />
+    </item>
+    <item>
+      <title>С днём рождения — Ёжик с подарком</title>
+      <link>https://otkrytki-365.ru/otkrytka/den-rozhdeniya-yozhik-podarok.html?utm_source=pinterest&amp;utm_medium=organic&amp;utm_campaign=birthday</link>
+      <guid isPermaLink="false">https://otkrytki-365.ru/otkrytka/den-rozhdeniya-yozhik-podarok.html</guid>
+      <pubDate>Wed, 23 Dec 2026 05:48:13 GMT</pubDate>
+      <description>Ёжик с подарком. Милая поздравительная иллюстрация для детей и взрослых, которым нравятся сказочные зверята. Скачать открытку бесплатно.</description>
+      <media:content url="https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/images/runway-85ea1dbb-a739-4544-84c6-8595f19bed6b.webp" medium="image" type="image/webp" />
+    </item>
+  </channel>
 </rss>

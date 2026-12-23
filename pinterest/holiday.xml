@@ -1,43 +1,75 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">
-<channel>
-<title>Праздничные открытки | Открытки 365</title>
-<link>https://otkrytki-365.ru/</link>
-<description>Праздничные открытки — авторские бесплатные открытки для близких.</description>
-<language>ru</language>
-<atom:link href="https://otkrytki-365.ru/pinterest/holiday.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Tue, 22 Dec 2026 08:15:00 GMT</lastBuildDate>
-<item>
-<title>С наступающим! Счастья, здоровья и добрых чудес! — Мальчик на лыжах с кормушкой и снегирями</title>
-<link>https://otkrytki-365.ru/otkrytka/dec19-lyzhnik-i-snegiri.html?utm_source=pinterest&amp;utm_medium=organic&amp;utm_campaign=holiday</link>
-<guid isPermaLink="false">https://otkrytki-365.ru/otkrytka/dec19-lyzhnik-i-snegiri.html</guid>
-<pubDate>Tue, 22 Dec 2026 08:15:00 GMT</pubDate>
-<description>Мальчик на лыжах с кормушкой и снегирями. Бесплатная открытка «С наступающим! Счастья, здоровья и добрых чудес!» — скачайте и отправьте близким.</description>
-<media:content url="https://otkrytki-365.ru/images/dec19-lyzhnik-i-snegiri.webp" medium="image" type="image/webp"/>
-</item>
-<item>
-<title>С наступающим! Пусть случится чудо! — Красный подарок с золотыми искрами на снежном подоконнике</title>
-<link>https://otkrytki-365.ru/otkrytka/dec18-s-nastupayushchim-chudo.html?utm_source=pinterest&amp;utm_medium=organic&amp;utm_campaign=holiday</link>
-<guid isPermaLink="false">https://otkrytki-365.ru/otkrytka/dec18-s-nastupayushchim-chudo.html</guid>
-<pubDate>Tue, 22 Dec 2026 08:15:00 GMT</pubDate>
-<description>Красный подарок с золотыми искрами на снежном подоконнике. Бесплатная открытка «С наступающим! Пусть случится чудо!» — скачайте и отправьте близким.</description>
-<media:content url="https://otkrytki-365.ru/images/dec18-s-nastupayushchim-chudo.webp" medium="image" type="image/webp"/>
-</item>
-<item>
-<title>С наступающим Новым годом! — Золотая звезда и сияющие новогодние шары на ёлке</title>
-<link>https://otkrytki-365.ru/otkrytka/dec19-elochnoe-siyanie.html?utm_source=pinterest&amp;utm_medium=organic&amp;utm_campaign=holiday</link>
-<guid isPermaLink="false">https://otkrytki-365.ru/otkrytka/dec19-elochnoe-siyanie.html</guid>
-<pubDate>Tue, 22 Dec 2026 08:15:00 GMT</pubDate>
-<description>Золотая звезда и сияющие новогодние шары на ёлке. Бесплатная открытка «С наступающим Новым годом!» — скачайте и отправьте близким.</description>
-<media:content url="https://otkrytki-365.ru/images/dec19-elochnoe-siyanie.webp" medium="image" type="image/webp"/>
-</item>
-<item>
-<title>С Новым годом! С детства любимый праздник! — Советские стеклянные игрушки и конфеты на ёлке</title>
-<link>https://otkrytki-365.ru/otkrytka/dec19-sovetskie-elochnye-igrushki.html?utm_source=pinterest&amp;utm_medium=organic&amp;utm_campaign=holiday</link>
-<guid isPermaLink="false">https://otkrytki-365.ru/otkrytka/dec19-sovetskie-elochnye-igrushki.html</guid>
-<pubDate>Tue, 22 Dec 2026 08:15:00 GMT</pubDate>
-<description>Советские стеклянные игрушки и конфеты на ёлке. Бесплатная открытка «С Новым годом! С детства любимый праздник!» — скачайте и отправьте близким.</description>
-<media:content url="https://otkrytki-365.ru/images/dec19-sovetskie-elochnye-igrushki.webp" medium="image" type="image/webp"/>
-</item>
-</channel>
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" version="2.0">
+  <channel>
+    <title>Праздничные открытки | Открытки 365</title>
+    <link>https://otkrytki-365.ru/</link>
+    <description>Праздничные открытки — авторские бесплатные открытки для близких.</description>
+    <language>ru</language>
+    <atom:link href="https://otkrytki-365.ru/pinterest/holiday.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Wed, 23 Dec 2026 05:48:13 GMT</lastBuildDate>
+    <item>
+      <title>С наступающим! Счастья, здоровья и добрых чудес! — Мальчик на лыжах с кормушкой и снегирями</title>
+      <link>https://otkrytki-365.ru/otkrytka/dec19-lyzhnik-i-snegiri.html?utm_source=pinterest&amp;utm_medium=organic&amp;utm_campaign=holiday</link>
+      <guid isPermaLink="false">https://otkrytki-365.ru/otkrytka/dec19-lyzhnik-i-snegiri.html</guid>
+      <pubDate>Tue, 22 Dec 2026 08:15:00 GMT</pubDate>
+      <description>Мальчик на лыжах с кормушкой и снегирями. Бесплатная открытка «С наступающим! Счастья, здоровья и добрых чудес!» — скачайте и отправьте близким.</description>
+      <media:content url="https://otkrytki-365.ru/images/dec19-lyzhnik-i-snegiri.webp" medium="image" type="image/webp" />
+    </item>
+    <item>
+      <title>С наступающим! Пусть случится чудо! — Красный подарок с золотыми искрами на снежном подоконнике</title>
+      <link>https://otkrytki-365.ru/otkrytka/dec18-s-nastupayushchim-chudo.html?utm_source=pinterest&amp;utm_medium=organic&amp;utm_campaign=holiday</link>
+      <guid isPermaLink="false">https://otkrytki-365.ru/otkrytka/dec18-s-nastupayushchim-chudo.html</guid>
+      <pubDate>Tue, 22 Dec 2026 08:15:00 GMT</pubDate>
+      <description>Красный подарок с золотыми искрами на снежном подоконнике. Бесплатная открытка «С наступающим! Пусть случится чудо!» — скачайте и отправьте близким.</description>
+      <media:content url="https://otkrytki-365.ru/images/dec18-s-nastupayushchim-chudo.webp" medium="image" type="image/webp" />
+    </item>
+    <item>
+      <title>С наступающим Новым годом! — Золотая звезда и сияющие новогодние шары на ёлке</title>
+      <link>https://otkrytki-365.ru/otkrytka/dec19-elochnoe-siyanie.html?utm_source=pinterest&amp;utm_medium=organic&amp;utm_campaign=holiday</link>
+      <guid isPermaLink="false">https://otkrytki-365.ru/otkrytka/dec19-elochnoe-siyanie.html</guid>
+      <pubDate>Tue, 22 Dec 2026 08:15:00 GMT</pubDate>
+      <description>Золотая звезда и сияющие новогодние шары на ёлке. Бесплатная открытка «С наступающим Новым годом!» — скачайте и отправьте близким.</description>
+      <media:content url="https://otkrytki-365.ru/images/dec19-elochnoe-siyanie.webp" medium="image" type="image/webp" />
+    </item>
+    <item>
+      <title>С Новым годом! С детства любимый праздник! — Советские стеклянные игрушки и конфеты на ёлке</title>
+      <link>https://otkrytki-365.ru/otkrytka/dec19-sovetskie-elochnye-igrushki.html?utm_source=pinterest&amp;utm_medium=organic&amp;utm_campaign=holiday</link>
+      <guid isPermaLink="false">https://otkrytki-365.ru/otkrytka/dec19-sovetskie-elochnye-igrushki.html</guid>
+      <pubDate>Tue, 22 Dec 2026 08:15:00 GMT</pubDate>
+      <description>Советские стеклянные игрушки и конфеты на ёлке. Бесплатная открытка «С Новым годом! С детства любимый праздник!» — скачайте и отправьте близким.</description>
+      <media:content url="https://otkrytki-365.ru/images/dec19-sovetskie-elochnye-igrushki.webp" medium="image" type="image/webp" />
+    </item>
+    <item>
+      <title>С наступающим! — Пряничные миниатюрные домики с сахарным снегом и праздничными огоньками</title>
+      <link>https://otkrytki-365.ru/otkrytka/dec15-s-nastupayushchim-pryanichnaya-derevnya.html?utm_source=pinterest&amp;utm_medium=organic&amp;utm_campaign=holiday</link>
+      <guid isPermaLink="false">https://otkrytki-365.ru/otkrytka/dec15-s-nastupayushchim-pryanichnaya-derevnya.html</guid>
+      <pubDate>Wed, 23 Dec 2026 05:48:13 GMT</pubDate>
+      <description>Пряничные миниатюрные домики с сахарным снегом и праздничными огоньками. Открытка «С наступающим!» для поздравления с Новым годом 2027: скачать бесплатно и отправить близким.</description>
+      <media:content url="https://otkrytki-365.ru/images/dec15-s-nastupayushchim-pryanichnaya-derevnya.webp" medium="image" type="image/webp" />
+    </item>
+    <item>
+      <title>С наступающим! — Белочка и зайчик наряжают ёлку в зимнем лесу</title>
+      <link>https://otkrytki-365.ru/otkrytka/dec15-s-nastupayushchim-belka-zayats.html?utm_source=pinterest&amp;utm_medium=organic&amp;utm_campaign=holiday</link>
+      <guid isPermaLink="false">https://otkrytki-365.ru/otkrytka/dec15-s-nastupayushchim-belka-zayats.html</guid>
+      <pubDate>Wed, 23 Dec 2026 05:48:13 GMT</pubDate>
+      <description>Белочка и зайчик наряжают ёлку в зимнем лесу. Открытка «С наступающим!» для поздравления с Новым годом 2027: скачать бесплатно и отправить близким.</description>
+      <media:content url="https://otkrytki-365.ru/images/dec15-s-nastupayushchim-belka-zayats.webp" medium="image" type="image/webp" />
+    </item>
+    <item>
+      <title>С наступающим 2027 годом! — Козлёнок в зимнем лесу с санками и подарками</title>
+      <link>https://otkrytki-365.ru/otkrytka/dec15-s-nastupayushchim-2027-kozylenok.html?utm_source=pinterest&amp;utm_medium=organic&amp;utm_campaign=holiday</link>
+      <guid isPermaLink="false">https://otkrytki-365.ru/otkrytka/dec15-s-nastupayushchim-2027-kozylenok.html</guid>
+      <pubDate>Wed, 23 Dec 2026 05:48:13 GMT</pubDate>
+      <description>Козлёнок в зимнем лесу с санками и подарками. Открытка «С наступающим 2027 годом!» для поздравления с Новым годом 2027: скачать бесплатно и отправить близким.</description>
+      <media:content url="https://otkrytki-365.ru/images/dec15-s-nastupayushchim-2027-kozylenok.webp" medium="image" type="image/webp" />
+    </item>
+    <item>
+      <title>С наступающим! Ёлка дома — новогодняя открытка 2027</title>
+      <link>https://otkrytki-365.ru/otkrytka/novyy-god-elka-doma.html?utm_source=pinterest&amp;utm_medium=organic&amp;utm_campaign=holiday</link>
+      <guid isPermaLink="false">https://otkrytki-365.ru/otkrytka/novyy-god-elka-doma.html</guid>
+      <pubDate>Wed, 23 Dec 2026 05:48:13 GMT</pubDate>
+      <description>Ёлка с гирляндами в уютной комнате и надпись «С наступающим Новым годом!». Уютная домашняя ёлка для предновогоднего сообщения. Скачать открытку бесплатно.</description>
+      <media:content url="https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/images/new-year-2027-elka-doma.webp" medium="image" type="image/webp" />
+    </item>
+  </channel>
 </rss>

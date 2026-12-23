@@ -1,35 +1,51 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">
-<channel>
-<title>Открытки на каждый день | Открытки 365</title>
-<link>https://otkrytki-365.ru/</link>
-<description>Открытки на каждый день — авторские бесплатные открытки для близких.</description>
-<language>ru</language>
-<atom:link href="https://otkrytki-365.ru/pinterest/daily.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Tue, 22 Dec 2026 08:15:00 GMT</lastBuildDate>
-<item>
-<title>Спокойной ночи! — открытка спокойной ночи</title>
-<link>https://otkrytki-365.ru/otkrytka/dec21-koty-zvezdnaya-noch.html?utm_source=pinterest&amp;utm_medium=organic&amp;utm_campaign=daily</link>
-<guid isPermaLink="false">https://otkrytki-365.ru/otkrytka/dec21-koty-zvezdnaya-noch.html</guid>
-<pubDate>Tue, 22 Dec 2026 08:15:00 GMT</pubDate>
-<description>Бесплатная открытка «Спокойной ночи!»: Два котика любуются созвездиями рыбок и мышки над прудом. Скачайте и отправьте близким пожелание доброй ночи.</description>
-<media:content url="https://otkrytki-365.ru/images/dec21-koty-zvezdnaya-noch.webp" medium="image" type="image/webp"/>
-</item>
-<item>
-<title>Пусть тебе приснятся самые добрые сны — открытка спокойной ночи</title>
-<link>https://otkrytki-365.ru/otkrytka/dec21-samye-dobrye-sny.html?utm_source=pinterest&amp;utm_medium=organic&amp;utm_campaign=daily</link>
-<guid isPermaLink="false">https://otkrytki-365.ru/otkrytka/dec21-samye-dobrye-sny.html</guid>
-<pubDate>Tue, 22 Dec 2026 08:15:00 GMT</pubDate>
-<description>Бесплатная открытка «Пусть тебе приснятся самые добрые сны»: Шерстяной полумесяц, спящий ягнёнок и уютный домик на облаке. Скачайте и отправьте близким пожелание доброй ночи.</description>
-<media:content url="https://otkrytki-365.ru/images/dec21-samye-dobrye-sny.webp" medium="image" type="image/webp"/>
-</item>
-<item>
-<title>Если всё равно ничего не изменить, давайте хотя бы выспимся! — Три кота сфинкса отдыхают в домашнем </title>
-<link>https://otkrytki-365.ru/otkrytka/dec19-kotiki-bez-paniki.html?utm_source=pinterest&amp;utm_medium=organic&amp;utm_campaign=daily</link>
-<guid isPermaLink="false">https://otkrytki-365.ru/otkrytka/dec19-kotiki-bez-paniki.html</guid>
-<pubDate>Tue, 22 Dec 2026 08:15:00 GMT</pubDate>
-<description>Три кота сфинкса отдыхают в домашнем спа. Бесплатная открытка «Если всё равно ничего не изменить, давайте хотя бы выспимся!» — скачайте и отправьте близким.</description>
-<media:content url="https://otkrytki-365.ru/images/dec19-kotiki-bez-paniki.webp" medium="image" type="image/webp"/>
-</item>
-</channel>
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" version="2.0">
+  <channel>
+    <title>Открытки на каждый день | Открытки 365</title>
+    <link>https://otkrytki-365.ru/</link>
+    <description>Открытки на каждый день — авторские бесплатные открытки для близких.</description>
+    <language>ru</language>
+    <atom:link href="https://otkrytki-365.ru/pinterest/daily.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Wed, 23 Dec 2026 05:48:13 GMT</lastBuildDate>
+    <item>
+      <title>Спокойной ночи! — открытка спокойной ночи</title>
+      <link>https://otkrytki-365.ru/otkrytka/dec21-koty-zvezdnaya-noch.html?utm_source=pinterest&amp;utm_medium=organic&amp;utm_campaign=daily</link>
+      <guid isPermaLink="false">https://otkrytki-365.ru/otkrytka/dec21-koty-zvezdnaya-noch.html</guid>
+      <pubDate>Tue, 22 Dec 2026 08:15:00 GMT</pubDate>
+      <description>Бесплатная открытка «Спокойной ночи!»: Два котика любуются созвездиями рыбок и мышки над прудом. Скачайте и отправьте близким пожелание доброй ночи.</description>
+      <media:content url="https://otkrytki-365.ru/images/dec21-koty-zvezdnaya-noch.webp" medium="image" type="image/webp" />
+    </item>
+    <item>
+      <title>Пусть тебе приснятся самые добрые сны — открытка спокойной ночи</title>
+      <link>https://otkrytki-365.ru/otkrytka/dec21-samye-dobrye-sny.html?utm_source=pinterest&amp;utm_medium=organic&amp;utm_campaign=daily</link>
+      <guid isPermaLink="false">https://otkrytki-365.ru/otkrytka/dec21-samye-dobrye-sny.html</guid>
+      <pubDate>Tue, 22 Dec 2026 08:15:00 GMT</pubDate>
+      <description>Бесплатная открытка «Пусть тебе приснятся самые добрые сны»: Шерстяной полумесяц, спящий ягнёнок и уютный домик на облаке. Скачайте и отправьте близким пожелание доброй ночи.</description>
+      <media:content url="https://otkrytki-365.ru/images/dec21-samye-dobrye-sny.webp" medium="image" type="image/webp" />
+    </item>
+    <item>
+      <title>Если всё равно ничего не изменить, давайте хотя бы выспимся! — Три кота сфинкса отдыхают в домашнем </title>
+      <link>https://otkrytki-365.ru/otkrytka/dec19-kotiki-bez-paniki.html?utm_source=pinterest&amp;utm_medium=organic&amp;utm_campaign=daily</link>
+      <guid isPermaLink="false">https://otkrytki-365.ru/otkrytka/dec19-kotiki-bez-paniki.html</guid>
+      <pubDate>Tue, 22 Dec 2026 08:15:00 GMT</pubDate>
+      <description>Три кота сфинкса отдыхают в домашнем спа. Бесплатная открытка «Если всё равно ничего не изменить, давайте хотя бы выспимся!» — скачайте и отправьте близким.</description>
+      <media:content url="https://otkrytki-365.ru/images/dec19-kotiki-bez-paniki.webp" medium="image" type="image/webp" />
+    </item>
+    <item>
+      <title>Пойдем скорей кататься с горки — Снежный шар с детьми на санках, зимняя сказка</title>
+      <link>https://otkrytki-365.ru/otkrytka/dec19-poydem-katatsya.html?utm_source=pinterest&amp;utm_medium=organic&amp;utm_campaign=daily</link>
+      <guid isPermaLink="false">https://otkrytki-365.ru/otkrytka/dec19-poydem-katatsya.html</guid>
+      <pubDate>Wed, 23 Dec 2026 05:48:13 GMT</pubDate>
+      <description>Снежный шар с детьми на санках, зимняя сказка. Бесплатная открытка «Пойдем скорей кататься с горки» — скачайте и отправьте близким.</description>
+      <media:content url="https://otkrytki-365.ru/images/dec19-poydem-katatsya.webp" medium="image" type="image/webp" />
+    </item>
+    <item>
+      <title>Ловите маленькие радости! — Счастливая девочка ловит снежинки в зимнем лесу</title>
+      <link>https://otkrytki-365.ru/otkrytka/dec18-malenkie-radosti.html?utm_source=pinterest&amp;utm_medium=organic&amp;utm_campaign=daily</link>
+      <guid isPermaLink="false">https://otkrytki-365.ru/otkrytka/dec18-malenkie-radosti.html</guid>
+      <pubDate>Wed, 23 Dec 2026 05:48:13 GMT</pubDate>
+      <description>Счастливая девочка ловит снежинки в зимнем лесу. Бесплатная открытка «Ловите маленькие радости!» — скачайте и отправьте близким.</description>
+      <media:content url="https://otkrytki-365.ru/images/dec18-malenkie-radosti.webp" medium="image" type="image/webp" />
+    </item>
+  </channel>
 </rss>

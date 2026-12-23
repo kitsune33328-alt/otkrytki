@@ -1,43 +1,83 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">
-<channel>
-<title>Доброе утро | Открытки 365</title>
-<link>https://otkrytki-365.ru/</link>
-<description>Доброе утро — авторские бесплатные открытки для близких.</description>
-<language>ru</language>
-<atom:link href="https://otkrytki-365.ru/pinterest/morning.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Tue, 22 Dec 2026 08:15:00 GMT</lastBuildDate>
-<item>
-<title>Доброе утро! Если не доброе — добавьте кофе и улыбку! — Чёрный кот в цветных носочках с кофе и ромаш</title>
-<link>https://otkrytki-365.ru/otkrytka/dec19-dobroe-utro-s-kotom.html?utm_source=pinterest&amp;utm_medium=organic&amp;utm_campaign=morning</link>
-<guid isPermaLink="false">https://otkrytki-365.ru/otkrytka/dec19-dobroe-utro-s-kotom.html</guid>
-<pubDate>Tue, 22 Dec 2026 08:15:00 GMT</pubDate>
-<description>Чёрный кот в цветных носочках с кофе и ромашками. Бесплатная открытка «Доброе утро! Если не доброе — добавьте кофе и улыбку!» — скачайте и отправьте близким.</description>
-<media:content url="https://otkrytki-365.ru/images/dec19-dobroe-utro-s-kotom.webp" medium="image" type="image/webp"/>
-</item>
-<item>
-<title>Доброе утро! Как же хочется туда, где нас ждали… — Уютный деревенский дом, бабушкин завтрак и спящий</title>
-<link>https://otkrytki-365.ru/otkrytka/dec18-utro-u-babushki.html?utm_source=pinterest&amp;utm_medium=organic&amp;utm_campaign=morning</link>
-<guid isPermaLink="false">https://otkrytki-365.ru/otkrytka/dec18-utro-u-babushki.html</guid>
-<pubDate>Tue, 22 Dec 2026 08:15:00 GMT</pubDate>
-<description>Уютный деревенский дом, бабушкин завтрак и спящий кот. Бесплатная открытка «Доброе утро! Как же хочется туда, где нас ждали…» — скачайте и отправьте близким.</description>
-<media:content url="https://otkrytki-365.ru/images/dec18-utro-u-babushki.webp" medium="image" type="image/webp"/>
-</item>
-<item>
-<title>Доброе утро! Тепла и счастья! — Красная кружка с какао, праздничные пряники и еловые ветви</title>
-<link>https://otkrytki-365.ru/otkrytka/dec18-utro-s-pryanikami.html?utm_source=pinterest&amp;utm_medium=organic&amp;utm_campaign=morning</link>
-<guid isPermaLink="false">https://otkrytki-365.ru/otkrytka/dec18-utro-s-pryanikami.html</guid>
-<pubDate>Tue, 22 Dec 2026 08:15:00 GMT</pubDate>
-<description>Красная кружка с какао, праздничные пряники и еловые ветви. Бесплатная открытка «Доброе утро! Тепла и счастья!» — скачайте и отправьте близким.</description>
-<media:content url="https://otkrytki-365.ru/images/dec18-utro-s-pryanikami.webp" medium="image" type="image/webp"/>
-</item>
-<item>
-<title>Доброго и уютного утра! — Чашка кофе с корицей, красными ягодами и вязаным пледом</title>
-<link>https://otkrytki-365.ru/otkrytka/dec18-kofe-s-koritsey.html?utm_source=pinterest&amp;utm_medium=organic&amp;utm_campaign=morning</link>
-<guid isPermaLink="false">https://otkrytki-365.ru/otkrytka/dec18-kofe-s-koritsey.html</guid>
-<pubDate>Tue, 22 Dec 2026 08:15:00 GMT</pubDate>
-<description>Чашка кофе с корицей, красными ягодами и вязаным пледом. Бесплатная открытка «Доброго и уютного утра!» — скачайте и отправьте близким.</description>
-<media:content url="https://otkrytki-365.ru/images/dec18-kofe-s-koritsey.webp" medium="image" type="image/webp"/>
-</item>
-</channel>
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/" version="2.0">
+  <channel>
+    <title>Доброе утро | Открытки 365</title>
+    <link>https://otkrytki-365.ru/</link>
+    <description>Доброе утро — авторские бесплатные открытки для близких.</description>
+    <language>ru</language>
+    <atom:link href="https://otkrytki-365.ru/pinterest/morning.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Wed, 23 Dec 2026 05:48:13 GMT</lastBuildDate>
+    <item>
+      <title>Доброе утро! Если не доброе — добавьте кофе и улыбку! — Чёрный кот в цветных носочках с кофе и ромаш</title>
+      <link>https://otkrytki-365.ru/otkrytka/dec19-dobroe-utro-s-kotom.html?utm_source=pinterest&amp;utm_medium=organic&amp;utm_campaign=morning</link>
+      <guid isPermaLink="false">https://otkrytki-365.ru/otkrytka/dec19-dobroe-utro-s-kotom.html</guid>
+      <pubDate>Tue, 22 Dec 2026 08:15:00 GMT</pubDate>
+      <description>Чёрный кот в цветных носочках с кофе и ромашками. Бесплатная открытка «Доброе утро! Если не доброе — добавьте кофе и улыбку!» — скачайте и отправьте близким.</description>
+      <media:content url="https://otkrytki-365.ru/images/dec19-dobroe-utro-s-kotom.webp" medium="image" type="image/webp" />
+    </item>
+    <item>
+      <title>Доброе утро! Как же хочется туда, где нас ждали… — Уютный деревенский дом, бабушкин завтрак и спящий</title>
+      <link>https://otkrytki-365.ru/otkrytka/dec18-utro-u-babushki.html?utm_source=pinterest&amp;utm_medium=organic&amp;utm_campaign=morning</link>
+      <guid isPermaLink="false">https://otkrytki-365.ru/otkrytka/dec18-utro-u-babushki.html</guid>
+      <pubDate>Tue, 22 Dec 2026 08:15:00 GMT</pubDate>
+      <description>Уютный деревенский дом, бабушкин завтрак и спящий кот. Бесплатная открытка «Доброе утро! Как же хочется туда, где нас ждали…» — скачайте и отправьте близким.</description>
+      <media:content url="https://otkrytki-365.ru/images/dec18-utro-u-babushki.webp" medium="image" type="image/webp" />
+    </item>
+    <item>
+      <title>Доброе утро! Тепла и счастья! — Красная кружка с какао, праздничные пряники и еловые ветви</title>
+      <link>https://otkrytki-365.ru/otkrytka/dec18-utro-s-pryanikami.html?utm_source=pinterest&amp;utm_medium=organic&amp;utm_campaign=morning</link>
+      <guid isPermaLink="false">https://otkrytki-365.ru/otkrytka/dec18-utro-s-pryanikami.html</guid>
+      <pubDate>Tue, 22 Dec 2026 08:15:00 GMT</pubDate>
+      <description>Красная кружка с какао, праздничные пряники и еловые ветви. Бесплатная открытка «Доброе утро! Тепла и счастья!» — скачайте и отправьте близким.</description>
+      <media:content url="https://otkrytki-365.ru/images/dec18-utro-s-pryanikami.webp" medium="image" type="image/webp" />
+    </item>
+    <item>
+      <title>Доброго и уютного утра! — Чашка кофе с корицей, красными ягодами и вязаным пледом</title>
+      <link>https://otkrytki-365.ru/otkrytka/dec18-kofe-s-koritsey.html?utm_source=pinterest&amp;utm_medium=organic&amp;utm_campaign=morning</link>
+      <guid isPermaLink="false">https://otkrytki-365.ru/otkrytka/dec18-kofe-s-koritsey.html</guid>
+      <pubDate>Tue, 22 Dec 2026 08:15:00 GMT</pubDate>
+      <description>Чашка кофе с корицей, красными ягодами и вязаным пледом. Бесплатная открытка «Доброго и уютного утра!» — скачайте и отправьте близким.</description>
+      <media:content url="https://otkrytki-365.ru/images/dec18-kofe-s-koritsey.webp" medium="image" type="image/webp" />
+    </item>
+    <item>
+      <title>Доброе утро! — Кофе и булочка у зимнего окна</title>
+      <link>https://otkrytki-365.ru/otkrytka/dobroe-utro-zimnee-okno.html?utm_source=pinterest&amp;utm_medium=organic&amp;utm_campaign=morning</link>
+      <guid isPermaLink="false">https://otkrytki-365.ru/otkrytka/dobroe-utro-zimnee-okno.html</guid>
+      <pubDate>Wed, 23 Dec 2026 05:48:13 GMT</pubDate>
+      <description>Кофе и булочка у зимнего окна. Уютная картинка для спокойного утреннего сообщения родным и друзьям. Скачать открытку бесплатно.</description>
+      <media:content url="https://otkrytki-365.ru/images/dec12-zimnee-okno.webp" medium="image" type="image/webp" />
+    </item>
+    <item>
+      <title>С добрым утром! — Синица на ветке рябины</title>
+      <link>https://otkrytki-365.ru/otkrytka/dobroe-utro-sinitsa-ryabina.html?utm_source=pinterest&amp;utm_medium=organic&amp;utm_campaign=morning</link>
+      <guid isPermaLink="false">https://otkrytki-365.ru/otkrytka/dobroe-utro-sinitsa-ryabina.html</guid>
+      <pubDate>Wed, 23 Dec 2026 05:48:13 GMT</pubDate>
+      <description>Синица на ветке рябины. Зимняя открытка для любителей птичек и природы, подходит для ежедневного приветствия. Скачать открытку бесплатно.</description>
+      <media:content url="https://otkrytki-365.ru/images/dec12-sinitsa-na-ryabine.webp" medium="image" type="image/webp" />
+    </item>
+    <item>
+      <title>Доброе утро — Просыпайся, солнышко!</title>
+      <link>https://otkrytki-365.ru/otkrytka/dobroe-utro-shchenok.html?utm_source=pinterest&amp;utm_medium=organic&amp;utm_campaign=morning</link>
+      <guid isPermaLink="false">https://otkrytki-365.ru/otkrytka/dobroe-utro-shchenok.html</guid>
+      <pubDate>Wed, 23 Dec 2026 05:48:13 GMT</pubDate>
+      <description>Щенок, укутанный в плед. Мягкое утреннее приветствие для любителей собак и уютных зимних картинок. Скачать открытку бесплатно.</description>
+      <media:content url="https://otkrytki-365.ru/images/dec12-shchenok-v-plede.webp" medium="image" type="image/webp" />
+    </item>
+    <item>
+      <title>Доброе утро · Винтажные снегири</title>
+      <link>https://otkrytki-365.ru/otkrytka/catalog-dobroe-utro-vintazhnye-snegiri.html?utm_source=pinterest&amp;utm_medium=organic&amp;utm_campaign=morning</link>
+      <guid isPermaLink="false">https://otkrytki-365.ru/otkrytka/catalog-dobroe-utro-vintazhnye-snegiri.html</guid>
+      <pubDate>Wed, 23 Dec 2026 05:48:13 GMT</pubDate>
+      <description>Открытка: Доброе утро · Винтажные снегири. Сохраните картинку и отправьте адресату в мессенджере.</description>
+      <media:content url="https://otkrytki-365.ru/images/bez-poley/9ddcb24ec23398bf4e5d2043.webp" medium="image" type="image/webp" />
+    </item>
+    <item>
+      <title>Доброе утро — Снегири на морозных ветках</title>
+      <link>https://otkrytki-365.ru/otkrytka/dobroe-utro-snegiri.html?utm_source=pinterest&amp;utm_medium=organic&amp;utm_campaign=morning</link>
+      <guid isPermaLink="false">https://otkrytki-365.ru/otkrytka/dobroe-utro-snegiri.html</guid>
+      <pubDate>Wed, 23 Dec 2026 05:48:13 GMT</pubDate>
+      <description>Снегири на морозных ветках. Зимнее приветствие для родных и друзей в холодное время года. Скачать открытку бесплатно.</description>
+      <media:content url="https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/images/runway-05609fb7-be0a-4d49-a0f8-3d8d6b75a97e.webp" medium="image" type="image/webp" />
+    </item>
+  </channel>
 </rss>
