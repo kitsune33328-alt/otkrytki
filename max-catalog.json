@@ -902,6 +902,22 @@
       "category": "day",
       "holiday": null,
       "weekday": null
+    },
+    {
+      "asset_id": "92f4a3c5-4a7f-43d6-9fb3-0aa271ab740c",
+      "url": "https://otkrytki-365.ru/images/dec23-dobroe-utro-udobryayte.webp",
+      "title": "Доброе утро! А у кого недоброе — удобряйте! — Рыжеволосая девочка поливает цветы в саду, рядом котёнок",
+      "category": "morning",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "d120369d-49a4-45fb-bc29-d3011e1ea525",
+      "url": "https://otkrytki-365.ru/images/dec23-yozhiki-otlichnogo-dnya.webp",
+      "title": "Какой бы погода сейчас ни была, желаю тебе я отличного дня. — Два весёлых ёжика с зонтиком прыгают по лужам",
+      "category": "day",
+      "holiday": null,
+      "weekday": null
     }
   ],
   "page_links": {
@@ -1007,7 +1023,9 @@
       "recovered-c2e24aee-e605-4582-9ca6-c99a2bd6241d": "https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/originals/recovered-c2e24aee-e605-4582-9ca6-c99a2bd6241d.jpg",
       "recovered-5611eb77-8a95-45fc-9c4f-5445a068d046": "https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/originals/recovered-5611eb77-8a95-45fc-9c4f-5445a068d046.jpg",
       "eb2c772bcbf3318658c26668": "https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/originals/eb2c772bcbf3318658c26668.jpg",
-      "a64e3917bf0a9660d0a4181f": "https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/originals/a64e3917bf0a9660d0a4181f.jpg"
+      "a64e3917bf0a9660d0a4181f": "https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/originals/a64e3917bf0a9660d0a4181f.jpg",
+      "92f4a3c5-4a7f-43d6-9fb3-0aa271ab740c": "https://otkrytki-365.ru/images/dec23-dobroe-utro-udobryayte.webp",
+      "d120369d-49a4-45fb-bc29-d3011e1ea525": "https://otkrytki-365.ru/images/dec23-yozhiki-otlichnogo-dnya.webp"
     },
     "smeshnye-kartinki.html": {
       "4404f775-6dff-448e-8866-54adf886e7f6": "https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/originals/af33324e3c21c5bbfd07be91.jpg",
@@ -1024,7 +1042,8 @@
       "1d17a7ca-992f-444d-9402-8118d02c082b": "https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/postcards/1d17a7ca-992f-444d-9402-8118d02c082b.jpg",
       "4f7e2dc2-67e2-480a-93a9-7c43dd0704a9": "https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/postcards/4f7e2dc2-67e2-480a-93a9-7c43dd0704a9.jpg",
       "60c5c985-23e1-44b4-bc70-99d12df1a048": "https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/postcards/60c5c985-23e1-44b4-bc70-99d12df1a048.jpg",
-      "7fdaceaf-8424-42be-92f5-6d6389bc6d47": "https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/postcards/7fdaceaf-8424-42be-92f5-6d6389bc6d47.jpg"
+      "7fdaceaf-8424-42be-92f5-6d6389bc6d47": "https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/postcards/7fdaceaf-8424-42be-92f5-6d6389bc6d47.jpg",
+      "92f4a3c5-4a7f-43d6-9fb3-0aa271ab740c": "https://otkrytki-365.ru/images/dec23-dobroe-utro-udobryayte.webp"
     },
     "den-rozhdeniya.html": {
       "081a6e6f-ec62-41bb-83fd-e9b0357d2715": "https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/postcards/081a6e6f-ec62-41bb-83fd-e9b0357d2715.jpg",
@@ -1036,6 +1055,12 @@
       "1c0f3243-2085-459e-a448-39fd03fef03b": "https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/postcards/1c0f3243-2085-459e-a448-39fd03fef03b.jpg",
       "b61deb6d-0855-4c55-9e29-56d2632afaac": "https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/postcards/b61deb6d-0855-4c55-9e29-56d2632afaac.jpg",
       "7b03a145-1764-479f-bb38-41357dccab4b": "https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/postcards/7b03a145-1764-479f-bb38-41357dccab4b.jpg"
+    },
+    "dobroe-utro.html": {
+      "92f4a3c5-4a7f-43d6-9fb3-0aa271ab740c": "https://otkrytki-365.ru/images/dec23-dobroe-utro-udobryayte.webp"
+    },
+    "otkrytki-horoshego-dnya.html": {
+      "d120369d-49a4-45fb-bc29-d3011e1ea525": "https://otkrytki-365.ru/images/dec23-yozhiki-otlichnogo-dnya.webp"
     }
   }
 }
