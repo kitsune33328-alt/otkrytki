@@ -1094,6 +1094,54 @@
       "category": "humor",
       "holiday": null,
       "weekday": null
+    },
+    {
+      "asset_id": "35d77d52-ae8c-474d-ba81-d2652b175491",
+      "url": "https://otkrytki-365.ru/images/dec23-vyazanaya-skazka-kofe.webp",
+      "title": "Доброе утро! — Вязаная сказка — уютная зимняя пекарня, чашка кофе и круассаны на рассвете",
+      "category": "morning",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "ddb7261d-0886-4a56-983d-54ef7355f2b2",
+      "url": "https://otkrytki-365.ru/images/dec23-vyazanaya-skazka-melnitsa.webp",
+      "title": "Доброе утро! — Вязаная сказка — зимняя мельница, снегирь и заснеженный мостик",
+      "category": "morning",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "d0470e5e-a353-4857-9047-07a72fc15e8a",
+      "url": "https://otkrytki-365.ru/images/dec23-vyazanaya-skazka-pochta.webp",
+      "title": "Чудесного дня! — Вязаная сказка — зимняя почта, красный почтовый ящик, письма и подарки",
+      "category": "day",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "b7811930-65c3-4ea4-82b0-4f743e72a430",
+      "url": "https://otkrytki-365.ru/images/dec23-vyazanaya-skazka-katok.webp",
+      "title": "Доброго вечера! — Вязаная сказка — рождественский каток, ёлочка и красные коньки",
+      "category": "evening",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "f15c179c-f5d3-4a1e-b818-7ae57326febe",
+      "url": "https://otkrytki-365.ru/images/dec23-vyazanaya-skazka-kotik.webp",
+      "title": "Уютного вечера! — Вязаная сказка — заснеженный цветочный магазинчик с рыжим котиком",
+      "category": "evening",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "9520ae3f-cb04-49e3-8b94-0bbf4a371b28",
+      "url": "https://otkrytki-365.ru/images/dec23-vyazanaya-skazka-mayak.webp",
+      "title": "Сладких снов! — Вязаная сказка — светящийся маяк над ночным морем, луна и звёзды",
+      "category": "night",
+      "holiday": null,
+      "weekday": null
     }
   ],
   "page_links": {
@@ -1223,7 +1271,13 @@
       "3ab68dcd-8930-434c-8ed4-bdfca70b8343": "https://otkrytki-365.ru/images/dec23-luna-nad-derevney.webp",
       "fb796226-ce54-4e9a-8241-d7774f4f458f": "https://otkrytki-365.ru/images/dec23-zhelayu-nevozmozhnogo.webp",
       "08ad6742-1d77-4923-aafd-dfb32c2a0a96": "https://otkrytki-365.ru/images/dec23-spi-pod-siyaniem.webp",
-      "631b3694-4e6f-4bb1-babc-a60935403221": "https://otkrytki-365.ru/images/dec23-dengi-na-skrinshoty.webp"
+      "631b3694-4e6f-4bb1-babc-a60935403221": "https://otkrytki-365.ru/images/dec23-dengi-na-skrinshoty.webp",
+      "35d77d52-ae8c-474d-ba81-d2652b175491": "https://otkrytki-365.ru/images/dec23-vyazanaya-skazka-kofe.webp",
+      "ddb7261d-0886-4a56-983d-54ef7355f2b2": "https://otkrytki-365.ru/images/dec23-vyazanaya-skazka-melnitsa.webp",
+      "d0470e5e-a353-4857-9047-07a72fc15e8a": "https://otkrytki-365.ru/images/dec23-vyazanaya-skazka-pochta.webp",
+      "b7811930-65c3-4ea4-82b0-4f743e72a430": "https://otkrytki-365.ru/images/dec23-vyazanaya-skazka-katok.webp",
+      "f15c179c-f5d3-4a1e-b818-7ae57326febe": "https://otkrytki-365.ru/images/dec23-vyazanaya-skazka-kotik.webp",
+      "9520ae3f-cb04-49e3-8b94-0bbf4a371b28": "https://otkrytki-365.ru/images/dec23-vyazanaya-skazka-mayak.webp"
     },
     "smeshnye-kartinki.html": {
       "4404f775-6dff-448e-8866-54adf886e7f6": "https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/originals/af33324e3c21c5bbfd07be91.jpg",
@@ -1266,7 +1320,9 @@
       "df69c0a8-963d-4254-a9ad-dcd62f6c443b": "https://otkrytki-365.ru/images/dec23-medvezhonok-s-chaem.webp",
       "dca22b33-d07c-4b43-a80b-14e555fa2b5d": "https://otkrytki-365.ru/images/dec23-skazochnoe-utro.webp",
       "087634e9-52b7-4422-b14b-b6dcc895235d": "https://otkrytki-365.ru/images/dec23-uyutnoe-zimnee-utro.webp",
-      "27c12c81-d178-479d-a4d2-1008c4caca18": "https://otkrytki-365.ru/images/dec23-poleteli-v-novyy-den.webp"
+      "27c12c81-d178-479d-a4d2-1008c4caca18": "https://otkrytki-365.ru/images/dec23-poleteli-v-novyy-den.webp",
+      "35d77d52-ae8c-474d-ba81-d2652b175491": "https://otkrytki-365.ru/images/dec23-vyazanaya-skazka-kofe.webp",
+      "ddb7261d-0886-4a56-983d-54ef7355f2b2": "https://otkrytki-365.ru/images/dec23-vyazanaya-skazka-melnitsa.webp"
     },
     "otkrytki-horoshego-dnya.html": {
       "d120369d-49a4-45fb-bc29-d3011e1ea525": "https://otkrytki-365.ru/images/dec23-yozhiki-otlichnogo-dnya.webp",
@@ -1276,7 +1332,8 @@
       "20be4fcd-49f4-45d0-a6e1-8b20a5fbc705": "https://otkrytki-365.ru/images/dec23-pozvol-sebe.webp",
       "451361a5-c2e2-44d4-9eec-98fbf34eaf41": "https://otkrytki-365.ru/images/dec23-teplye-dni.webp",
       "d5d4f883-0b1d-44f8-8a31-c184b36ce358": "https://otkrytki-365.ru/images/dec23-ver-v-sebya-serdtse.webp",
-      "fb796226-ce54-4e9a-8241-d7774f4f458f": "https://otkrytki-365.ru/images/dec23-zhelayu-nevozmozhnogo.webp"
+      "fb796226-ce54-4e9a-8241-d7774f4f458f": "https://otkrytki-365.ru/images/dec23-zhelayu-nevozmozhnogo.webp",
+      "d0470e5e-a353-4857-9047-07a72fc15e8a": "https://otkrytki-365.ru/images/dec23-vyazanaya-skazka-pochta.webp"
     },
     "dobroe-zimnee-utro.html": {
       "d9979c13-b94e-4016-8e68-d9d361f210af": "https://otkrytki-365.ru/images/dec23-snegoviki-na-zabore.webp",
@@ -1284,7 +1341,9 @@
       "5fe0c968-53e4-4829-8294-1a4d3068dffb": "https://otkrytki-365.ru/images/dec23-lisa-na-rassvete.webp",
       "df69c0a8-963d-4254-a9ad-dcd62f6c443b": "https://otkrytki-365.ru/images/dec23-medvezhonok-s-chaem.webp",
       "dca22b33-d07c-4b43-a80b-14e555fa2b5d": "https://otkrytki-365.ru/images/dec23-skazochnoe-utro.webp",
-      "087634e9-52b7-4422-b14b-b6dcc895235d": "https://otkrytki-365.ru/images/dec23-uyutnoe-zimnee-utro.webp"
+      "087634e9-52b7-4422-b14b-b6dcc895235d": "https://otkrytki-365.ru/images/dec23-uyutnoe-zimnee-utro.webp",
+      "35d77d52-ae8c-474d-ba81-d2652b175491": "https://otkrytki-365.ru/images/dec23-vyazanaya-skazka-kofe.webp",
+      "ddb7261d-0886-4a56-983d-54ef7355f2b2": "https://otkrytki-365.ru/images/dec23-vyazanaya-skazka-melnitsa.webp"
     },
     "novogodnie-otkrytki.html": {
       "a342a700-878a-43dc-9bc6-5647f00a4d3b": "https://otkrytki-365.ru/images/dec23-zimnyaya-skazka-domiki.webp",
@@ -1295,7 +1354,12 @@
       "b38589ba-5fd6-4bae-9d98-4c8884d0f354": "https://otkrytki-365.ru/images/dec23-kotyonok-dobrye-sny.webp",
       "5c9aba9f-4042-4532-a1b2-936f07bc59ec": "https://otkrytki-365.ru/images/dec23-pust-budet-horosho.webp",
       "3ab68dcd-8930-434c-8ed4-bdfca70b8343": "https://otkrytki-365.ru/images/dec23-luna-nad-derevney.webp",
-      "08ad6742-1d77-4923-aafd-dfb32c2a0a96": "https://otkrytki-365.ru/images/dec23-spi-pod-siyaniem.webp"
+      "08ad6742-1d77-4923-aafd-dfb32c2a0a96": "https://otkrytki-365.ru/images/dec23-spi-pod-siyaniem.webp",
+      "9520ae3f-cb04-49e3-8b94-0bbf4a371b28": "https://otkrytki-365.ru/images/dec23-vyazanaya-skazka-mayak.webp"
+    },
+    "dobry-vecher.html": {
+      "b7811930-65c3-4ea4-82b0-4f743e72a430": "https://otkrytki-365.ru/images/dec23-vyazanaya-skazka-katok.webp",
+      "f15c179c-f5d3-4a1e-b818-7ae57326febe": "https://otkrytki-365.ru/images/dec23-vyazanaya-skazka-kotik.webp"
     }
   }
 }
