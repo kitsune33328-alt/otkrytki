@@ -6,7 +6,7 @@
     <description>Открытки на каждый день — авторские бесплатные открытки для близких.</description>
     <language>ru</language>
     <atom:link href="https://otkrytki-365.ru/pinterest/daily.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Wed, 23 Dec 2026 05:48:13 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 05:49:31 GMT</lastBuildDate>
     <item>
       <title>Спокойной ночи! — открытка спокойной ночи</title>
       <link>https://otkrytki-365.ru/otkrytka/dec21-koty-zvezdnaya-noch.html?utm_source=pinterest&amp;utm_medium=organic&amp;utm_campaign=daily</link>
@@ -46,6 +46,22 @@
       <pubDate>Wed, 23 Dec 2026 05:48:13 GMT</pubDate>
       <description>Счастливая девочка ловит снежинки в зимнем лесу. Бесплатная открытка «Ловите маленькие радости!» — скачайте и отправьте близким.</description>
       <media:content url="https://otkrytki-365.ru/images/dec18-malenkie-radosti.webp" medium="image" type="image/webp" />
+    </item>
+    <item>
+      <title>Зимняя сказка. Пусть каждый миг наполнится уютом, радостью и тихим чудом — Сказочная заснеженная…</title>
+      <link>https://otkrytki-365.ru/otkrytka/dec23-zimnyaya-skazka-domiki.html?utm_source=pinterest&amp;utm_medium=organic&amp;utm_campaign=daily</link>
+      <guid isPermaLink="false">https://otkrytki-365.ru/otkrytka/dec23-zimnyaya-skazka-domiki.html</guid>
+      <pubDate>Thu, 24 Dec 2026 05:49:31 GMT</pubDate>
+      <description>Сказочная заснеженная деревня с праздничной ёлкой и тёплым светом окон. Бесплатная открытка «Зимняя сказка. Пусть каждый миг наполнится уютом, радостью и тихим чудом» — скачайте и отправьте близким.</description>
+      <media:content url="https://otkrytki-365.ru/images/dec23-zimnyaya-skazka-domiki.webp" medium="image" type="image/webp" />
+    </item>
+    <item>
+      <title>Я так люблю свою работу, когда иду с неё домой... — Весёлый ёжик в шарфе возвращается домой по…</title>
+      <link>https://otkrytki-365.ru/otkrytka/dec23-yozhik-s-raboty.html?utm_source=pinterest&amp;utm_medium=organic&amp;utm_campaign=daily</link>
+      <guid isPermaLink="false">https://otkrytki-365.ru/otkrytka/dec23-yozhik-s-raboty.html</guid>
+      <pubDate>Thu, 24 Dec 2026 05:49:31 GMT</pubDate>
+      <description>Весёлый ёжик в шарфе возвращается домой по зимнему лесу. Бесплатная открытка «Я так люблю свою работу, когда иду с неё домой...» — скачайте и отправьте близким.</description>
+      <media:content url="https://otkrytki-365.ru/images/dec23-yozhik-s-raboty.webp" medium="image" type="image/webp" />
     </item>
   </channel>
 </rss>
