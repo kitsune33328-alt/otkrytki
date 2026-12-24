@@ -1142,6 +1142,62 @@
       "category": "night",
       "holiday": null,
       "weekday": null
+    },
+    {
+      "asset_id": "6fd6b5b1-2dc0-420e-b421-7687cc51e9bf",
+      "url": "https://otkrytki-365.ru/images/dec24-fetr-moon-staircase.webp",
+      "title": "Спокойной ночи! — Фетровый розовый домик и сияющая лестница к золотой луне",
+      "category": "night",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "37ed4fd2-3a01-42d0-a8f0-aa175eeee21c",
+      "url": "https://otkrytki-365.ru/images/dec24-fetr-white-forest.webp",
+      "title": "Доброй ночи! — Белоснежный фетровый лес со звёздами и мягкими огоньками",
+      "category": "night",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "36073e36-f120-4ed0-8132-5ac530a3c9aa",
+      "url": "https://otkrytki-365.ru/images/dec24-fetr-snowy-hills.webp",
+      "title": "Спокойной ночи! — Заснеженные шерстяные холмы, лесная избушка и золотистая тропинка",
+      "category": "night",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "c5ee51ab-2e77-4880-a1d6-27a13972171f",
+      "url": "https://otkrytki-365.ru/images/dec24-fetr-pastel-village.webp",
+      "title": "Доброй ночи! — Пастельная фетровая деревушка с тёплыми окнами и месяцем",
+      "category": "night",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "c272bdd3-b0ba-4101-bc68-c3b8518887b4",
+      "url": "https://otkrytki-365.ru/images/dec24-fetr-emerald-town.webp",
+      "title": "Спокойной ночи! — Изумрудный фетровый городок с наряженной ёлкой и звёздами",
+      "category": "night",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "29661fea-d724-4d38-9005-4bf6acfa4a15",
+      "url": "https://otkrytki-365.ru/images/dec24-fetr-pink-tale.webp",
+      "title": "Доброй ночи! — Розовая зимняя фетровая сказка с домиками, ёлкой и месяцем",
+      "category": "night",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "29d6ee2f-ac96-49dc-87d1-137c5d89f77e",
+      "url": "https://otkrytki-365.ru/images/dec24-fetr-morning-flowers.webp",
+      "title": "Доброе утро! — Объёмные розово-сиреневые цветы из шерсти на голубом фоне",
+      "category": "morning",
+      "holiday": null,
+      "weekday": null
     }
   ],
   "page_links": {
@@ -1277,7 +1333,14 @@
       "d0470e5e-a353-4857-9047-07a72fc15e8a": "https://otkrytki-365.ru/images/dec23-vyazanaya-skazka-pochta.webp",
       "b7811930-65c3-4ea4-82b0-4f743e72a430": "https://otkrytki-365.ru/images/dec23-vyazanaya-skazka-katok.webp",
       "f15c179c-f5d3-4a1e-b818-7ae57326febe": "https://otkrytki-365.ru/images/dec23-vyazanaya-skazka-kotik.webp",
-      "9520ae3f-cb04-49e3-8b94-0bbf4a371b28": "https://otkrytki-365.ru/images/dec23-vyazanaya-skazka-mayak.webp"
+      "9520ae3f-cb04-49e3-8b94-0bbf4a371b28": "https://otkrytki-365.ru/images/dec23-vyazanaya-skazka-mayak.webp",
+      "6fd6b5b1-2dc0-420e-b421-7687cc51e9bf": "https://otkrytki-365.ru/images/dec24-fetr-moon-staircase.webp",
+      "37ed4fd2-3a01-42d0-a8f0-aa175eeee21c": "https://otkrytki-365.ru/images/dec24-fetr-white-forest.webp",
+      "36073e36-f120-4ed0-8132-5ac530a3c9aa": "https://otkrytki-365.ru/images/dec24-fetr-snowy-hills.webp",
+      "c5ee51ab-2e77-4880-a1d6-27a13972171f": "https://otkrytki-365.ru/images/dec24-fetr-pastel-village.webp",
+      "c272bdd3-b0ba-4101-bc68-c3b8518887b4": "https://otkrytki-365.ru/images/dec24-fetr-emerald-town.webp",
+      "29661fea-d724-4d38-9005-4bf6acfa4a15": "https://otkrytki-365.ru/images/dec24-fetr-pink-tale.webp",
+      "29d6ee2f-ac96-49dc-87d1-137c5d89f77e": "https://otkrytki-365.ru/images/dec24-fetr-morning-flowers.webp"
     },
     "smeshnye-kartinki.html": {
       "4404f775-6dff-448e-8866-54adf886e7f6": "https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/originals/af33324e3c21c5bbfd07be91.jpg",
@@ -1322,7 +1385,8 @@
       "087634e9-52b7-4422-b14b-b6dcc895235d": "https://otkrytki-365.ru/images/dec23-uyutnoe-zimnee-utro.webp",
       "27c12c81-d178-479d-a4d2-1008c4caca18": "https://otkrytki-365.ru/images/dec23-poleteli-v-novyy-den.webp",
       "35d77d52-ae8c-474d-ba81-d2652b175491": "https://otkrytki-365.ru/images/dec23-vyazanaya-skazka-kofe.webp",
-      "ddb7261d-0886-4a56-983d-54ef7355f2b2": "https://otkrytki-365.ru/images/dec23-vyazanaya-skazka-melnitsa.webp"
+      "ddb7261d-0886-4a56-983d-54ef7355f2b2": "https://otkrytki-365.ru/images/dec23-vyazanaya-skazka-melnitsa.webp",
+      "29d6ee2f-ac96-49dc-87d1-137c5d89f77e": "https://otkrytki-365.ru/images/dec24-fetr-morning-flowers.webp"
     },
     "otkrytki-horoshego-dnya.html": {
       "d120369d-49a4-45fb-bc29-d3011e1ea525": "https://otkrytki-365.ru/images/dec23-yozhiki-otlichnogo-dnya.webp",
@@ -1355,7 +1419,13 @@
       "5c9aba9f-4042-4532-a1b2-936f07bc59ec": "https://otkrytki-365.ru/images/dec23-pust-budet-horosho.webp",
       "3ab68dcd-8930-434c-8ed4-bdfca70b8343": "https://otkrytki-365.ru/images/dec23-luna-nad-derevney.webp",
       "08ad6742-1d77-4923-aafd-dfb32c2a0a96": "https://otkrytki-365.ru/images/dec23-spi-pod-siyaniem.webp",
-      "9520ae3f-cb04-49e3-8b94-0bbf4a371b28": "https://otkrytki-365.ru/images/dec23-vyazanaya-skazka-mayak.webp"
+      "9520ae3f-cb04-49e3-8b94-0bbf4a371b28": "https://otkrytki-365.ru/images/dec23-vyazanaya-skazka-mayak.webp",
+      "6fd6b5b1-2dc0-420e-b421-7687cc51e9bf": "https://otkrytki-365.ru/images/dec24-fetr-moon-staircase.webp",
+      "37ed4fd2-3a01-42d0-a8f0-aa175eeee21c": "https://otkrytki-365.ru/images/dec24-fetr-white-forest.webp",
+      "36073e36-f120-4ed0-8132-5ac530a3c9aa": "https://otkrytki-365.ru/images/dec24-fetr-snowy-hills.webp",
+      "c5ee51ab-2e77-4880-a1d6-27a13972171f": "https://otkrytki-365.ru/images/dec24-fetr-pastel-village.webp",
+      "c272bdd3-b0ba-4101-bc68-c3b8518887b4": "https://otkrytki-365.ru/images/dec24-fetr-emerald-town.webp",
+      "29661fea-d724-4d38-9005-4bf6acfa4a15": "https://otkrytki-365.ru/images/dec24-fetr-pink-tale.webp"
     },
     "dobry-vecher.html": {
       "b7811930-65c3-4ea4-82b0-4f743e72a430": "https://otkrytki-365.ru/images/dec23-vyazanaya-skazka-katok.webp",
