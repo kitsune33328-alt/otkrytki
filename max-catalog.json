@@ -1198,6 +1198,262 @@
       "category": "morning",
       "holiday": null,
       "weekday": null
+    },
+    {
+      "asset_id": "d8e3c878-7758-4026-8df9-53a07e95f0fe",
+      "url": "https://otkrytki-365.ru/images/dec25-gornaya-derevnya.webp",
+      "title": "Доброго вечера! — Шерстяная горная деревушка с бирюзовым водопадом и месяцем",
+      "category": "evening",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "dd89c23d-ad63-4e22-862d-38ca3eb41d92",
+      "url": "https://otkrytki-365.ru/images/dec25-ded-moroz-v-derevne.webp",
+      "title": "Приятного вечера! — Заснеженная деревня, Дед Мороз с оленем и рябина",
+      "category": "evening",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "93b0c6cf-32c1-4b06-aaba-d0b1bbf7554c",
+      "url": "https://otkrytki-365.ru/images/dec25-mayak-kvilling.webp",
+      "title": "Спокойной ночи! — Красный маяк, золотой месяц и волны из бумажного квиллинга",
+      "category": "night",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "1aff46a0-6616-4737-bd27-3cc32a213574",
+      "url": "https://otkrytki-365.ru/images/dec25-myshki-zvezda.webp",
+      "title": "Сладких снов! — Две мышки запускают звёздный воздушный змей в зимнем лесу",
+      "category": "night",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "b2113864-1692-44d8-a985-cb306ed72361",
+      "url": "https://otkrytki-365.ru/images/dec25-vyazanyi-poezd.webp",
+      "title": "Добрый вечер! — Вязаный поезд с тёплыми окнами в заснеженном лесу",
+      "category": "evening",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "9a792f60-0371-4837-b8c2-515bac25b3c9",
+      "url": "https://otkrytki-365.ru/images/dec25-ezhik-i-sinitsa.webp",
+      "title": "Подарок для синички — Милый ёжик дарит синичке подарок на заснеженной скамейке",
+      "category": "day",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "b29ed33f-2439-4767-84eb-7b5f49a5a3e6",
+      "url": "https://otkrytki-365.ru/images/dec25-sinyaya-derevnya.webp",
+      "title": "Доброго вечера! — Синяя зимняя деревня с мостиком и сияющими огоньками",
+      "category": "evening",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "85115246-79d7-4c3d-8654-4a3e97c75205",
+      "url": "https://otkrytki-365.ru/images/dec25-sonnyi-ezhik.webp",
+      "title": "Спокойной ночи! — Спящий ёжик под синим звёздным одеялом",
+      "category": "night",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "65a36fa5-365f-4134-a9df-8151678febe9",
+      "url": "https://otkrytki-365.ru/images/dec25-vyazanoe-kafe.webp",
+      "title": "Приятного вечера! — Вязаное кафе с чашками, ёлочкой и уличным фонарём",
+      "category": "evening",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "1f461170-3f02-4f8e-8281-a606d5be6dea",
+      "url": "https://otkrytki-365.ru/images/dec25-rozovyi-domik-oblako.webp",
+      "title": "Сладких снов! — Розовый сказочный домик на облаке с лестницей и золотым месяцем",
+      "category": "night",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "02679d28-f720-4031-82c8-02d5df6fe1ee",
+      "url": "https://otkrytki-365.ru/images/dec25-pryanichnye-druzya.webp",
+      "title": "Пряничные друзья — Пряничный мишка и зайчик под гирляндой в зимнем лесу",
+      "category": "day",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "ee702fe8-8999-46c0-9a59-6b98a7877f69",
+      "url": "https://otkrytki-365.ru/images/dec25-devochka-zvezdochka.webp",
+      "title": "Доброй ночи! — Девочка в золотистом платье тянется к сияющей звезде",
+      "category": "night",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "dcbc25d7-40a3-4b1b-bae2-a58e691ffa1f",
+      "url": "https://otkrytki-365.ru/images/dec25-sirenevyi-domik.webp",
+      "title": "Спокойной ночи! — Сиреневый сказочный домик в заснеженном лесу",
+      "category": "night",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "5927cd32-c3d7-41e3-9ae6-c8ba140361d8",
+      "url": "https://otkrytki-365.ru/images/dec25-ezhik-u-okna.webp",
+      "title": "Добрый вечер! — Ёжик в оранжевом свитере отдыхает у круглого зимнего окна",
+      "category": "evening",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "df5ea33c-11d8-437b-b837-3579b615445d",
+      "url": "https://otkrytki-365.ru/images/dec25-lesnaya-fetrovaya-derevnya.webp",
+      "title": "Приятного вечера! — Фетровые домики в зимнем еловом лесу у мостика",
+      "category": "evening",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "e8cdb2ee-42ef-4ebf-b716-de19fb590fda",
+      "url": "https://otkrytki-365.ru/images/dec25-zolotaya-tropinka.webp",
+      "title": "Спокойной ночи! — Золотая тропинка и светящийся фонарь-сердце среди цветов и звёзд",
+      "category": "night",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "269a6a53-4bc8-42ac-9970-60a6b531933b",
+      "url": "https://otkrytki-365.ru/images/dec25-domik-zolotye-rozy.webp",
+      "title": "Мирной тихой ночи. Хороших снов. — Заснеженный домик в золотых розах под полной луной",
+      "category": "night",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "73d799fc-20c4-4b40-8c0a-9df00c98cc43",
+      "url": "https://otkrytki-365.ru/images/dec25-raznotsvetnyi-gorodok.webp",
+      "title": "Доброго вечера! — Разноцветные шерстяные домики на холмах под месяцем",
+      "category": "evening",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "b4a2b942-2fb1-4328-b06b-078b387a3419",
+      "url": "https://otkrytki-365.ru/images/dec25-ulybka-vo-vselennoy.webp",
+      "title": "У тебя самая волшебная улыбка во Вселенной — Космическая открытка с планетами и ракетой на фиолетовом фоне",
+      "category": "day",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "c4076b45-60fa-467d-a5ab-ccbee61dc132",
+      "url": "https://otkrytki-365.ru/images/dec25-horosho-chto-ty-est.webp",
+      "title": "Хорошо, что ты есть. И мир вокруг сразу такой особенный — Белый котик и мишка обнимаются в солнечном лесу",
+      "category": "day",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "00d6926d-b62e-40ce-9db3-1f07587e379d",
+      "url": "https://otkrytki-365.ru/images/dec25-vsem-lapkami.webp",
+      "title": "Всеми лапками за тебя! — Весёлые разноцветные кошачьи лапки на открытке",
+      "category": "day",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "517fb33d-6835-4f6e-8dd9-68e8807b8738",
+      "url": "https://otkrytki-365.ru/images/dec25-domik-v-tsvetushchem-lesu.webp",
+      "title": "Спокойной ночи! — Лесной домик с тёплыми окнами среди цветов и звёзд",
+      "category": "night",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "22995051-9dee-4a59-98f4-cb0141396223",
+      "url": "https://otkrytki-365.ru/images/dec25-chai-na-zakate.webp",
+      "title": "Добрый вечер! — Чай, свеча и кружевная занавеска у окна на закате",
+      "category": "evening",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "93a33588-a611-43d1-97fa-868f6f3c726b",
+      "url": "https://otkrytki-365.ru/images/dec25-mishka-ezhik-koster.webp",
+      "title": "Добрый вечер! — Мишка и ёжик у костра в сказочном лесу",
+      "category": "evening",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "3f3d3267-2819-4090-87f2-93af786ab24d",
+      "url": "https://otkrytki-365.ru/images/dec25-vklyuchit-otdyh.webp",
+      "title": "Добрый вечер! Включить отдых — Чашка чая, гирлянда и шуточный переключатель отдыха",
+      "category": "evening",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "dcf3a800-65f5-49e8-89d6-6daddd508857",
+      "url": "https://otkrytki-365.ru/images/dec25-lisa-priglashaet-na-chai.webp",
+      "title": "Не скучай! Приходи ко мне на чай! — Рыжая лисичка в зелёном кардигане с чайником и чашкой",
+      "category": "day",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "69a75b41-9eb9-4de2-870f-05f224da0d92",
+      "url": "https://otkrytki-365.ru/images/dec25-vyazanyi-poezd-miniatura.webp",
+      "title": "Добрый вечер! — Игрушечный вязаный паровозик с облачками дыма и огоньками",
+      "category": "evening",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "65f72611-24aa-41fb-87a7-231f32c14f10",
+      "url": "https://otkrytki-365.ru/images/dec25-uyutnaya-vyazanaya-ploshchad.webp",
+      "title": "Уютного вечера! — Вязаная площадь с фонарём, двумя чашками и ёлкой",
+      "category": "evening",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "9cc296e8-6b7b-448d-88b5-d4b7fa996d7d",
+      "url": "https://otkrytki-365.ru/images/dec25-fetr-domik-siniy-les.webp",
+      "title": "Спокойной ночи! — Светящийся фетровый домик среди высоких заснеженных деревьев",
+      "category": "night",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "f7a45e5f-e13a-4cee-9daf-53865909d234",
+      "url": "https://otkrytki-365.ru/images/dec25-fetr-domik-na-oblake.webp",
+      "title": "Волшебных снов! — Розовый фетровый домик на облаке с подвесными звёздами",
+      "category": "night",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "789b5906-467e-469b-a7a1-042e66dac6ff",
+      "url": "https://otkrytki-365.ru/images/dec25-fetr-sinie-holmy.webp",
+      "title": "Доброй ночи! — Фетровые домики среди синих снежных холмов и гирлянд",
+      "category": "night",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "b9a11f98-e8cb-4cc9-a23e-39de0e6a323f",
+      "url": "https://otkrytki-365.ru/images/dec25-fetr-teplaya-derevnya.webp",
+      "title": "Тёплого вечера! — Мягкая шерстяная деревушка между высокими елями с тёплыми окнами",
+      "category": "evening",
+      "holiday": null,
+      "weekday": null
     }
   ],
   "page_links": {
@@ -1340,7 +1596,39 @@
       "c5ee51ab-2e77-4880-a1d6-27a13972171f": "https://otkrytki-365.ru/images/dec24-fetr-pastel-village.webp",
       "c272bdd3-b0ba-4101-bc68-c3b8518887b4": "https://otkrytki-365.ru/images/dec24-fetr-emerald-town.webp",
       "29661fea-d724-4d38-9005-4bf6acfa4a15": "https://otkrytki-365.ru/images/dec24-fetr-pink-tale.webp",
-      "29d6ee2f-ac96-49dc-87d1-137c5d89f77e": "https://otkrytki-365.ru/images/dec24-fetr-morning-flowers.webp"
+      "29d6ee2f-ac96-49dc-87d1-137c5d89f77e": "https://otkrytki-365.ru/images/dec24-fetr-morning-flowers.webp",
+      "d8e3c878-7758-4026-8df9-53a07e95f0fe": "https://otkrytki-365.ru/images/dec25-gornaya-derevnya.webp",
+      "dd89c23d-ad63-4e22-862d-38ca3eb41d92": "https://otkrytki-365.ru/images/dec25-ded-moroz-v-derevne.webp",
+      "93b0c6cf-32c1-4b06-aaba-d0b1bbf7554c": "https://otkrytki-365.ru/images/dec25-mayak-kvilling.webp",
+      "1aff46a0-6616-4737-bd27-3cc32a213574": "https://otkrytki-365.ru/images/dec25-myshki-zvezda.webp",
+      "b2113864-1692-44d8-a985-cb306ed72361": "https://otkrytki-365.ru/images/dec25-vyazanyi-poezd.webp",
+      "9a792f60-0371-4837-b8c2-515bac25b3c9": "https://otkrytki-365.ru/images/dec25-ezhik-i-sinitsa.webp",
+      "b29ed33f-2439-4767-84eb-7b5f49a5a3e6": "https://otkrytki-365.ru/images/dec25-sinyaya-derevnya.webp",
+      "85115246-79d7-4c3d-8654-4a3e97c75205": "https://otkrytki-365.ru/images/dec25-sonnyi-ezhik.webp",
+      "65a36fa5-365f-4134-a9df-8151678febe9": "https://otkrytki-365.ru/images/dec25-vyazanoe-kafe.webp",
+      "1f461170-3f02-4f8e-8281-a606d5be6dea": "https://otkrytki-365.ru/images/dec25-rozovyi-domik-oblako.webp",
+      "02679d28-f720-4031-82c8-02d5df6fe1ee": "https://otkrytki-365.ru/images/dec25-pryanichnye-druzya.webp",
+      "ee702fe8-8999-46c0-9a59-6b98a7877f69": "https://otkrytki-365.ru/images/dec25-devochka-zvezdochka.webp",
+      "dcbc25d7-40a3-4b1b-bae2-a58e691ffa1f": "https://otkrytki-365.ru/images/dec25-sirenevyi-domik.webp",
+      "5927cd32-c3d7-41e3-9ae6-c8ba140361d8": "https://otkrytki-365.ru/images/dec25-ezhik-u-okna.webp",
+      "df5ea33c-11d8-437b-b837-3579b615445d": "https://otkrytki-365.ru/images/dec25-lesnaya-fetrovaya-derevnya.webp",
+      "e8cdb2ee-42ef-4ebf-b716-de19fb590fda": "https://otkrytki-365.ru/images/dec25-zolotaya-tropinka.webp",
+      "269a6a53-4bc8-42ac-9970-60a6b531933b": "https://otkrytki-365.ru/images/dec25-domik-zolotye-rozy.webp",
+      "73d799fc-20c4-4b40-8c0a-9df00c98cc43": "https://otkrytki-365.ru/images/dec25-raznotsvetnyi-gorodok.webp",
+      "b4a2b942-2fb1-4328-b06b-078b387a3419": "https://otkrytki-365.ru/images/dec25-ulybka-vo-vselennoy.webp",
+      "c4076b45-60fa-467d-a5ab-ccbee61dc132": "https://otkrytki-365.ru/images/dec25-horosho-chto-ty-est.webp",
+      "00d6926d-b62e-40ce-9db3-1f07587e379d": "https://otkrytki-365.ru/images/dec25-vsem-lapkami.webp",
+      "517fb33d-6835-4f6e-8dd9-68e8807b8738": "https://otkrytki-365.ru/images/dec25-domik-v-tsvetushchem-lesu.webp",
+      "22995051-9dee-4a59-98f4-cb0141396223": "https://otkrytki-365.ru/images/dec25-chai-na-zakate.webp",
+      "93a33588-a611-43d1-97fa-868f6f3c726b": "https://otkrytki-365.ru/images/dec25-mishka-ezhik-koster.webp",
+      "3f3d3267-2819-4090-87f2-93af786ab24d": "https://otkrytki-365.ru/images/dec25-vklyuchit-otdyh.webp",
+      "dcf3a800-65f5-49e8-89d6-6daddd508857": "https://otkrytki-365.ru/images/dec25-lisa-priglashaet-na-chai.webp",
+      "69a75b41-9eb9-4de2-870f-05f224da0d92": "https://otkrytki-365.ru/images/dec25-vyazanyi-poezd-miniatura.webp",
+      "65f72611-24aa-41fb-87a7-231f32c14f10": "https://otkrytki-365.ru/images/dec25-uyutnaya-vyazanaya-ploshchad.webp",
+      "9cc296e8-6b7b-448d-88b5-d4b7fa996d7d": "https://otkrytki-365.ru/images/dec25-fetr-domik-siniy-les.webp",
+      "f7a45e5f-e13a-4cee-9daf-53865909d234": "https://otkrytki-365.ru/images/dec25-fetr-domik-na-oblake.webp",
+      "789b5906-467e-469b-a7a1-042e66dac6ff": "https://otkrytki-365.ru/images/dec25-fetr-sinie-holmy.webp",
+      "b9a11f98-e8cb-4cc9-a23e-39de0e6a323f": "https://otkrytki-365.ru/images/dec25-fetr-teplaya-derevnya.webp"
     },
     "smeshnye-kartinki.html": {
       "4404f775-6dff-448e-8866-54adf886e7f6": "https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/originals/af33324e3c21c5bbfd07be91.jpg",
@@ -1397,7 +1685,13 @@
       "451361a5-c2e2-44d4-9eec-98fbf34eaf41": "https://otkrytki-365.ru/images/dec23-teplye-dni.webp",
       "d5d4f883-0b1d-44f8-8a31-c184b36ce358": "https://otkrytki-365.ru/images/dec23-ver-v-sebya-serdtse.webp",
       "fb796226-ce54-4e9a-8241-d7774f4f458f": "https://otkrytki-365.ru/images/dec23-zhelayu-nevozmozhnogo.webp",
-      "d0470e5e-a353-4857-9047-07a72fc15e8a": "https://otkrytki-365.ru/images/dec23-vyazanaya-skazka-pochta.webp"
+      "d0470e5e-a353-4857-9047-07a72fc15e8a": "https://otkrytki-365.ru/images/dec23-vyazanaya-skazka-pochta.webp",
+      "9a792f60-0371-4837-b8c2-515bac25b3c9": "https://otkrytki-365.ru/images/dec25-ezhik-i-sinitsa.webp",
+      "02679d28-f720-4031-82c8-02d5df6fe1ee": "https://otkrytki-365.ru/images/dec25-pryanichnye-druzya.webp",
+      "b4a2b942-2fb1-4328-b06b-078b387a3419": "https://otkrytki-365.ru/images/dec25-ulybka-vo-vselennoy.webp",
+      "c4076b45-60fa-467d-a5ab-ccbee61dc132": "https://otkrytki-365.ru/images/dec25-horosho-chto-ty-est.webp",
+      "00d6926d-b62e-40ce-9db3-1f07587e379d": "https://otkrytki-365.ru/images/dec25-vsem-lapkami.webp",
+      "dcf3a800-65f5-49e8-89d6-6daddd508857": "https://otkrytki-365.ru/images/dec25-lisa-priglashaet-na-chai.webp"
     },
     "dobroe-zimnee-utro.html": {
       "d9979c13-b94e-4016-8e68-d9d361f210af": "https://otkrytki-365.ru/images/dec23-snegoviki-na-zabore.webp",
@@ -1425,11 +1719,37 @@
       "36073e36-f120-4ed0-8132-5ac530a3c9aa": "https://otkrytki-365.ru/images/dec24-fetr-snowy-hills.webp",
       "c5ee51ab-2e77-4880-a1d6-27a13972171f": "https://otkrytki-365.ru/images/dec24-fetr-pastel-village.webp",
       "c272bdd3-b0ba-4101-bc68-c3b8518887b4": "https://otkrytki-365.ru/images/dec24-fetr-emerald-town.webp",
-      "29661fea-d724-4d38-9005-4bf6acfa4a15": "https://otkrytki-365.ru/images/dec24-fetr-pink-tale.webp"
+      "29661fea-d724-4d38-9005-4bf6acfa4a15": "https://otkrytki-365.ru/images/dec24-fetr-pink-tale.webp",
+      "93b0c6cf-32c1-4b06-aaba-d0b1bbf7554c": "https://otkrytki-365.ru/images/dec25-mayak-kvilling.webp",
+      "1aff46a0-6616-4737-bd27-3cc32a213574": "https://otkrytki-365.ru/images/dec25-myshki-zvezda.webp",
+      "85115246-79d7-4c3d-8654-4a3e97c75205": "https://otkrytki-365.ru/images/dec25-sonnyi-ezhik.webp",
+      "1f461170-3f02-4f8e-8281-a606d5be6dea": "https://otkrytki-365.ru/images/dec25-rozovyi-domik-oblako.webp",
+      "ee702fe8-8999-46c0-9a59-6b98a7877f69": "https://otkrytki-365.ru/images/dec25-devochka-zvezdochka.webp",
+      "dcbc25d7-40a3-4b1b-bae2-a58e691ffa1f": "https://otkrytki-365.ru/images/dec25-sirenevyi-domik.webp",
+      "e8cdb2ee-42ef-4ebf-b716-de19fb590fda": "https://otkrytki-365.ru/images/dec25-zolotaya-tropinka.webp",
+      "269a6a53-4bc8-42ac-9970-60a6b531933b": "https://otkrytki-365.ru/images/dec25-domik-zolotye-rozy.webp",
+      "517fb33d-6835-4f6e-8dd9-68e8807b8738": "https://otkrytki-365.ru/images/dec25-domik-v-tsvetushchem-lesu.webp",
+      "9cc296e8-6b7b-448d-88b5-d4b7fa996d7d": "https://otkrytki-365.ru/images/dec25-fetr-domik-siniy-les.webp",
+      "f7a45e5f-e13a-4cee-9daf-53865909d234": "https://otkrytki-365.ru/images/dec25-fetr-domik-na-oblake.webp",
+      "789b5906-467e-469b-a7a1-042e66dac6ff": "https://otkrytki-365.ru/images/dec25-fetr-sinie-holmy.webp"
     },
     "dobry-vecher.html": {
       "b7811930-65c3-4ea4-82b0-4f743e72a430": "https://otkrytki-365.ru/images/dec23-vyazanaya-skazka-katok.webp",
-      "f15c179c-f5d3-4a1e-b818-7ae57326febe": "https://otkrytki-365.ru/images/dec23-vyazanaya-skazka-kotik.webp"
+      "f15c179c-f5d3-4a1e-b818-7ae57326febe": "https://otkrytki-365.ru/images/dec23-vyazanaya-skazka-kotik.webp",
+      "d8e3c878-7758-4026-8df9-53a07e95f0fe": "https://otkrytki-365.ru/images/dec25-gornaya-derevnya.webp",
+      "dd89c23d-ad63-4e22-862d-38ca3eb41d92": "https://otkrytki-365.ru/images/dec25-ded-moroz-v-derevne.webp",
+      "b2113864-1692-44d8-a985-cb306ed72361": "https://otkrytki-365.ru/images/dec25-vyazanyi-poezd.webp",
+      "b29ed33f-2439-4767-84eb-7b5f49a5a3e6": "https://otkrytki-365.ru/images/dec25-sinyaya-derevnya.webp",
+      "65a36fa5-365f-4134-a9df-8151678febe9": "https://otkrytki-365.ru/images/dec25-vyazanoe-kafe.webp",
+      "5927cd32-c3d7-41e3-9ae6-c8ba140361d8": "https://otkrytki-365.ru/images/dec25-ezhik-u-okna.webp",
+      "df5ea33c-11d8-437b-b837-3579b615445d": "https://otkrytki-365.ru/images/dec25-lesnaya-fetrovaya-derevnya.webp",
+      "73d799fc-20c4-4b40-8c0a-9df00c98cc43": "https://otkrytki-365.ru/images/dec25-raznotsvetnyi-gorodok.webp",
+      "22995051-9dee-4a59-98f4-cb0141396223": "https://otkrytki-365.ru/images/dec25-chai-na-zakate.webp",
+      "93a33588-a611-43d1-97fa-868f6f3c726b": "https://otkrytki-365.ru/images/dec25-mishka-ezhik-koster.webp",
+      "3f3d3267-2819-4090-87f2-93af786ab24d": "https://otkrytki-365.ru/images/dec25-vklyuchit-otdyh.webp",
+      "69a75b41-9eb9-4de2-870f-05f224da0d92": "https://otkrytki-365.ru/images/dec25-vyazanyi-poezd-miniatura.webp",
+      "65f72611-24aa-41fb-87a7-231f32c14f10": "https://otkrytki-365.ru/images/dec25-uyutnaya-vyazanaya-ploshchad.webp",
+      "b9a11f98-e8cb-4cc9-a23e-39de0e6a323f": "https://otkrytki-365.ru/images/dec25-fetr-teplaya-derevnya.webp"
     }
   }
 }
