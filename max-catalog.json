@@ -1454,6 +1454,294 @@
       "category": "evening",
       "holiday": null,
       "weekday": null
+    },
+    {
+      "asset_id": "fb59c356-da6d-4f26-b367-85dcae8bbe01",
+      "url": "https://otkrytki-365.ru/images/dec26-zaychonok-solnechnoe-utro.webp",
+      "title": "Доброе утро! — Смеющийся зайчонок на сияющем облаке среди золотых солнечных лучей",
+      "category": "morning",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "dd928799-9646-4e22-be54-758009772360",
+      "url": "https://otkrytki-365.ru/images/dec26-zaychonok-na-oblake.webp",
+      "title": "Доброе утро! — Зайчонок в голубой пижаме на пухлом облаке в утреннем небе",
+      "category": "morning",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "7d10dd55-dfda-4125-ac1a-2b646b512cba",
+      "url": "https://otkrytki-365.ru/images/dec26-ty-prosto-prekrasna.webp",
+      "title": "Ты просто прекрасна! — Акварельный зайчик с букетом голубых цветов",
+      "category": "day",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "dfb04e32-cf22-42ea-93aa-05ddc02d2771",
+      "url": "https://otkrytki-365.ru/images/dec26-sladkie-sny-dva-zaychonka.webp",
+      "title": "Спокойной ночи! — Два сонных зайчонка среди розовых цветов, облаков и звёзд",
+      "category": "night",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "d92ac360-7300-4748-a27c-e9bd951f70a4",
+      "url": "https://otkrytki-365.ru/images/dec26-zayka-na-lune.webp",
+      "title": "Спокойной ночи — Текстильный спящий зайчонок в сиреневом вязаном пледе на луне",
+      "category": "night",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "a043b848-c6c4-48f4-98fe-49a8cf397c73",
+      "url": "https://otkrytki-365.ru/images/dec26-prazdnichnyi-rezhim-kot.webp",
+      "title": "Всё. Я в праздничном режиме — Рыжий кот в новогодней шапке с мандарином и пряником в кресле",
+      "category": "humor",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "3b030c59-1e9a-4411-920e-c549bf7022dc",
+      "url": "https://otkrytki-365.ru/images/dec26-vyazanyi-kotenok-zimnee-utro.webp",
+      "title": "Доброе утро! — Вязаный котёнок в розовой шапочке на заснеженной улочке",
+      "category": "morning",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "1a022ce8-50ec-43df-b707-3353c164627e",
+      "url": "https://otkrytki-365.ru/images/dec26-kotenok-vyazanoe-serdtse.webp",
+      "title": "Доброе утро! — Котёнок с розовым вязаным сердцем у зимней двери и тёплых огоньков",
+      "category": "morning",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "77044822-c43b-493f-920c-a2bf999391cb",
+      "url": "https://otkrytki-365.ru/images/dec26-zayka-s-kruzhkoy.webp",
+      "title": "Доброе утро! — Зайчик в бирюзовом свитере с чашкой горячего напитка",
+      "category": "morning",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "2029c241-06aa-4f97-9ae3-acdb8858a1ef",
+      "url": "https://otkrytki-365.ru/images/dec26-olenenok-i-chashka.webp",
+      "title": "Доброе утро! — Акварельный оленёнок с розовым бантиком, цветами и чашкой",
+      "category": "morning",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "bfe28203-d72f-4dd5-ba3c-fe2f7488ada2",
+      "url": "https://otkrytki-365.ru/images/dec26-ptichki-zachirikali.webp",
+      "title": "Доброе утро! — Две кофейные текстильные птички с чашкой, проснулись и зачирикали",
+      "category": "morning",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "065f84a2-2b83-4e19-b6ab-0f73cd22642d",
+      "url": "https://otkrytki-365.ru/images/dec26-zayka-na-skameyke.webp",
+      "title": "Доброе утро! — Зайчонок в пледе с кружкой на заснеженной скамейке и фонариком",
+      "category": "morning",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "5d0ceed0-b406-4b89-abd6-c51db2d9be9c",
+      "url": "https://otkrytki-365.ru/images/dec26-lisenok-za-pnem.webp",
+      "title": "Доброе зимнее утро! — Рыжий лисёнок в синем шарфе выглядывает из-за заснеженного пня",
+      "category": "morning",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "58a61e4b-56f2-4412-9bdc-9e25537016b5",
+      "url": "https://otkrytki-365.ru/images/dec26-lisenok-snezhnoe-serdtse.webp",
+      "title": "Доброе зимнее утро — Маленький лисёнок со светящимся сердцем внутри сердца на снегу",
+      "category": "morning",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "16ff865a-234b-493f-85ed-1f0b9fbf6c6c",
+      "url": "https://otkrytki-365.ru/images/dec26-lisenok-i-snegir.webp",
+      "title": "Доброе утро! — Объёмная текстильная аппликация с лисёнком, снегирём и заснеженными деревьями",
+      "category": "morning",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "a8f59de6-7f80-43ba-8ec2-e4c9a29554f0",
+      "url": "https://otkrytki-365.ru/images/dec26-lisenok-s-chashkoy-zimoy.webp",
+      "title": "Доброго зимнего утра! — Улыбающийся рыжий лис с голубой кружкой в зимнем лесу",
+      "category": "morning",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "20b4e684-66a7-492e-b8d5-15b55067a2fb",
+      "url": "https://otkrytki-365.ru/images/dec26-zayka-v-rozovoy-chashke.webp",
+      "title": "Доброе утро! — Нежный белый зайчик в розовой чашке с сердечком",
+      "category": "morning",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "72580dbc-3de1-44f1-87e0-69c7cf6cdd41",
+      "url": "https://otkrytki-365.ru/images/dec26-lisenok-s-oduvanchikom.webp",
+      "title": "Доброе утро! — Рыжий лисёнок с одуванчиком среди солнечных луговых цветов",
+      "category": "morning",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "06fa2917-46d5-4b42-9dcc-8814ea13d873",
+      "url": "https://otkrytki-365.ru/images/dec26-chudesnogo-dnya-zayka.webp",
+      "title": "Чудесного тебе дня… расчудесного — Акварельный белый зайчик с розовым цветком",
+      "category": "day",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "d1cc7a71-9b7d-4b9d-be85-83353084945a",
+      "url": "https://otkrytki-365.ru/images/dec26-pust-vse-budet-horosho-buket.webp",
+      "title": "Пусть всё у вас будет хорошо — Рисованный котик с букетом полевых цветов и сердечками",
+      "category": "day",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "763c20e2-0cfd-4292-a124-ab0444aeae29",
+      "url": "https://otkrytki-365.ru/images/dec26-ne-zabyvay-berech-sebya.webp",
+      "title": "Не забывай беречь себя — Нежная пастельная чашка чая, свечка и лаванда",
+      "category": "day",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "62ab94bf-9cea-4b84-a7f7-cc0fae544e56",
+      "url": "https://otkrytki-365.ru/images/dec26-povod-ulybnutsya-ot-dushi.webp",
+      "title": "Пусть сегодняшний день принесёт тебе ясность в мыслях — Яркая открытка с котиком, птичками, цветами и пожеланием улыбнуться от души",
+      "category": "day",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "99c50f31-5a8d-4d5d-a943-d4e8eef9adc1",
+      "url": "https://otkrytki-365.ru/images/dec26-zhelayu-schastlivogo-dnya.webp",
+      "title": "Желаю счастливого дня! — Весенний акварельный пейзаж с цветами, бабочкой, облаками и солнцем",
+      "category": "day",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "21214a39-85b5-4a08-85df-ea80b009826b",
+      "url": "https://otkrytki-365.ru/images/dec26-siyay-vdohnovlyay.webp",
+      "title": "Сияй, вдохновляй и будь счастлива! — Нежные розы и маки на пастельно-розовой открытке",
+      "category": "day",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "33811c17-00c7-4ada-97cf-21f1b04a5eff",
+      "url": "https://otkrytki-365.ru/images/dec26-bud-samoy-schastlivoy.webp",
+      "title": "Будь самой счастливой! — Акварельные цветы, бабочка и изящная чёрная каллиграфия",
+      "category": "day",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "13b2438e-15b1-4177-aac0-b502b9971610",
+      "url": "https://otkrytki-365.ru/images/dec26-do-luny-i-obratno.webp",
+      "title": "Я люблю тебя до Луны и обратно — Улыбающаяся луна со звёздами на светло-бирюзовом фоне",
+      "category": "day",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "e7cc3505-3dca-420c-a044-fdfffaabbda1",
+      "url": "https://otkrytki-365.ru/images/dec26-obnimayu-cherez-rasstoyanie.webp",
+      "title": "Обнимаю через расстояние! — Милый подмигивающий бело-рыжий котёнок с красным сердечком",
+      "category": "day",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "578f93a8-4c08-45e5-a117-5a15071f4c3f",
+      "url": "https://otkrytki-365.ru/images/dec26-spasibo-tsvetochnoe-serdtse.webp",
+      "title": "Спасибо! — Сердце из розовых акварельных цветов с благодарностью",
+      "category": "day",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "811f6bb9-aa08-4554-bba2-9bda85e4c378",
+      "url": "https://otkrytki-365.ru/images/dec26-priyatnye-momenty.webp",
+      "title": "Пусть день будет наполнен приятными моментами! — Яркие цветы, солнце и сердечко с пожеланием хорошего дня",
+      "category": "day",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "b190d6b3-2934-4901-b6cf-cb53bd8d20a1",
+      "url": "https://otkrytki-365.ru/images/dec26-samoe-prekrasnoe-eto-ty.webp",
+      "title": "В мире так много прекрасного, но самое прекрасное — это ты — Красный рисованный тюльпан на нежно-жёлтом фоне с комплиментом",
+      "category": "day",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "6fb8cca4-339c-4231-a4bc-6076bca8b393",
+      "url": "https://otkrytki-365.ru/images/dec26-ty-delaesh-mir-yarche.webp",
+      "title": "Ты делаешь мир ярче — Наивная графика из разноцветных пастельных цветов с комплиментом",
+      "category": "day",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "b38a7760-bfa1-46d3-a66c-ea606262cc51",
+      "url": "https://otkrytki-365.ru/images/dec26-ty-chudesno-vyglyadish.webp",
+      "title": "Ты сегодня чудесно выглядишь — Красочные нарисованные цветы на открытке с комплиментом",
+      "category": "day",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "9882ea79-318c-47f9-b93c-c64192cd7359",
+      "url": "https://otkrytki-365.ru/images/dec26-dobrogo-dnya-buket.webp",
+      "title": "Всем нам хорошего доброго дня — Рисованный букет полевых цветов на розовом фоне",
+      "category": "day",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "10df16a3-a13f-41e7-af92-f991763573f9",
+      "url": "https://otkrytki-365.ru/images/dec26-povod-ulybnutsya-kot.webp",
+      "title": "Пусть сегодня найдётся повод улыбнуться — Рыжий спящий кот на акварельном сиреневом подоконнике",
+      "category": "day",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "4a98bd51-b6fd-4bc5-889b-9f0f15ad3a20",
+      "url": "https://otkrytki-365.ru/images/dec26-vse-budet-horosho-medved.webp",
+      "title": "Пусть сегодня будет день, в котором всё будет хорошо! — Добрый большой медведь обнимает девочку среди полевых цветов",
+      "category": "day",
+      "holiday": null,
+      "weekday": null
+    },
+    {
+      "asset_id": "afd433e6-1522-449e-8b55-fbb87d6e2d4c",
+      "url": "https://otkrytki-365.ru/images/dec26-moralnaya-podderzhka.webp",
+      "title": "Это не открытка. Это моральная поддержка. — Милый хомячок в мятном пледе с чашкой и комнатным растением",
+      "category": "day",
+      "holiday": null,
+      "weekday": null
     }
   ],
   "page_links": {
@@ -1628,7 +1916,43 @@
       "9cc296e8-6b7b-448d-88b5-d4b7fa996d7d": "https://otkrytki-365.ru/images/dec25-fetr-domik-siniy-les.webp",
       "f7a45e5f-e13a-4cee-9daf-53865909d234": "https://otkrytki-365.ru/images/dec25-fetr-domik-na-oblake.webp",
       "789b5906-467e-469b-a7a1-042e66dac6ff": "https://otkrytki-365.ru/images/dec25-fetr-sinie-holmy.webp",
-      "b9a11f98-e8cb-4cc9-a23e-39de0e6a323f": "https://otkrytki-365.ru/images/dec25-fetr-teplaya-derevnya.webp"
+      "b9a11f98-e8cb-4cc9-a23e-39de0e6a323f": "https://otkrytki-365.ru/images/dec25-fetr-teplaya-derevnya.webp",
+      "fb59c356-da6d-4f26-b367-85dcae8bbe01": "https://otkrytki-365.ru/images/dec26-zaychonok-solnechnoe-utro.webp",
+      "dd928799-9646-4e22-be54-758009772360": "https://otkrytki-365.ru/images/dec26-zaychonok-na-oblake.webp",
+      "7d10dd55-dfda-4125-ac1a-2b646b512cba": "https://otkrytki-365.ru/images/dec26-ty-prosto-prekrasna.webp",
+      "dfb04e32-cf22-42ea-93aa-05ddc02d2771": "https://otkrytki-365.ru/images/dec26-sladkie-sny-dva-zaychonka.webp",
+      "d92ac360-7300-4748-a27c-e9bd951f70a4": "https://otkrytki-365.ru/images/dec26-zayka-na-lune.webp",
+      "a043b848-c6c4-48f4-98fe-49a8cf397c73": "https://otkrytki-365.ru/images/dec26-prazdnichnyi-rezhim-kot.webp",
+      "3b030c59-1e9a-4411-920e-c549bf7022dc": "https://otkrytki-365.ru/images/dec26-vyazanyi-kotenok-zimnee-utro.webp",
+      "1a022ce8-50ec-43df-b707-3353c164627e": "https://otkrytki-365.ru/images/dec26-kotenok-vyazanoe-serdtse.webp",
+      "77044822-c43b-493f-920c-a2bf999391cb": "https://otkrytki-365.ru/images/dec26-zayka-s-kruzhkoy.webp",
+      "2029c241-06aa-4f97-9ae3-acdb8858a1ef": "https://otkrytki-365.ru/images/dec26-olenenok-i-chashka.webp",
+      "bfe28203-d72f-4dd5-ba3c-fe2f7488ada2": "https://otkrytki-365.ru/images/dec26-ptichki-zachirikali.webp",
+      "065f84a2-2b83-4e19-b6ab-0f73cd22642d": "https://otkrytki-365.ru/images/dec26-zayka-na-skameyke.webp",
+      "5d0ceed0-b406-4b89-abd6-c51db2d9be9c": "https://otkrytki-365.ru/images/dec26-lisenok-za-pnem.webp",
+      "58a61e4b-56f2-4412-9bdc-9e25537016b5": "https://otkrytki-365.ru/images/dec26-lisenok-snezhnoe-serdtse.webp",
+      "16ff865a-234b-493f-85ed-1f0b9fbf6c6c": "https://otkrytki-365.ru/images/dec26-lisenok-i-snegir.webp",
+      "a8f59de6-7f80-43ba-8ec2-e4c9a29554f0": "https://otkrytki-365.ru/images/dec26-lisenok-s-chashkoy-zimoy.webp",
+      "20b4e684-66a7-492e-b8d5-15b55067a2fb": "https://otkrytki-365.ru/images/dec26-zayka-v-rozovoy-chashke.webp",
+      "72580dbc-3de1-44f1-87e0-69c7cf6cdd41": "https://otkrytki-365.ru/images/dec26-lisenok-s-oduvanchikom.webp",
+      "06fa2917-46d5-4b42-9dcc-8814ea13d873": "https://otkrytki-365.ru/images/dec26-chudesnogo-dnya-zayka.webp",
+      "d1cc7a71-9b7d-4b9d-be85-83353084945a": "https://otkrytki-365.ru/images/dec26-pust-vse-budet-horosho-buket.webp",
+      "763c20e2-0cfd-4292-a124-ab0444aeae29": "https://otkrytki-365.ru/images/dec26-ne-zabyvay-berech-sebya.webp",
+      "62ab94bf-9cea-4b84-a7f7-cc0fae544e56": "https://otkrytki-365.ru/images/dec26-povod-ulybnutsya-ot-dushi.webp",
+      "99c50f31-5a8d-4d5d-a943-d4e8eef9adc1": "https://otkrytki-365.ru/images/dec26-zhelayu-schastlivogo-dnya.webp",
+      "21214a39-85b5-4a08-85df-ea80b009826b": "https://otkrytki-365.ru/images/dec26-siyay-vdohnovlyay.webp",
+      "33811c17-00c7-4ada-97cf-21f1b04a5eff": "https://otkrytki-365.ru/images/dec26-bud-samoy-schastlivoy.webp",
+      "13b2438e-15b1-4177-aac0-b502b9971610": "https://otkrytki-365.ru/images/dec26-do-luny-i-obratno.webp",
+      "e7cc3505-3dca-420c-a044-fdfffaabbda1": "https://otkrytki-365.ru/images/dec26-obnimayu-cherez-rasstoyanie.webp",
+      "578f93a8-4c08-45e5-a117-5a15071f4c3f": "https://otkrytki-365.ru/images/dec26-spasibo-tsvetochnoe-serdtse.webp",
+      "811f6bb9-aa08-4554-bba2-9bda85e4c378": "https://otkrytki-365.ru/images/dec26-priyatnye-momenty.webp",
+      "b190d6b3-2934-4901-b6cf-cb53bd8d20a1": "https://otkrytki-365.ru/images/dec26-samoe-prekrasnoe-eto-ty.webp",
+      "6fb8cca4-339c-4231-a4bc-6076bca8b393": "https://otkrytki-365.ru/images/dec26-ty-delaesh-mir-yarche.webp",
+      "b38a7760-bfa1-46d3-a66c-ea606262cc51": "https://otkrytki-365.ru/images/dec26-ty-chudesno-vyglyadish.webp",
+      "9882ea79-318c-47f9-b93c-c64192cd7359": "https://otkrytki-365.ru/images/dec26-dobrogo-dnya-buket.webp",
+      "10df16a3-a13f-41e7-af92-f991763573f9": "https://otkrytki-365.ru/images/dec26-povod-ulybnutsya-kot.webp",
+      "4a98bd51-b6fd-4bc5-889b-9f0f15ad3a20": "https://otkrytki-365.ru/images/dec26-vse-budet-horosho-medved.webp",
+      "afd433e6-1522-449e-8b55-fbb87d6e2d4c": "https://otkrytki-365.ru/images/dec26-moralnaya-podderzhka.webp"
     },
     "smeshnye-kartinki.html": {
       "4404f775-6dff-448e-8866-54adf886e7f6": "https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/originals/af33324e3c21c5bbfd07be91.jpg",
@@ -1650,7 +1974,8 @@
       "f5927312-f832-4865-b42c-c93813435537": "https://otkrytki-365.ru/images/dec23-slishkom-holodno.webp",
       "8d41c66f-17c9-4327-9090-83de1c875b50": "https://otkrytki-365.ru/images/dec23-yozhik-s-raboty.webp",
       "a8e5a86a-346e-43a2-a671-1ece90895be6": "https://otkrytki-365.ru/images/dec23-sneg-ne-est.webp",
-      "631b3694-4e6f-4bb1-babc-a60935403221": "https://otkrytki-365.ru/images/dec23-dengi-na-skrinshoty.webp"
+      "631b3694-4e6f-4bb1-babc-a60935403221": "https://otkrytki-365.ru/images/dec23-dengi-na-skrinshoty.webp",
+      "a043b848-c6c4-48f4-98fe-49a8cf397c73": "https://otkrytki-365.ru/images/dec26-prazdnichnyi-rezhim-kot.webp"
     },
     "den-rozhdeniya.html": {
       "081a6e6f-ec62-41bb-83fd-e9b0357d2715": "https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/postcards/081a6e6f-ec62-41bb-83fd-e9b0357d2715.jpg",
@@ -1674,7 +1999,21 @@
       "27c12c81-d178-479d-a4d2-1008c4caca18": "https://otkrytki-365.ru/images/dec23-poleteli-v-novyy-den.webp",
       "35d77d52-ae8c-474d-ba81-d2652b175491": "https://otkrytki-365.ru/images/dec23-vyazanaya-skazka-kofe.webp",
       "ddb7261d-0886-4a56-983d-54ef7355f2b2": "https://otkrytki-365.ru/images/dec23-vyazanaya-skazka-melnitsa.webp",
-      "29d6ee2f-ac96-49dc-87d1-137c5d89f77e": "https://otkrytki-365.ru/images/dec24-fetr-morning-flowers.webp"
+      "29d6ee2f-ac96-49dc-87d1-137c5d89f77e": "https://otkrytki-365.ru/images/dec24-fetr-morning-flowers.webp",
+      "fb59c356-da6d-4f26-b367-85dcae8bbe01": "https://otkrytki-365.ru/images/dec26-zaychonok-solnechnoe-utro.webp",
+      "dd928799-9646-4e22-be54-758009772360": "https://otkrytki-365.ru/images/dec26-zaychonok-na-oblake.webp",
+      "3b030c59-1e9a-4411-920e-c549bf7022dc": "https://otkrytki-365.ru/images/dec26-vyazanyi-kotenok-zimnee-utro.webp",
+      "1a022ce8-50ec-43df-b707-3353c164627e": "https://otkrytki-365.ru/images/dec26-kotenok-vyazanoe-serdtse.webp",
+      "77044822-c43b-493f-920c-a2bf999391cb": "https://otkrytki-365.ru/images/dec26-zayka-s-kruzhkoy.webp",
+      "2029c241-06aa-4f97-9ae3-acdb8858a1ef": "https://otkrytki-365.ru/images/dec26-olenenok-i-chashka.webp",
+      "bfe28203-d72f-4dd5-ba3c-fe2f7488ada2": "https://otkrytki-365.ru/images/dec26-ptichki-zachirikali.webp",
+      "065f84a2-2b83-4e19-b6ab-0f73cd22642d": "https://otkrytki-365.ru/images/dec26-zayka-na-skameyke.webp",
+      "5d0ceed0-b406-4b89-abd6-c51db2d9be9c": "https://otkrytki-365.ru/images/dec26-lisenok-za-pnem.webp",
+      "58a61e4b-56f2-4412-9bdc-9e25537016b5": "https://otkrytki-365.ru/images/dec26-lisenok-snezhnoe-serdtse.webp",
+      "16ff865a-234b-493f-85ed-1f0b9fbf6c6c": "https://otkrytki-365.ru/images/dec26-lisenok-i-snegir.webp",
+      "a8f59de6-7f80-43ba-8ec2-e4c9a29554f0": "https://otkrytki-365.ru/images/dec26-lisenok-s-chashkoy-zimoy.webp",
+      "20b4e684-66a7-492e-b8d5-15b55067a2fb": "https://otkrytki-365.ru/images/dec26-zayka-v-rozovoy-chashke.webp",
+      "72580dbc-3de1-44f1-87e0-69c7cf6cdd41": "https://otkrytki-365.ru/images/dec26-lisenok-s-oduvanchikom.webp"
     },
     "otkrytki-horoshego-dnya.html": {
       "d120369d-49a4-45fb-bc29-d3011e1ea525": "https://otkrytki-365.ru/images/dec23-yozhiki-otlichnogo-dnya.webp",
@@ -1691,7 +2030,18 @@
       "b4a2b942-2fb1-4328-b06b-078b387a3419": "https://otkrytki-365.ru/images/dec25-ulybka-vo-vselennoy.webp",
       "c4076b45-60fa-467d-a5ab-ccbee61dc132": "https://otkrytki-365.ru/images/dec25-horosho-chto-ty-est.webp",
       "00d6926d-b62e-40ce-9db3-1f07587e379d": "https://otkrytki-365.ru/images/dec25-vsem-lapkami.webp",
-      "dcf3a800-65f5-49e8-89d6-6daddd508857": "https://otkrytki-365.ru/images/dec25-lisa-priglashaet-na-chai.webp"
+      "dcf3a800-65f5-49e8-89d6-6daddd508857": "https://otkrytki-365.ru/images/dec25-lisa-priglashaet-na-chai.webp",
+      "06fa2917-46d5-4b42-9dcc-8814ea13d873": "https://otkrytki-365.ru/images/dec26-chudesnogo-dnya-zayka.webp",
+      "d1cc7a71-9b7d-4b9d-be85-83353084945a": "https://otkrytki-365.ru/images/dec26-pust-vse-budet-horosho-buket.webp",
+      "763c20e2-0cfd-4292-a124-ab0444aeae29": "https://otkrytki-365.ru/images/dec26-ne-zabyvay-berech-sebya.webp",
+      "62ab94bf-9cea-4b84-a7f7-cc0fae544e56": "https://otkrytki-365.ru/images/dec26-povod-ulybnutsya-ot-dushi.webp",
+      "99c50f31-5a8d-4d5d-a943-d4e8eef9adc1": "https://otkrytki-365.ru/images/dec26-zhelayu-schastlivogo-dnya.webp",
+      "21214a39-85b5-4a08-85df-ea80b009826b": "https://otkrytki-365.ru/images/dec26-siyay-vdohnovlyay.webp",
+      "811f6bb9-aa08-4554-bba2-9bda85e4c378": "https://otkrytki-365.ru/images/dec26-priyatnye-momenty.webp",
+      "9882ea79-318c-47f9-b93c-c64192cd7359": "https://otkrytki-365.ru/images/dec26-dobrogo-dnya-buket.webp",
+      "10df16a3-a13f-41e7-af92-f991763573f9": "https://otkrytki-365.ru/images/dec26-povod-ulybnutsya-kot.webp",
+      "4a98bd51-b6fd-4bc5-889b-9f0f15ad3a20": "https://otkrytki-365.ru/images/dec26-vse-budet-horosho-medved.webp",
+      "afd433e6-1522-449e-8b55-fbb87d6e2d4c": "https://otkrytki-365.ru/images/dec26-moralnaya-podderzhka.webp"
     },
     "dobroe-zimnee-utro.html": {
       "d9979c13-b94e-4016-8e68-d9d361f210af": "https://otkrytki-365.ru/images/dec23-snegoviki-na-zabore.webp",
@@ -1701,11 +2051,19 @@
       "dca22b33-d07c-4b43-a80b-14e555fa2b5d": "https://otkrytki-365.ru/images/dec23-skazochnoe-utro.webp",
       "087634e9-52b7-4422-b14b-b6dcc895235d": "https://otkrytki-365.ru/images/dec23-uyutnoe-zimnee-utro.webp",
       "35d77d52-ae8c-474d-ba81-d2652b175491": "https://otkrytki-365.ru/images/dec23-vyazanaya-skazka-kofe.webp",
-      "ddb7261d-0886-4a56-983d-54ef7355f2b2": "https://otkrytki-365.ru/images/dec23-vyazanaya-skazka-melnitsa.webp"
+      "ddb7261d-0886-4a56-983d-54ef7355f2b2": "https://otkrytki-365.ru/images/dec23-vyazanaya-skazka-melnitsa.webp",
+      "3b030c59-1e9a-4411-920e-c549bf7022dc": "https://otkrytki-365.ru/images/dec26-vyazanyi-kotenok-zimnee-utro.webp",
+      "1a022ce8-50ec-43df-b707-3353c164627e": "https://otkrytki-365.ru/images/dec26-kotenok-vyazanoe-serdtse.webp",
+      "065f84a2-2b83-4e19-b6ab-0f73cd22642d": "https://otkrytki-365.ru/images/dec26-zayka-na-skameyke.webp",
+      "5d0ceed0-b406-4b89-abd6-c51db2d9be9c": "https://otkrytki-365.ru/images/dec26-lisenok-za-pnem.webp",
+      "58a61e4b-56f2-4412-9bdc-9e25537016b5": "https://otkrytki-365.ru/images/dec26-lisenok-snezhnoe-serdtse.webp",
+      "16ff865a-234b-493f-85ed-1f0b9fbf6c6c": "https://otkrytki-365.ru/images/dec26-lisenok-i-snegir.webp",
+      "a8f59de6-7f80-43ba-8ec2-e4c9a29554f0": "https://otkrytki-365.ru/images/dec26-lisenok-s-chashkoy-zimoy.webp"
     },
     "novogodnie-otkrytki.html": {
       "a342a700-878a-43dc-9bc6-5647f00a4d3b": "https://otkrytki-365.ru/images/dec23-zimnyaya-skazka-domiki.webp",
-      "a8e5a86a-346e-43a2-a671-1ece90895be6": "https://otkrytki-365.ru/images/dec23-sneg-ne-est.webp"
+      "a8e5a86a-346e-43a2-a671-1ece90895be6": "https://otkrytki-365.ru/images/dec23-sneg-ne-est.webp",
+      "a043b848-c6c4-48f4-98fe-49a8cf397c73": "https://otkrytki-365.ru/images/dec26-prazdnichnyi-rezhim-kot.webp"
     },
     "spokoinoi-nochi.html": {
       "6c4dddc4-c20d-484c-ace2-aaeba768d558": "https://otkrytki-365.ru/images/dec23-prishnitsya-chudo.webp",
@@ -1731,7 +2089,9 @@
       "517fb33d-6835-4f6e-8dd9-68e8807b8738": "https://otkrytki-365.ru/images/dec25-domik-v-tsvetushchem-lesu.webp",
       "9cc296e8-6b7b-448d-88b5-d4b7fa996d7d": "https://otkrytki-365.ru/images/dec25-fetr-domik-siniy-les.webp",
       "f7a45e5f-e13a-4cee-9daf-53865909d234": "https://otkrytki-365.ru/images/dec25-fetr-domik-na-oblake.webp",
-      "789b5906-467e-469b-a7a1-042e66dac6ff": "https://otkrytki-365.ru/images/dec25-fetr-sinie-holmy.webp"
+      "789b5906-467e-469b-a7a1-042e66dac6ff": "https://otkrytki-365.ru/images/dec25-fetr-sinie-holmy.webp",
+      "dfb04e32-cf22-42ea-93aa-05ddc02d2771": "https://otkrytki-365.ru/images/dec26-sladkie-sny-dva-zaychonka.webp",
+      "d92ac360-7300-4748-a27c-e9bd951f70a4": "https://otkrytki-365.ru/images/dec26-zayka-na-lune.webp"
     },
     "dobry-vecher.html": {
       "b7811930-65c3-4ea4-82b0-4f743e72a430": "https://otkrytki-365.ru/images/dec23-vyazanaya-skazka-katok.webp",
