@@ -6,7 +6,7 @@
     <description>Открытки на каждый день — авторские бесплатные открытки для близких.</description>
     <language>ru</language>
     <atom:link href="https://otkrytki-365.ru/pinterest/daily.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Fri, 25 Dec 2026 05:52:09 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 05:39:50 GMT</lastBuildDate>
     <item>
       <title>Спокойной ночи! — открытка спокойной ночи</title>
       <link>https://otkrytki-365.ru/otkrytka/dec21-koty-zvezdnaya-noch.html?utm_source=pinterest&amp;utm_medium=organic&amp;utm_campaign=daily</link>
@@ -78,6 +78,22 @@
       <pubDate>Fri, 25 Dec 2026 05:52:09 GMT</pubDate>
       <description>Вязаная сказка — зимняя почта, красный почтовый ящик, письма и подарки. Бесплатная открытка «Чудесного дня!» — скачайте и отправьте близким.</description>
       <media:content url="https://otkrytki-365.ru/images/dec23-vyazanaya-skazka-pochta.webp" medium="image" type="image/webp" />
+    </item>
+    <item>
+      <title>Уютного вечера! — Вязаная площадь с фонарём, двумя чашками и ёлкой</title>
+      <link>https://otkrytki-365.ru/otkrytka/dec25-uyutnaya-vyazanaya-ploshchad.html?utm_source=pinterest&amp;utm_medium=organic&amp;utm_campaign=daily</link>
+      <guid isPermaLink="false">https://otkrytki-365.ru/otkrytka/dec25-uyutnaya-vyazanaya-ploshchad.html</guid>
+      <pubDate>Sat, 26 Dec 2026 05:39:50 GMT</pubDate>
+      <description>Вязаная площадь с фонарём, двумя чашками и ёлкой. Бесплатная открытка «Уютного вечера!» — скачайте и отправьте близким.</description>
+      <media:content url="https://otkrytki-365.ru/images/dec25-uyutnaya-vyazanaya-ploshchad.webp" medium="image" type="image/webp" />
+    </item>
+    <item>
+      <title>Доброго вечера! — Синяя зимняя деревня с мостиком и сияющими огоньками</title>
+      <link>https://otkrytki-365.ru/otkrytka/dec25-sinyaya-derevnya.html?utm_source=pinterest&amp;utm_medium=organic&amp;utm_campaign=daily</link>
+      <guid isPermaLink="false">https://otkrytki-365.ru/otkrytka/dec25-sinyaya-derevnya.html</guid>
+      <pubDate>Sat, 26 Dec 2026 05:39:50 GMT</pubDate>
+      <description>Синяя зимняя деревня с мостиком и сияющими огоньками. Бесплатная открытка «Доброго вечера!» — скачайте и отправьте близким.</description>
+      <media:content url="https://otkrytki-365.ru/images/dec25-sinyaya-derevnya.webp" medium="image" type="image/webp" />
     </item>
   </channel>
 </rss>
