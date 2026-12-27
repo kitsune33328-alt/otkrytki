@@ -80,7 +80,14 @@ document.addEventListener('click', async function(e) {
     const ext=({'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif'})[blob.type]||'jpg';
     let file=new File([blob],'otkrytka.'+ext,{type:blob.type});
     if(blob.type!=='image/jpeg'){
-     try{const bitmap=await createImageBitmap(blob);const canvas=document.createElement('canvas');canvas.width=bitmap.width;canvas.height=bitmap.height;const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0);bitmap.close();const jpeg=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.95));if(jpeg)file=new File([jpeg],'otkrytka.jpg',{type:'image/jpeg'});}catch(e){}
+     let bitmap,decodeUrl;
+     try{
+      if(typeof createImageBitmap==='function'){try{bitmap=await createImageBitmap(blob)}catch(e){}}
+      if(!bitmap){decodeUrl=URL.createObjectURL(blob);bitmap=await new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(image);image.onerror=reject;image.src=decodeUrl;});}
+      const canvas=document.createElement('canvas');canvas.width=bitmap.naturalWidth||bitmap.width;canvas.height=bitmap.naturalHeight||bitmap.height;
+      const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0);
+      const jpeg=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.95));if(jpeg)file=new File([jpeg],'otkrytka.jpg',{type:'image/jpeg'});
+     }catch(e){}finally{bitmap?.close?.();if(decodeUrl)URL.revokeObjectURL(decodeUrl);}
     }
     if(token!==generation)return;prepared=file;break;
    }catch(e){}
@@ -91,7 +98,7 @@ document.addEventListener('click', async function(e) {
  dialog.addEventListener('close',()=>{generation++;prepared=null;});
  const linkButton=document.createElement('button');linkButton.type='button';linkButton.textContent='Поделиться ссылкой';linkButton.hidden=true;share.after(linkButton);
  const shareLink=()=>{
-  const url=previewFallback||previewUrl;
+  const url=!detailLink.hidden&&detailLink.href?detailLink.href:(previewFallback||previewUrl);
   if(navigator.share){navigator.share({title:img.alt||'Открытка',url}).catch(e=>{if(e.name!=='AbortError')showLink(url)});}
   else showLink(url);
  };
@@ -118,3 +125,4 @@ document.addEventListener('click', async function(e) {
  });
  const polish=document.createElement('style');polish.textContent='.postcard-preview{max-height:calc(100dvh - 48px);border-radius:20px;overflow:auto}.postcard-preview img{max-height:56dvh}.postcard-preview .postcard-preview-close{width:36px;height:36px;padding:0;border-radius:50%;font-size:23px;line-height:1}.postcard-preview p:empty{display:none}.postcard-preview button:disabled{opacity:.6}';document.head.append(polish);
 })();
+

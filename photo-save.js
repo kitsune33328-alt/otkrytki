@@ -141,11 +141,11 @@
   window.addEventListener('click',e=>{
     const a=e.target.closest?.('a[download]');
     if(a&&!a.classList.contains('ps-file')&&a.href&&!/^(blob|data):/i.test(a.href)){
-      const card=a.closest('article,.ny-card,.viewer,.postcard-preview');
+      const card=a.closest('article,.ny-card,.viewer,.postcard-preview,.detail');
       const media=card?.querySelector('img:not([hidden])');
       const preview=media?.currentSrc||media?.src||'';
       e.preventDefault();e.stopImmediatePropagation();
-      const candidate=card?.dataset.detail||card?.querySelector('a.media-open[href]')?.href;
+      const candidate=card?.dataset.detail||card?.querySelector('a.media-open[href],a.live-tile-media[href]')?.href;
       let detail=candidate;
       if(!detail&&card?.matches('.postcard-preview'))detail=Array.from(card.querySelectorAll('a:not([download])')).find(link=>!link.hidden&&link.getAttribute('href'))?.href;
       if(!detail&&document.querySelector('.detail'))detail=location.origin+location.pathname;
