@@ -1,8 +1,26 @@
-/* Cookie-free aggregate statistics. No visitor IDs, URL, referrer, or personal data payload. */
+/* Cookie-free aggregate statistics. No visitor IDs, raw URL, raw referrer, or personal data payload. */
 (()=>{
  if(window.top!==window.self||location.origin!=='https://otkrytki-365.ru'||window.__otkrytkiAggregateStarted||navigator.globalPrivacyControl===true||navigator.doNotTrack==='1')return;
  window.__otkrytkiAggregateStarted=true;
  let reported=false;
+ function sourceCategory(){
+  // Only fixed categories leave the browser; never transmit raw URL, query or referrer.
+  const h=(domain,root)=>domain===root||domain.endsWith('.'+root);
+  const tagged=(new URLSearchParams(location.search).get('utm_source')||'').trim().toLowerCase();
+  const tags={yandex:'yandex',ya:'yandex',google:'google',pinterest:'pinterest',max:'max',vk:'vk',telegram:'telegram',tg:'telegram'};
+  if(Object.prototype.hasOwnProperty.call(tags,tagged))return tags[tagged];
+  if(!document.referrer)return 'direct_unknown';
+  try{
+   const domain=new URL(document.referrer).hostname.toLowerCase();
+   if(h(domain,'yandex.ru')||h(domain,'ya.ru')||h(domain,'yandex.com')||h(domain,'yandex.kz')||h(domain,'yandex.by'))return 'yandex';
+   if(/(^|\.)google\.(com|ru|[a-z]{2}|co\.[a-z]{2}|com\.[a-z]{2})$/.test(domain))return 'google';
+   if(h(domain,'pin.it')||/(^|\.)pinterest\.(com|[a-z]{2}|co\.[a-z]{2}|com\.[a-z]{2})$/.test(domain))return 'pinterest';
+   if(h(domain,'max.ru'))return 'max';
+   if(h(domain,'vk.com')||h(domain,'vk.ru')||h(domain,'vkontakte.ru'))return 'vk';
+   if(h(domain,'t.me')||h(domain,'telegram.org'))return 'telegram';
+   return 'other';
+  }catch(_){return 'direct_unknown'}
+ }
  function send(){
   if(reported||document.visibilityState!=='visible'||document.prerendering)return;
   reported=true;
@@ -15,7 +33,7 @@
   fetch('https://functions.yandexcloud.net/d4eic6tqf4vg4n25i5qs',{
    method:'POST',mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',
    cache:'no-store',keepalive:true,headers:{'Content-Type':'text/plain;charset=UTF-8'},
-   body:entry?'1':'0'
+   body:entry?'1:'+sourceCategory():'0'
   }).catch(()=>{});
  }
  document.addEventListener('visibilitychange',send);

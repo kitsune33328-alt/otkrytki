@@ -4,3 +4,10 @@ CREATE TABLE IF NOT EXISTS daily_counts (
   entrances Uint64 NOT NULL,
   PRIMARY KEY(day)
 );
+
+CREATE TABLE IF NOT EXISTS daily_sources (
+  day Utf8 NOT NULL,
+  source Utf8 NOT NULL,
+  entrances Uint64 NOT NULL,
+  PRIMARY KEY(day, source)
+);
