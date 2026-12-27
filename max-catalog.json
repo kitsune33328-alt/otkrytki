@@ -1808,14 +1808,6 @@
       "weekday": null
     },
     {
-      "asset_id": "075942a3-996d-402a-b4a9-03e0db419393",
-      "url": "https://otkrytki-365.ru/images/dec27-belye-tsvety.jpg",
-      "title": "С наступающим Новым годом! — Белые цветы, хвоя и красные шары",
-      "category": "new_year_upcoming",
-      "holiday": null,
-      "weekday": null
-    },
-    {
       "asset_id": "48605592-d624-4d79-bbc5-b9363d5bd8d7",
       "url": "https://otkrytki-365.ru/images/dec27-mandariny-bant.jpg",
       "title": "С наступающим Новым годом! — Мандарины с красным бантом",
@@ -1859,14 +1851,6 @@
       "asset_id": "08a952a0-6764-46ad-a872-8d5f333bf691",
       "url": "https://otkrytki-365.ru/images/dec27-elka-podarki.jpg",
       "title": "С наступающим Новым годом! — Заснеженная ёлка с подарками",
-      "category": "new_year_upcoming",
-      "holiday": null,
-      "weekday": null
-    },
-    {
-      "asset_id": "598a3a76-d542-4a0d-8a1b-35dcc8418151",
-      "url": "https://otkrytki-365.ru/images/dec27-zaychik-mandarin.jpg",
-      "title": "С наступающим Новым годом! — Весёлый зайчик с мандарином",
       "category": "new_year_upcoming",
       "holiday": null,
       "weekday": null
@@ -2207,14 +2191,12 @@
       "8204c832-7cc3-4229-96b5-85744e5855c4": "https://otkrytki-365.ru/images/dec27-retro-elka-chasy.jpg",
       "3d6d94a9-0fe8-46ee-bf22-62afa7ca3ecf": "https://otkrytki-365.ru/images/dec27-krasnyi-podarok.jpg",
       "b52fcb45-5114-480d-aaaf-f67cde621c5e": "https://otkrytki-365.ru/images/dec27-uyutnoe-okno.jpg",
-      "075942a3-996d-402a-b4a9-03e0db419393": "https://otkrytki-365.ru/images/dec27-belye-tsvety.jpg",
       "48605592-d624-4d79-bbc5-b9363d5bd8d7": "https://otkrytki-365.ru/images/dec27-mandariny-bant.jpg",
       "d8057b4d-c48d-4aa6-ba48-d8e13248962d": "https://otkrytki-365.ru/images/dec27-zolotoy-ded-moroz.jpg",
       "cb5e172b-9ab1-4c17-b306-65ea565c3423": "https://otkrytki-365.ru/images/dec27-bengalskie-ogni.jpg",
       "bfd97357-d7a8-447e-9a10-1d7b83cde2c2": "https://otkrytki-365.ru/images/dec27-pastelnye-shary.jpg",
       "75215c2c-b0c2-4b96-8055-5b2564338982": "https://otkrytki-365.ru/images/dec27-kakao-i-pechene.jpg",
       "08a952a0-6764-46ad-a872-8d5f333bf691": "https://otkrytki-365.ru/images/dec27-elka-podarki.jpg",
-      "598a3a76-d542-4a0d-8a1b-35dcc8418151": "https://otkrytki-365.ru/images/dec27-zaychik-mandarin.jpg",
       "a701b23e-252f-4366-a1f3-eb6d173cded0": "https://otkrytki-365.ru/images/dec27-temnye-shary.jpg"
     },
     "spokoinoi-nochi.html": {
@@ -2271,14 +2253,12 @@
       "8204c832-7cc3-4229-96b5-85744e5855c4": "https://otkrytki-365.ru/images/dec27-retro-elka-chasy.jpg",
       "3d6d94a9-0fe8-46ee-bf22-62afa7ca3ecf": "https://otkrytki-365.ru/images/dec27-krasnyi-podarok.jpg",
       "b52fcb45-5114-480d-aaaf-f67cde621c5e": "https://otkrytki-365.ru/images/dec27-uyutnoe-okno.jpg",
-      "075942a3-996d-402a-b4a9-03e0db419393": "https://otkrytki-365.ru/images/dec27-belye-tsvety.jpg",
       "48605592-d624-4d79-bbc5-b9363d5bd8d7": "https://otkrytki-365.ru/images/dec27-mandariny-bant.jpg",
       "d8057b4d-c48d-4aa6-ba48-d8e13248962d": "https://otkrytki-365.ru/images/dec27-zolotoy-ded-moroz.jpg",
       "cb5e172b-9ab1-4c17-b306-65ea565c3423": "https://otkrytki-365.ru/images/dec27-bengalskie-ogni.jpg",
       "bfd97357-d7a8-447e-9a10-1d7b83cde2c2": "https://otkrytki-365.ru/images/dec27-pastelnye-shary.jpg",
       "75215c2c-b0c2-4b96-8055-5b2564338982": "https://otkrytki-365.ru/images/dec27-kakao-i-pechene.jpg",
       "08a952a0-6764-46ad-a872-8d5f333bf691": "https://otkrytki-365.ru/images/dec27-elka-podarki.jpg",
-      "598a3a76-d542-4a0d-8a1b-35dcc8418151": "https://otkrytki-365.ru/images/dec27-zaychik-mandarin.jpg",
       "a701b23e-252f-4366-a1f3-eb6d173cded0": "https://otkrytki-365.ru/images/dec27-temnye-shary.jpg"
     },
     "otkrytki-dlya-blizkih.html": {
