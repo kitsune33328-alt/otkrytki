@@ -1,0 +1,43 @@
+/* Unified image-first category galleries. The homepage is intentionally unchanged. */
+body.compact-section{overflow-x:hidden}
+.compact-section header{padding:12px 16px 5px!important;gap:6px 12px!important;align-items:center!important;border:0!important;min-height:0!important;flex-wrap:wrap!important}
+.compact-section header .brand{font:bold 19px/1.2 Georgia,serif!important;white-space:nowrap}
+.compact-section header>a:not(.brand),.compact-section header nav{font:500 12px/1.35 system-ui,sans-serif!important;margin:0!important}
+.compact-section header nav:not(.trail){max-width:100%;white-space:nowrap;overflow:auto;scrollbar-width:none}
+.compact-section header .trail{width:100%;margin:0!important;gap:5px!important}
+.compact-section main{padding:8px 16px 24px!important}
+.compact-section main>nav[aria-label="Хлебные крошки"],.compact-section main>p[aria-label="Хлебные крошки"],.compact-section main>.crumb{font:400 12px/1.35 system-ui,sans-serif!important;margin:0 0 7px!important;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+.compact-section main>.hero{background:none!important;border:0!important;border-radius:0!important;padding:0!important;margin:0 0 10px!important;min-height:0!important;text-align:left!important}
+.compact-section main h1{font:bold clamp(22px,4.6vw,30px)/1.18 Georgia,serif!important;margin:4px 0 8px!important;color:#49353d;text-align:left!important}
+.compact-section .hero .actions,.compact-section .hero .shortcuts{display:flex!important;justify-content:flex-start!important;flex-wrap:nowrap!important;gap:5px!important;overflow-x:auto;scrollbar-width:none;margin:4px 0 0!important;padding:0 0 3px!important}
+.compact-section .hero .actions a,.compact-section .hero .shortcuts a,.compact-section .hero>p a{background:#f4ecec!important;color:#815064!important;border:0!important;border-radius:9px!important;padding:6px 9px!important;white-space:nowrap;font:500 12px/1.3 system-ui,sans-serif!important;text-decoration:none!important;flex:none}
+.compact-section .hero>p{margin:5px 0!important;font-size:12px!important}
+.compact-section main>section:not(.hero){margin:10px 0 18px!important}
+.compact-section main>section>h2,.compact-section main>h2{font:bold 20px/1.2 Georgia,serif!important;margin:9px 0 8px!important}
+.compact-section main .grid,.compact-section main .ny-grid,.compact-section main .live-collection{margin:0!important;gap:8px!important;align-items:start!important}
+.compact-section main :is(.grid,.ny-grid,.live-collection)>article:has(a[download]){position:relative!important;display:block!important;border:0!important;background:transparent!important;box-shadow:none!important;isolation:isolate;border-radius:13px!important;overflow:hidden!important;min-height:0!important;height:auto!important}
+.compact-section main :is(.grid,.ny-grid,.live-collection)>article:has(a[download])>a:has(>img,>video){display:block!important;width:100%!important;height:auto!important;aspect-ratio:auto!important;line-height:0;background:transparent!important;overflow:hidden;border-radius:13px!important}
+.compact-section main :is(.grid,.ny-grid,.live-collection)>article:has(a[download])>a> :is(img,video){display:block!important;width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:auto 4/5!important;object-fit:contain!important;background:transparent!important;border-radius:13px!important}
+.compact-section main :is(.grid,.ny-grid,.live-collection)>article:has(a[download])>div{display:contents!important}
+.compact-section main :is(.grid,.ny-grid,.live-collection)>article:has(a[download])>div>div.actions{display:contents!important}
+.compact-section main :is(.grid,.ny-grid,.live-collection)>article:has(a[download])>div>:is(h2,h3,strong,p,.card-poem,.live-tile-title,.ny-share),.compact-section .live-tile .actions>a:not([download]),.compact-section .collection-redundant-heading{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important}
+.compact-section main :is(.grid,.ny-grid,.live-collection)>article:has(a[download]) a[download]{position:absolute!important;top:auto!important;left:auto!important;right:7px!important;bottom:7px!important;z-index:2!important;width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;display:flex!important;align-items:center!important;justify-content:center!important;margin:0!important;padding:0!important;border:1px solid #ffffffb8!important;border-radius:50%!important;background:#fffdf0e8!important;color:#765366!important;box-shadow:0 2px 9px #0002!important;overflow:hidden!important;font-size:0!important;line-height:1!important;text-indent:-9999px!important}
+.compact-section main :is(.grid,.ny-grid,.live-collection)>article a[download]::before{content:none!important}
+.compact-section main :is(.grid,.ny-grid,.live-collection)>article a[download]::after{content:"↓";display:block;color:#765366;font:600 21px/1 system-ui,sans-serif;text-indent:0}
+.compact-section main :is(.grid,.ny-grid,.live-collection)>article a[download]:focus-visible{outline:3px solid #b95b80!important;outline-offset:-3px!important}
+.compact-section main :is(.grid,.ny-grid,.live-collection)>article[hidden],.compact-section main :is(.grid,.ny-grid)>article:has(img[data-broken]){display:none!important}
+.compact-section .collection-seo{margin:24px 0 0;color:#69535e;border-top:1px solid #ebdfda;padding:12px 0}
+.compact-section .collection-seo>summary{font:600 14px/1.4 system-ui,sans-serif;color:#815064;cursor:pointer}
+.compact-section .collection-seo section{margin:12px 0!important;padding:0!important;border:0!important;background:none!important}
+.compact-section .collection-seo h2{font-size:19px!important}
+.compact-section .collection-seo p,.compact-section .collection-seo li{font-size:14px;line-height:1.55}
+@media(max-width:760px){
+ .compact-section header{padding:9px 10px 4px!important}
+ .compact-section header .brand{font-size:17px!important}
+ .compact-section main{padding:4px 6px 18px!important}
+ .compact-section main h1,.compact-section main>.hero,.compact-section main>.crumb,.compact-section main>p[aria-label="Хлебные крошки"],.compact-section main>nav[aria-label="Хлебные крошки"],.compact-section main>section>h2,.compact-section main>h2{margin-inline:5px!important}
+ .compact-section main .grid,.compact-section main .ny-grid,.compact-section main .live-collection{display:block!important;columns:2!important;column-gap:4px!important;column-fill:balance!important;grid-template-columns:none!important;gap:4px!important}
+ .compact-section main :is(.grid,.ny-grid,.live-collection)>article{width:100%!important;max-width:none!important;min-width:0!important;margin:0 0 4px!important;break-inside:avoid;break-inside:avoid-column;-webkit-column-break-inside:avoid;vertical-align:top}
+ .compact-section main :is(.grid,.ny-grid,.live-collection)>:is(.catalog-ad,.inline-rtb,[data-inline-rtb]){column-span:all;-webkit-column-span:all;break-inside:avoid;max-width:100%!important}
+ .compact-section .collection-seo{margin-inline:5px}
+}
