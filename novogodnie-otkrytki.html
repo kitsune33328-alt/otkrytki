@@ -149,13 +149,43 @@ footer{border-top:1px solid #ebdfda}
 <style>
 #ny-preview{border:0;border-radius:16px;padding:12px;max-width:94vw;max-height:94dvh;background:#fffaf7;color:#49353d}#ny-preview::backdrop{background:#21151ccc}#ny-preview img{display:block;max-width:85vw;max-height:70dvh;object-fit:contain;margin:auto}#ny-preview button{padding:10px 16px;margin:6px;border:0;border-radius:10px;cursor:pointer}#ny-status{font-size:13px}
 </style>
-<dialog id="ny-preview"><button type="button" id="ny-close" aria-label="Закрыть">✕</button><img alt=""><button type="button" id="ny-save">Скачать открытку</button><p id="ny-status" role="status"></p></dialog>
+<dialog id="ny-preview"><button type="button" id="ny-close" aria-label="Закрыть">✕</button><img alt=""><button type="button" id="ny-save">Скачать открытку</button><button type="button" id="ny-share-preview">Поделиться</button><p id="ny-status" role="status"></p></dialog>
 <script>
-(()=>{const d=document.getElementById('ny-preview'),im=d.querySelector('img'),status=document.getElementById('ny-status');let current='';
+(()=>{const d=document.getElementById('ny-preview'),im=d.querySelector('img'),status=document.getElementById('ny-status');let current='',currentCard=null;
 async function save(url,button){const old=button.textContent;button.textContent='Скачиваем…';try{const response=await fetch(url,{mode:'cors'});if(!response.ok)throw Error('HTTP '+response.status);const blob=await response.blob();if(!blob.type.startsWith('image/'))throw Error('Not image');const local=URL.createObjectURL(blob);const a=document.createElement('a');a.href=local;a.download=new URL(url).pathname.split('/').pop();document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(local),60000);}catch(e){if(!d.open){current=url;im.src=url;im.alt='Новогодняя открытка';d.showModal();}status.textContent='Не удалось скачать автоматически. Нажмите и удерживайте изображение, чтобы сохранить его.';}finally{button.textContent=old;}}
-async function share(card){const url=new URL(location.pathname,location.origin);url.hash=card.id;const title=card.querySelector('h3').textContent;try{if(navigator.share){await navigator.share({title,url:url.href});}else if(navigator.clipboard){await navigator.clipboard.writeText(url.href);const b=card.querySelector('.ny-share');b.textContent='Скопировано';setTimeout(()=>b.textContent='Поделиться',1800);}else{window.prompt('Скопируйте ссылку на открытку',url.href);}}catch(e){if(e.name!=='AbortError')window.prompt('Скопируйте ссылку на открытку',url.href);}}
-document.querySelectorAll('.ny-card').forEach(card=>{card.querySelector('.ny-share').onclick=()=>share(card);const preview=card.querySelector('a:has(img)'),download=card.querySelector('a[download]');if(preview)preview.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();current=download?.href||preview.querySelector("img").src;im.src=current;im.alt=preview.querySelector('img').alt;status.textContent='';d.showModal();});if(download)download.addEventListener('click',e=>{e.preventDefault();save(download.href,download);});});
+async function share(card){
+  if(!card)return;
+  const download=card.querySelector('a[download]'), img=card.querySelector('img');
+  const media=download?.href||img?.src;
+  const url=new URL(card.dataset.detail||card.querySelector('a.media-open')?.href||media||location.href,location.href).href;
+  if(media&&typeof window.postcardOpenShare==='function'){
+    if(d.open)d.close();
+    window.postcardOpenShare(media,img?.currentSrc||img?.src||media,download?.getAttribute('download')||'otkrytka.webp',url);
+    return;
+  }
+  const button=card.querySelector('.ny-share');
+  const title=card.querySelector('h3')?.textContent||'Новогодняя открытка';
+  try{
+    if(navigator.share){await navigator.share({title,url});return;}
+    if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);if(button){button.textContent='Скопировано';setTimeout(()=>button.textContent='Поделиться',1800);}return;}
+  }catch(e){if(e.name==='AbortError')return;}
+  if(!d.open){current=media;currentCard=card;im.src=media;im.alt=title;d.showModal();}
+  status.textContent='Скопируйте ссылку на открытку: ';
+  const input=document.createElement('input');input.value=url;input.readOnly=true;input.style.width='100%';status.append(input);input.focus();input.select();
+}
+document.addEventListener('click',e=>{
+  const button=e.target.closest('.ny-share');if(!button)return;
+  const card=button.closest('.ny-card');if(!card)return;
+  e.preventDefault();share(card);
+});
+document.querySelectorAll('.ny-card').forEach(card=>{
+  const preview=card.querySelector('a.media-open')||card.querySelector('img')?.closest('a'),download=card.querySelector('a[download]');
+  if(preview)preview.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();currentCard=card;current=download?.href||preview.querySelector("img").src;im.src=current;im.alt=preview.querySelector('img').alt;status.textContent='';d.showModal();});
+  if(download)download.addEventListener('click',e=>{e.preventDefault();currentCard=card;save(download.href,download);});
+});
+document.getElementById('ny-share-preview').onclick=()=>share(currentCard);
 document.getElementById('ny-close').onclick=()=>d.close();document.getElementById('ny-save').onclick=e=>save(current,e.currentTarget);d.addEventListener('click',e=>{if(e.target===d)d.close();});
 })();
 </script>
-<script src="photo-save.js?v=1"></script><script src="/privacy-settings.js?v=4" data-no-site-back="true"></script></body></html>
+<script src="photo-save.js?v=3"></script><script src="/privacy-settings.js?v=4" data-no-site-back="true"></script></body></html>
+

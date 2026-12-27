@@ -36,7 +36,12 @@
     share.onclick=async()=>{
       if(prepared&&canShareFile){
         try{await navigator.share({files:[prepared]});return;}
-        catch(e){if(e.name==='AbortError')return;}
+        catch(e){
+          if(e.name==='AbortError')return;
+          canShareFile=false;share.textContent='Поделиться ссылкой';
+          status.textContent='Не удалось отправить файл через меню браузера. Можно сохранить открытку в Фото или нажать «Поделиться ссылкой».';
+          share.disabled=!shareUrl;return;
+        }
       }
       if(!shareUrl){status.textContent='Не удалось подготовить файл для отправки. Попробуйте сохранить открытку в Фото.';return;}
       try{
@@ -75,11 +80,19 @@
         if(expectVideo?!type.startsWith('video/'):!type.startsWith('image/'))continue;
         if(type==='image/webp'){
           try{
-            const bitmap=await createImageBitmap(blob),can=document.createElement('canvas');
-            can.width=bitmap.width;can.height=bitmap.height;
-            const ctx=can.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,can.width,can.height);ctx.drawImage(bitmap,0,0);bitmap.close();
-            const jpeg=await new Promise(resolve=>can.toBlob(resolve,'image/jpeg',.96));
-            if(jpeg){blob=jpeg;type='image/jpeg';}
+            let bitmap,decodeUrl;
+            try{
+              if(typeof createImageBitmap==='function'){try{bitmap=await createImageBitmap(blob);}catch(e){}}
+              if(!bitmap){
+                decodeUrl=URL.createObjectURL(blob);
+                bitmap=await new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src=decodeUrl;});
+              }
+              const can=document.createElement('canvas');
+              can.width=bitmap.naturalWidth||bitmap.width;can.height=bitmap.naturalHeight||bitmap.height;
+              const ctx=can.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,can.width,can.height);ctx.drawImage(bitmap,0,0);
+              const jpeg=await new Promise(resolve=>can.toBlob(resolve,'image/jpeg',.96));
+              if(jpeg){blob=jpeg;type='image/jpeg';}
+            }finally{bitmap?.close?.();if(decodeUrl)URL.revokeObjectURL(decodeUrl);}
           }catch(e){}
         }
         if(token!==serial)return;
@@ -118,6 +131,7 @@
     if(!dialog.open){if(typeof dialog.showModal==='function')dialog.showModal();else{dialog.setAttribute('open','');dialog.style.display='block';dialog.style.position='fixed';dialog.style.inset='0';dialog.style.zIndex='2147483647';}}
     loadFile([...new Set([url,preview].filter(Boolean))],filename,token,isVideo);
   }
+  window.postcardOpenShare=(url,preview,filename,detailUrl)=>open(url,preview,filename,detailUrl);
   window.postcardSaveToPhotos=(blob,filename)=>{
     const url=URL.createObjectURL(blob);
     open(url,url,filename);
@@ -163,3 +177,4 @@
  }
  if(!apple&&!document.querySelector('script[src*="seo-detail.js"]')&&download.origin!==location.origin)download.addEventListener('click',async e=>{e.preventDefault();if(download.dataset.busy)return;download.dataset.busy='1';try{const response=await fetch(download.href,{mode:'cors',credentials:'omit'});if(!response.ok)throw Error('download');const url=URL.createObjectURL(await response.blob());const a=document.createElement('a');a.href=url;a.download=download.getAttribute('download')||new URL(download.href).pathname.split('/').pop()||'otkrytka.jpg';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}catch(e){status.textContent='Не удалось скачать файл. Откройте изображение и сохраните его через меню браузера.';}finally{delete download.dataset.busy;}});
 })();
+
