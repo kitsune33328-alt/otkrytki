@@ -1496,14 +1496,6 @@
       "weekday": null
     },
     {
-      "asset_id": "a043b848-c6c4-48f4-98fe-49a8cf397c73",
-      "url": "https://otkrytki-365.ru/images/dec26-prazdnichnyi-rezhim-kot.webp",
-      "title": "Всё. Я в праздничном режиме — Рыжий кот в новогодней шапке с мандарином и пряником в кресле",
-      "category": "humor",
-      "holiday": null,
-      "weekday": null
-    },
-    {
       "asset_id": "3b030c59-1e9a-4411-920e-c549bf7022dc",
       "url": "https://otkrytki-365.ru/images/dec26-vyazanyi-kotenok-zimnee-utro.webp",
       "title": "Доброе утро! — Вязаный котёнок в розовой шапочке на заснеженной улочке",
@@ -2042,7 +2034,6 @@
       "7d10dd55-dfda-4125-ac1a-2b646b512cba": "https://otkrytki-365.ru/images/dec26-ty-prosto-prekrasna.webp",
       "dfb04e32-cf22-42ea-93aa-05ddc02d2771": "https://otkrytki-365.ru/images/dec26-sladkie-sny-dva-zaychonka.webp",
       "d92ac360-7300-4748-a27c-e9bd951f70a4": "https://otkrytki-365.ru/images/dec26-zayka-na-lune.webp",
-      "a043b848-c6c4-48f4-98fe-49a8cf397c73": "https://otkrytki-365.ru/images/dec26-prazdnichnyi-rezhim-kot.webp",
       "3b030c59-1e9a-4411-920e-c549bf7022dc": "https://otkrytki-365.ru/images/dec26-vyazanyi-kotenok-zimnee-utro.webp",
       "1a022ce8-50ec-43df-b707-3353c164627e": "https://otkrytki-365.ru/images/dec26-kotenok-vyazanoe-serdtse.webp",
       "77044822-c43b-493f-920c-a2bf999391cb": "https://otkrytki-365.ru/images/dec26-zayka-s-kruzhkoy.webp",
@@ -2094,8 +2085,7 @@
       "f5927312-f832-4865-b42c-c93813435537": "https://otkrytki-365.ru/images/dec23-slishkom-holodno.webp",
       "8d41c66f-17c9-4327-9090-83de1c875b50": "https://otkrytki-365.ru/images/dec23-yozhik-s-raboty.webp",
       "a8e5a86a-346e-43a2-a671-1ece90895be6": "https://otkrytki-365.ru/images/dec23-sneg-ne-est.webp",
-      "631b3694-4e6f-4bb1-babc-a60935403221": "https://otkrytki-365.ru/images/dec23-dengi-na-skrinshoty.webp",
-      "a043b848-c6c4-48f4-98fe-49a8cf397c73": "https://otkrytki-365.ru/images/dec26-prazdnichnyi-rezhim-kot.webp"
+      "631b3694-4e6f-4bb1-babc-a60935403221": "https://otkrytki-365.ru/images/dec23-dengi-na-skrinshoty.webp"
     },
     "den-rozhdeniya.html": {
       "081a6e6f-ec62-41bb-83fd-e9b0357d2715": "https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/postcards/081a6e6f-ec62-41bb-83fd-e9b0357d2715.jpg",
@@ -2183,7 +2173,6 @@
     "novogodnie-otkrytki.html": {
       "a342a700-878a-43dc-9bc6-5647f00a4d3b": "https://otkrytki-365.ru/images/dec23-zimnyaya-skazka-domiki.webp",
       "a8e5a86a-346e-43a2-a671-1ece90895be6": "https://otkrytki-365.ru/images/dec23-sneg-ne-est.webp",
-      "a043b848-c6c4-48f4-98fe-49a8cf397c73": "https://otkrytki-365.ru/images/dec26-prazdnichnyi-rezhim-kot.webp",
       "19f84265-75e0-41cc-8656-b4fe52b213cf": "https://otkrytki-365.ru/images/dec27-retro-fonar.jpg",
       "29bac945-47e3-4a85-a7af-674a354461ed": "https://otkrytki-365.ru/images/dec27-kozochka-v-svitere.jpg",
       "4376fbe7-6504-493b-a6c7-6a819c9188aa": "https://otkrytki-365.ru/images/dec27-kozlenok-v-sharfe.jpg",
