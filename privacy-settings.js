@@ -41,7 +41,72 @@
  send();
 })();
 
-(()=>{if(window.top!==window.self||document.getElementById('privacyNotice'))return;const id=114958834,key='privacyChoiceV2';let choice=null;try{choice=localStorage.getItem(key)}catch(e){}let active=false;function start(){if(active||location.hostname!=='otkrytki-365.ru')return;active=true;window.ym=window.ym||function(){(window.ym.a=window.ym.a||[]).push(arguments)};window.ym.l=Date.now();const s=document.createElement('script');s.async=true;s.src='https://mc.yandex.ru/metrika/tag.js';document.head.append(s);ym(id,'init',{clickmap:false,trackLinks:false,accurateTrackBounce:true,webvisor:false});}const p=document.createElement('aside');p.id='privacyNotice';p.setAttribute('aria-label','Настройки конфиденциальности');p.style.cssText='position:fixed;bottom:12px;left:12px;right:12px;max-width:420px;margin:auto;z-index:10000;background:linear-gradient(135deg,#fffaf5,#fcecf1);color:#49353d;border:1px solid #ecd4dc;border-radius:23px;padding:16px 18px;box-shadow:0 8px 32px #70445426';p.innerHTML='<div style="display:flex;gap:12px;align-items:center"><span aria-hidden="true" style="flex:0 0 58px;align-self:center;color:#98647b"><svg viewBox="0 0 64 76" width="58" height="69" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M40 14c-3-1-6-2-10-1C17 13 8 23 8 35s10 23 23 23 23-10 23-23c0-3-1-6-2-8-7 2-13-4-12-13Z"/><circle cx="21" cy="29" r="2.3"/><circle cx="35" cy="23" r="2"/><circle cx="40" cy="43" r="2.5"/><circle cx="24" cy="47" r="2"/><path d="M31 36l2 1M16 39l1 2M48 7c-5-7-13 0 0 10 13-10 5-17 0-10ZM19 65c-4-6-11 0 0 9 11-9 4-15 0-9Z"/></svg></span><div><p style="font:13px/1.45 system-ui;margin:5px 0 10px">Без cookies ведём общий подсчёт открытий сайта. С вашего разрешения подключаем Яндекс Метрику, чтобы улучшать сайт. <a href="/privacy.html">Подробнее</a>.</p></div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" data-choice="necessary" style="flex:1;padding:10px;border:1px solid #98647b;border-radius:14px;background:white;color:#854b63;cursor:pointer">Только необходимые</button><button type="button" data-choice="analytics" style="flex:1;padding:10px;border:1px solid #98647b;border-radius:14px;background:#98647b;color:white;cursor:pointer">Разрешить аналитику ♡</button></div>';p.hidden=!!choice;document.body.append(p);let footer=document.querySelector('footer');if(!footer){footer=document.createElement('footer');document.body.append(footer)}const links=document.createElement('p');links.innerHTML='<a href="/privacy.html">Конфиденциальность и правила сайта</a> · <button type="button" style="border:0;background:none;color:#854b63;text-decoration:underline;cursor:pointer;font:inherit">Настройки cookies</button>';if(footer.querySelector('a[href="/privacy.html"],a[href="privacy.html"]')){links.querySelector('a').remove();if(links.firstChild?.nodeType===3)links.firstChild.remove()}footer.append(links);links.querySelector('button').onclick=()=>p.hidden=false;p.addEventListener('click',e=>{const next=e.target.closest('[data-choice]')?.dataset.choice;if(!next)return;choice=next;try{localStorage.setItem(key,next)}catch(e){}p.hidden=true;if(next==='analytics')start();else if(active){active=false;try{ym(id,'destruct')}catch(e){}document.cookie.split(';').forEach(c=>{const n=c.split('=')[0].trim();if(n.startsWith('_ym')){for(const d of ['', '; domain='+location.hostname,'; domain=.'+location.hostname])document.cookie=n+'=; Max-Age=0; path=/'+d}});location.reload()}});if(choice==='analytics')start();document.addEventListener('click',e=>{const a=e.target.closest('a[download],a.download');if(a&&active&&choice==='analytics')ym(id,'reachGoal','card_download_click')},true)})();
+
+/* Aggregate engagement: one fixed event per page, no identifiers or editor contents.
+   No event data is stored in the browser; no raw URLs, values, photos or text are sent. */
+(()=>{
+ if(window.top!==window.self||location.origin!=='https://otkrytki-365.ru'||window.__otkrytkiEngagementStarted||navigator.globalPrivacyControl===true||navigator.doNotTrack==='1')return;
+ window.__otkrytkiEngagementStarted=true;
+ const allowed=new Set(['page_sample','view30','view60','editor_open','editor_edit','editor_export','invite_open','invite_edit','invite_export','download_click','share_click']);
+ const sent=new Set();
+ const path=location.pathname;
+ const kind=path==='/constructor.html'?'editor':(/^\/priglasheniya(?:-[a-z0-9-]+)?\.html$/.test(path)&&document.getElementById('front')?'invite':'');
+ function event(name){
+  // An explicit refusal of analytics also suppresses new behavioral counts.
+  try{if(localStorage.getItem('privacyChoiceV2')==='necessary')return;}catch(_){return;}
+  if(!allowed.has(name)||sent.has(name)||document.visibilityState!=='visible'||document.prerendering)return;
+  sent.add(name);
+  fetch('https://functions.yandexcloud.net/d4eic6tqf4vg4n25i5qs',{
+   method:'POST',mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',
+   cache:'no-store',keepalive:true,headers:{'Content-Type':'text/plain;charset=UTF-8'},body:'e:'+name
+  }).catch(()=>{});
+ }
+ let visibleStart=null,visibleMs=0,timer;
+ function tick(){
+  clearTimeout(timer);
+  const now=performance.now();
+  if(visibleStart!==null){visibleMs+=Math.max(0,now-visibleStart);visibleStart=null;}
+  if(document.visibilityState!=='visible'||document.prerendering)return;
+  event('page_sample');
+  if(kind)event(kind+'_open');
+  if(visibleMs>=30000)event('view30');
+  if(visibleMs>=60000)event('view60');
+  visibleStart=now;
+  if(visibleMs<60000)timer=setTimeout(tick,Math.max(1,(visibleMs<30000?30000:60000)-visibleMs));
+ }
+ document.addEventListener('visibilitychange',tick);
+ document.addEventListener('prerenderingchange',tick);
+ window.addEventListener('pagehide',()=>{clearTimeout(timer);visibleStart=null;});
+ window.addEventListener('pageshow',tick);
+ tick();
+ const editorControls='#to,#occasion,#preset,#wish,#from,#font,#color,#scale,#photo,.image-text-direct';
+ const invitationControls='#title,#subtitle,#coverExtra,#greeting,#message,#date,#time,#place,#footer,#font,#frontColor,#backColor,#logo,.image-text-direct,.inv-element-panel input,.inv-element-panel textarea';
+ function edit(e){
+  if(kind&&e.isTrusted&&e.target?.closest?.(kind==='editor'?editorControls:invitationControls))event(kind+'_edit');
+ }
+ document.addEventListener('input',edit,true);
+ document.addEventListener('change',edit,true);
+ window.addEventListener('click',e=>{
+  if(!e.isTrusted||!e.target?.closest)return;
+  const action=e.target.closest('button,a');
+  if(!action||action.disabled||action.getAttribute('aria-disabled')==='true')return;
+  if(kind==='editor'){
+   if(action.matches('#prevBg,#nextBg,#autoColor,#swatches button'))event('editor_edit');
+   if(action.matches('#save,#share'))event('editor_export');
+   return;
+  }
+  if(kind==='invite'){
+   if(action.matches('[data-template],[data-mode],#removeLogo'))event('invite_edit');
+   if(action.matches('[data-export]'))event('invite_export');
+   return;
+  }
+  if(action.matches('a[download],.ps-save,.ps-file'))event('download_click');
+  if(action.matches('.ps-share,[data-share-page],[data-share-image],[data-share-video],.postcard-preview-actions button')||
+     (action.matches('button')&&/^(?:поделиться|скопировать ссылку)/i.test(action.textContent.trim())))event('share_click');
+ },true);
+})();
+
+(()=>{if(window.top!==window.self||document.getElementById('privacyNotice'))return;const id=114958834,key='privacyChoiceV2';let choice=null;try{choice=localStorage.getItem(key)}catch(e){}let active=false;function start(){if(active||location.hostname!=='otkrytki-365.ru')return;active=true;window.ym=window.ym||function(){(window.ym.a=window.ym.a||[]).push(arguments)};window.ym.l=Date.now();const s=document.createElement('script');s.async=true;s.src='https://mc.yandex.ru/metrika/tag.js';document.head.append(s);ym(id,'init',{clickmap:false,trackLinks:false,accurateTrackBounce:true,webvisor:false});}const p=document.createElement('aside');p.id='privacyNotice';p.setAttribute('aria-label','Настройки конфиденциальности');p.style.cssText='position:fixed;bottom:12px;left:12px;right:12px;max-width:420px;margin:auto;z-index:10000;background:linear-gradient(135deg,#fffaf5,#fcecf1);color:#49353d;border:1px solid #ecd4dc;border-radius:23px;padding:16px 18px;box-shadow:0 8px 32px #70445426';p.innerHTML='<div style="display:flex;gap:12px;align-items:center"><span aria-hidden="true" style="flex:0 0 58px;align-self:center;color:#98647b"><svg viewBox="0 0 64 76" width="58" height="69" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M40 14c-3-1-6-2-10-1C17 13 8 23 8 35s10 23 23 23 23-10 23-23c0-3-1-6-2-8-7 2-13-4-12-13Z"/><circle cx="21" cy="29" r="2.3"/><circle cx="35" cy="23" r="2"/><circle cx="40" cy="43" r="2.5"/><circle cx="24" cy="47" r="2"/><path d="M31 36l2 1M16 39l1 2M48 7c-5-7-13 0 0 10 13-10 5-17 0-10ZM19 65c-4-6-11 0 0 9 11-9 4-15 0-9Z"/></svg></span><div><p style="font:13px/1.45 system-ui;margin:5px 0 10px">Без cookies считаем открытия. Дополнительно считаем общие действия и время видимой страницы без идентификаторов; «Только необходимые» отключает дополнительные показатели. С вашего разрешения подключаем Яндекс Метрику, чтобы улучшать сайт. <a href="/privacy.html">Подробнее</a>.</p></div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" data-choice="necessary" style="flex:1;padding:10px;border:1px solid #98647b;border-radius:14px;background:white;color:#854b63;cursor:pointer">Только необходимые</button><button type="button" data-choice="analytics" style="flex:1;padding:10px;border:1px solid #98647b;border-radius:14px;background:#98647b;color:white;cursor:pointer">Разрешить аналитику ♡</button></div>';p.hidden=!!choice;document.body.append(p);let footer=document.querySelector('footer');if(!footer){footer=document.createElement('footer');document.body.append(footer)}const links=document.createElement('p');links.innerHTML='<a href="/privacy.html">Конфиденциальность и правила сайта</a> · <button type="button" style="border:0;background:none;color:#854b63;text-decoration:underline;cursor:pointer;font:inherit">Настройки cookies</button>';if(footer.querySelector('a[href="/privacy.html"],a[href="privacy.html"]')){links.querySelector('a').remove();if(links.firstChild?.nodeType===3)links.firstChild.remove()}footer.append(links);links.querySelector('button').onclick=()=>p.hidden=false;p.addEventListener('click',e=>{const next=e.target.closest('[data-choice]')?.dataset.choice;if(!next)return;choice=next;try{localStorage.setItem(key,next)}catch(e){}p.hidden=true;if(next==='analytics')start();else if(active){active=false;try{ym(id,'destruct')}catch(e){}document.cookie.split(';').forEach(c=>{const n=c.split('=')[0].trim();if(n.startsWith('_ym')){for(const d of ['', '; domain='+location.hostname,'; domain=.'+location.hostname])document.cookie=n+'=; Max-Age=0; path=/'+d}});location.reload()}});if(choice==='analytics')start();document.addEventListener('click',e=>{const a=e.target.closest('a[download],a.download');if(a&&active&&choice==='analytics')ym(id,'reachGoal','card_download_click')},true)})();
 /* Accessible internal back navigation. */
 (()=>{if(document.currentScript?.dataset.noSiteBack==='true')return;const path=location.pathname;if(path==='/'||path==='/index.html'||document.querySelector('[data-site-back]'))return;
 const b=document.createElement('button');b.type='button';b.dataset.siteBack='';b.setAttribute('aria-label','Назад');b.style.cssText='display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:0 0 44px;padding:0;border:0;background:transparent;color:inherit;cursor:pointer;vertical-align:middle;';b.innerHTML='<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 4-8 8 8 8"/></svg>';
