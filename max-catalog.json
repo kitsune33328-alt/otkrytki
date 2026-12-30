@@ -1982,6 +1982,61 @@
       "category": "night",
       "holiday": null,
       "weekday": null
+    },
+    {
+      "asset_id": "2c92aa36-84d8-4079-9187-a224001094ef",
+      "url": "https://otkrytki-365.ru/images/jan1-volshebnogo-dnya.webp",
+      "title": "Волшебного дня! 1 января — Сказочный заснеженный замок, бело-синие ёлочные игрушки и серебряная цифра 1",
+      "category": "holiday",
+      "holiday": [
+        1,
+        1
+      ],
+      "weekday": null
+    },
+    {
+      "asset_id": "06a78876-04b3-429f-b5f1-9f64805ae3d8",
+      "url": "https://otkrytki-365.ru/images/jan1-dobroe-utro-pryaniki.webp",
+      "title": "Доброе утро! — Большие пряничные буквы с уютными миниатюрными зимними сюжетами, красный бант и еловые ветви",
+      "category": "holiday",
+      "holiday": [
+        1,
+        1
+      ],
+      "weekday": null
+    },
+    {
+      "asset_id": "e572ef70-eeb9-4a8a-9461-acf73ba2cb9a",
+      "url": "https://otkrytki-365.ru/images/jan1-elka-iz-posudy.webp",
+      "title": "Ёлка 1 января — Весёлая ёлка из горы немытой посуды после новогоднего застолья",
+      "category": "holiday",
+      "holiday": [
+        1,
+        1
+      ],
+      "weekday": null
+    },
+    {
+      "asset_id": "c5424e0d-598a-44f3-a881-acb2875f4643",
+      "url": "https://otkrytki-365.ru/images/jan1-kosmonavt.webp",
+      "title": "Когда вышел на улицу утром 1 января — Космонавт в огромном безлюдном ледяном пейзаже, шутка про тишину праздничного утра",
+      "category": "holiday",
+      "holiday": [
+        1,
+        1
+      ],
+      "weekday": null
+    },
+    {
+      "asset_id": "2096bbac-1711-453e-afd9-6365367868cc",
+      "url": "https://otkrytki-365.ru/images/jan1-est-kto-zhivoy.webp",
+      "title": "1 января. Есть кто живой? — Забавный человек в шубе и собака среди снежной зимней тишины",
+      "category": "holiday",
+      "holiday": [
+        1,
+        1
+      ],
+      "weekday": null
     }
   ],
   "page_links": {
@@ -2207,7 +2262,12 @@
       "4740104d-f97e-4851-aea3-a2b8231b787f": "https://otkrytki-365.ru/images/dec29-dobroy-nochi-ovechki.webp",
       "84ae91e1-c6d9-4398-86c0-be835581c38d": "https://otkrytki-365.ru/images/dec29-dobryh-snov-sireneyavaya-sova.webp",
       "3490c503-42a4-42f1-8bf9-082df4ce7e1f": "https://otkrytki-365.ru/images/dec29-spokoynoy-nochi-olenenok-oblaka.webp",
-      "2d8851f7-f0ca-4bb3-aa4c-741979a1f8e4": "https://otkrytki-365.ru/images/dec29-spokoynoy-nochi-zayka-pled.webp"
+      "2d8851f7-f0ca-4bb3-aa4c-741979a1f8e4": "https://otkrytki-365.ru/images/dec29-spokoynoy-nochi-zayka-pled.webp",
+      "2c92aa36-84d8-4079-9187-a224001094ef": "https://otkrytki-365.ru/images/jan1-volshebnogo-dnya.webp",
+      "06a78876-04b3-429f-b5f1-9f64805ae3d8": "https://otkrytki-365.ru/images/jan1-dobroe-utro-pryaniki.webp",
+      "e572ef70-eeb9-4a8a-9461-acf73ba2cb9a": "https://otkrytki-365.ru/images/jan1-elka-iz-posudy.webp",
+      "c5424e0d-598a-44f3-a881-acb2875f4643": "https://otkrytki-365.ru/images/jan1-kosmonavt.webp",
+      "2096bbac-1711-453e-afd9-6365367868cc": "https://otkrytki-365.ru/images/jan1-est-kto-zhivoy.webp"
     },
     "smeshnye-kartinki.html": {
       "4404f775-6dff-448e-8866-54adf886e7f6": "https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/originals/af33324e3c21c5bbfd07be91.jpg",
@@ -2229,7 +2289,10 @@
       "f5927312-f832-4865-b42c-c93813435537": "https://otkrytki-365.ru/images/dec23-slishkom-holodno.webp",
       "8d41c66f-17c9-4327-9090-83de1c875b50": "https://otkrytki-365.ru/images/dec23-yozhik-s-raboty.webp",
       "a8e5a86a-346e-43a2-a671-1ece90895be6": "https://otkrytki-365.ru/images/dec23-sneg-ne-est.webp",
-      "631b3694-4e6f-4bb1-babc-a60935403221": "https://otkrytki-365.ru/images/dec23-dengi-na-skrinshoty.webp"
+      "631b3694-4e6f-4bb1-babc-a60935403221": "https://otkrytki-365.ru/images/dec23-dengi-na-skrinshoty.webp",
+      "e572ef70-eeb9-4a8a-9461-acf73ba2cb9a": "https://otkrytki-365.ru/images/jan1-elka-iz-posudy.webp",
+      "c5424e0d-598a-44f3-a881-acb2875f4643": "https://otkrytki-365.ru/images/jan1-kosmonavt.webp",
+      "2096bbac-1711-453e-afd9-6365367868cc": "https://otkrytki-365.ru/images/jan1-est-kto-zhivoy.webp"
     },
     "den-rozhdeniya.html": {
       "081a6e6f-ec62-41bb-83fd-e9b0357d2715": "https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/postcards/081a6e6f-ec62-41bb-83fd-e9b0357d2715.jpg",
@@ -2270,7 +2333,8 @@
       "72580dbc-3de1-44f1-87e0-69c7cf6cdd41": "https://otkrytki-365.ru/images/dec26-lisenok-s-oduvanchikom.webp",
       "9c0f5428-6592-42b1-b0bc-bec129239278": "https://otkrytki-365.ru/images/dec29-zimnee-utro-mishka.webp",
       "f23daa79-98cf-48bd-99ed-628c31b67813": "https://otkrytki-365.ru/images/dec29-utrenniy-privet-belka-zayka.webp",
-      "a3c57e37-1e07-4a3e-aaf9-3a6e3bd2cb8f": "https://otkrytki-365.ru/images/dec29-utro-homyachok-serdtse.webp"
+      "a3c57e37-1e07-4a3e-aaf9-3a6e3bd2cb8f": "https://otkrytki-365.ru/images/dec29-utro-homyachok-serdtse.webp",
+      "06a78876-04b3-429f-b5f1-9f64805ae3d8": "https://otkrytki-365.ru/images/jan1-dobroe-utro-pryaniki.webp"
     },
     "otkrytki-horoshego-dnya.html": {
       "d120369d-49a4-45fb-bc29-d3011e1ea525": "https://otkrytki-365.ru/images/dec23-yozhiki-otlichnogo-dnya.webp",
@@ -2338,7 +2402,12 @@
       "bfd97357-d7a8-447e-9a10-1d7b83cde2c2": "https://otkrytki-365.ru/images/dec27-pastelnye-shary.jpg",
       "75215c2c-b0c2-4b96-8055-5b2564338982": "https://otkrytki-365.ru/images/dec27-kakao-i-pechene.jpg",
       "08a952a0-6764-46ad-a872-8d5f333bf691": "https://otkrytki-365.ru/images/dec27-elka-podarki.jpg",
-      "a701b23e-252f-4366-a1f3-eb6d173cded0": "https://otkrytki-365.ru/images/dec27-temnye-shary.jpg"
+      "a701b23e-252f-4366-a1f3-eb6d173cded0": "https://otkrytki-365.ru/images/dec27-temnye-shary.jpg",
+      "2c92aa36-84d8-4079-9187-a224001094ef": "https://otkrytki-365.ru/images/jan1-volshebnogo-dnya.webp",
+      "06a78876-04b3-429f-b5f1-9f64805ae3d8": "https://otkrytki-365.ru/images/jan1-dobroe-utro-pryaniki.webp",
+      "e572ef70-eeb9-4a8a-9461-acf73ba2cb9a": "https://otkrytki-365.ru/images/jan1-elka-iz-posudy.webp",
+      "c5424e0d-598a-44f3-a881-acb2875f4643": "https://otkrytki-365.ru/images/jan1-kosmonavt.webp",
+      "2096bbac-1711-453e-afd9-6365367868cc": "https://otkrytki-365.ru/images/jan1-est-kto-zhivoy.webp"
     },
     "spokoinoi-nochi.html": {
       "6c4dddc4-c20d-484c-ace2-aaeba768d558": "https://otkrytki-365.ru/images/dec23-prishnitsya-chudo.webp",
