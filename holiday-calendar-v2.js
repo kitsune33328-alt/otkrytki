@@ -118,5 +118,7 @@ slider.addEventListener('touchstart',e=>{if(e.touches.length===1&&!(e.target.clo
 slider.addEventListener('touchend',e=>{if(!pointer)return;const t=e.changedTouches[0],dx=t.clientX-pointer.x,dy=t.clientY-pointer.y;pointer=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.4){swipedUntil=Date.now()+500;nextEvent(dx<0?1:-1)}},{passive:true});
 slider.addEventListener('touchcancel',()=>pointer=null,{passive:true});
 currentButton.addEventListener('click',()=>{if(Date.now()<swipedUntil)return;document.getElementById('holiday-current-gallery').scrollIntoView({behavior:'smooth',block:'start'})});
-selected=currentMonth()[0]||null;root.hidden=false;originals.hidden=true;render();
+const deepLink=location.hash.match(/^#date-(\d{2})-(\d{2})$/);
+if(deepLink){const wanted=allUpcoming().find(e=>e.m===Number(deepLink[1])&&e.d===Number(deepLink[2]));if(wanted){year=wanted.y;month=wanted.m;selected=wanted}}
+selected=selected||currentMonth()[0]||null;root.hidden=false;originals.hidden=true;render();
 }catch(e){console.warn('Holiday calendar fallback',e);const old=document.getElementById('holiday-originals'),cal=document.getElementById('holiday-calendar');if(old&&cal){old.hidden=false;cal.hidden=true}}})();
