@@ -74,7 +74,7 @@ function makeCard(card){
 async function cardsFor(e){
  let cards=[...e.cards];
  if(e.m===12&&e.d===31){const doc=await getPage('/s-nastupayushchim-novym-godom.html');cards=cards.concat([...doc.querySelectorAll('main .grid>article')])}
- else if(e.m===1&&e.d===1){const doc=await getPage('/novogodnie-otkrytki.html');cards=cards.concat([...doc.querySelectorAll('#new-year article,#jan1 article,#goat article,#holiday-humor article')])}
+ else if(e.m===1&&e.d===1){const doc=await getPage('/novogodnie-otkrytki.html');const first=[...doc.querySelectorAll('#jan1 article')],rest=[...doc.querySelectorAll('#new-year article,#goat article,#holiday-humor article')];cards=first.concat(cards,rest).filter(card=>! /наступающ/i.test([card.querySelector('h3')?.textContent,card.querySelector('img')?.alt,card.dataset.search,card.dataset.detail].filter(Boolean).join(' ')))}
  else if((e.m===1&&[6,7,18,19].includes(e.d))||/Рождество|Крещение|Благовещение|Сретение|Преображение|Покров|Пасха|Троица|Вербное|Вознесение/.test(e.name)){
  // Cross-category content is included only if its date/title matches, never unrelated religious cards.
  try{const doc=await getPage('/pravoslavnye-otkrytki.html');for(const card of doc.querySelectorAll('main .grid>article')){const exact=dateOf(card);if(exact&&exact[0]===e.m&&exact[1]===e.d)cards.push(card)}}catch(err){}
