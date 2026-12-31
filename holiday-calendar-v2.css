@@ -1,0 +1,82 @@
+/* The dated holiday index. No shared gallery, analytics or download changes. */
+.holiday-calendar-page{--hd-ink:#43313a;--hd-plum:#784e62;--hd-line:#eadfe1;--hd-muted:#75666b}
+.holiday-calendar-page .holiday-hero{margin-bottom:12px!important}
+.holiday-calendar-page .holiday-hero h1{font:bold clamp(23px,5.7vw,34px)/1.15 Georgia,serif!important;color:var(--hd-ink);margin:4px 0 7px!important}
+.holiday-calendar-page .holiday-hero p{display:block!important;font:400 14px/1.4 system-ui!important;color:var(--hd-muted);margin:0!important}
+#holiday-calendar[hidden],#holiday-originals[hidden]{display:none!important}
+#holiday-calendar{max-width:820px;margin:0 auto 24px;font:400 15px/1.4 system-ui;color:var(--hd-ink)}
+.holiday-monthbar{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center}
+.holiday-monthbar button,.holiday-month-label select{height:46px;min-width:0;background:#fff;color:var(--hd-plum);border:1px solid #dbcbd1;border-radius:12px;font:600 16px/1.2 system-ui}
+.holiday-monthbar button{font-size:29px;line-height:1;cursor:pointer;padding:0}
+.holiday-month-label{display:block;position:relative;margin:0}
+.holiday-month-label select{width:100%;padding:0 10px;text-align:center;cursor:pointer;font-size:17px;appearance:auto}
+.holiday-calendar-page .sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.holiday-calendar-tools{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:10px 0 14px}
+.holiday-calendar-tools button{background:transparent;border:1px solid var(--hd-line);border-radius:20px;padding:8px 14px;color:var(--hd-plum);font:600 13px system-ui;cursor:pointer}
+.holiday-ready{display:flex;align-items:center;gap:7px;color:var(--hd-muted);font:500 13px system-ui;line-height:1.25;text-align:right;margin:0}
+.holiday-ready input{width:18px;height:18px;margin:0;accent-color:var(--hd-plum);flex:none}
+.holiday-section-label{font:600 12px/1.3 system-ui!important;letter-spacing:.04em;color:var(--hd-muted);text-transform:uppercase;margin:11px 2px 7px!important}
+.holiday-event{margin:0 0 7px;background:#fff;border:1px solid var(--hd-line);border-radius:12px;overflow:hidden;min-width:0}
+.holiday-event[data-today="true"]{border:1px solid #b68da0;background:#fcf4f7}
+.holiday-row{min-height:66px;padding:9px 10px;display:flex;align-items:center;gap:10px;color:var(--hd-ink);text-decoration:none;font:400 15px/1.25 system-ui;box-sizing:border-box}
+.holiday-row .holiday-date{flex:0 0 41px;text-align:center;min-width:0;padding-right:8px;border-right:1px solid var(--hd-line);color:var(--hd-plum);line-height:1}
+.holiday-date b{font:700 24px/1 system-ui;display:block}.holiday-date small{display:block;margin-top:4px;text-transform:uppercase;font:600 10px/1.1 system-ui;letter-spacing:.04em}
+.holiday-name{min-width:0;flex:1}.holiday-name strong{font:600 15px/1.25 system-ui;display:block;overflow-wrap:anywhere}.holiday-name small{display:block;margin-top:4px;color:var(--hd-muted);font:400 12px/1.2 system-ui}.holiday-name .holiday-now{color:var(--hd-plum);font-weight:700}
+.holiday-thumb{flex:0 0 33px;width:33px;height:45px;border-radius:6px;background:#f4eeeb;overflow:hidden;display:block;object-fit:cover}
+.holiday-arrow{flex:none;color:var(--hd-plum);font:22px/1 system-ui;transition:transform .15s ease}
+.holiday-event>summary{cursor:pointer;list-style:none}.holiday-event>summary::-webkit-details-marker,.holiday-past>summary::-webkit-details-marker{display:none}
+.holiday-event[open]>summary .holiday-arrow{transform:rotate(90deg)}
+.holiday-event .holiday-cards{margin:0!important;padding:0 8px 9px;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+.holiday-event .holiday-cards>article{min-width:0;max-width:100%;margin:0!important}
+.holiday-event .holiday-create{flex:none;color:var(--hd-plum);border:1px solid #e4d3da;border-radius:9px;background:#f7f0f2;font:600 12px/1.2 system-ui;padding:10px 9px;text-decoration:none}
+.holiday-event .holiday-create:focus-visible,.holiday-event summary:focus-visible,.holiday-monthbar button:focus-visible{outline:3px solid #b95b80;outline-offset:2px}
+.holiday-past{margin:13px 0 0}
+.holiday-past>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;cursor:pointer;color:var(--hd-plum);font:600 13.5px/1.3 system-ui;border:1px solid var(--hd-line);border-radius:12px;padding:12px;margin-bottom:8px;background:#fff}
+.holiday-past[open]>summary .holiday-arrow{transform:rotate(90deg)}
+.holiday-empty{border:1px solid var(--hd-line);border-radius:12px;background:#fff;padding:15px;text-align:left;color:var(--hd-muted);margin-bottom:12px}
+.holiday-personal{display:flex;align-items:center;flex-wrap:wrap;gap:12px;border:1px solid #e6d6dd;border-radius:14px;padding:13px;background:#f4e9ed;margin-top:15px}.holiday-personal>div{flex:1;min-width:0}.holiday-personal strong{display:block;font:700 15px/1.25 system-ui;color:var(--hd-plum)}.holiday-personal p{margin:4px 0 0!important;font:400 13px/1.3 system-ui}.holiday-personal a{flex:none;padding:10px 12px;border-radius:9px;background:var(--hd-plum);color:#fff;text-decoration:none;font:600 13px/1.25 system-ui}
+@media(max-width:420px){.holiday-personal a{width:100%;text-align:center}.holiday-row{gap:8px;padding:9px 8px}.holiday-row .holiday-date{flex-basis:36px;padding-right:6px}.holiday-name strong{font-size:14px}.holiday-event .holiday-create{padding-inline:7px}.holiday-thumb{width:30px;flex-basis:30px;height:41px}.holiday-calendar-tools button{padding-inline:10px}}
+/* Date selector and live-in-place postcard gallery. */
+.holiday-calendar-page .holiday-hero{margin-bottom:9px!important}
+.holiday-calendar-page .holiday-hero p{font-size:13px!important}
+.holiday-monthbar{grid-template-columns:38px minmax(0,1fr) 38px;gap:6px}
+.holiday-monthbar button,.holiday-month-label select{height:40px;border-radius:10px}
+.holiday-monthbar button:disabled{opacity:.32;cursor:default}
+.holiday-calendar-tools{margin:7px 0 10px}
+.holiday-calendar-tools button{padding:6px 12px}
+.holiday-selected-label{font:600 12px/1.2 system-ui;color:var(--hd-muted);margin:0 2px 6px;text-transform:uppercase;letter-spacing:.04em}
+.holiday-selected{display:flex;align-items:stretch;gap:0;background:#fcf4f7;border:1px solid #b68da0;border-radius:14px;overflow:hidden;touch-action:pan-y}
+.holiday-selected button{appearance:none;background:none;border:0;color:var(--hd-plum);font:600 25px/1 system-ui;cursor:pointer}
+.holiday-selected button[hidden]{display:none!important}
+.holiday-selected button:disabled{opacity:.3;cursor:default}
+.holiday-selected #holiday-prev-event,.holiday-selected #holiday-next-event{flex:0 0 40px;border-left:1px solid #ead7df}
+.holiday-selected #holiday-prev-event{border-left:0;border-right:1px solid #ead7df}
+.holiday-current-event{flex:1;min-width:0;display:flex;align-items:center;gap:9px;padding:10px 9px!important;text-align:left!important}
+.holiday-current-event .holiday-date{flex:0 0 40px;padding-right:8px;text-align:center;border-right:1px solid var(--hd-line)}
+.holiday-current-event .holiday-date b{font-size:26px}
+.holiday-current-event .holiday-name strong{font:700 16px/1.25 system-ui;color:var(--hd-ink)}
+.holiday-current-event .holiday-name small{font:500 12px/1.25 system-ui;color:var(--hd-plum)}
+.holiday-next-hint{margin:5px 2px 8px!important;font:400 12px/1.3 system-ui!important;color:var(--hd-muted)}
+.holiday-date-picker{margin:0 0 10px!important}
+.holiday-date-picker>summary{display:flex;align-items:center;gap:7px;padding:9px 11px;background:#fff;border:1px solid var(--hd-line);border-radius:10px;color:var(--hd-plum);font:600 13px/1.2 system-ui;cursor:pointer;list-style:none}
+.holiday-date-picker>summary::-webkit-details-marker{display:none}
+.holiday-date-picker>summary .holiday-arrow{margin-left:auto}
+.holiday-date-picker[open]>summary .holiday-arrow{transform:rotate(90deg)}
+#holiday-date-count{color:var(--hd-muted);font-weight:400}
+#holiday-month-list{margin:6px 0 0;display:grid;gap:5px}
+.holiday-date-choice{width:100%;display:flex;gap:8px;align-items:center;text-align:left;min-height:42px;padding:7px 9px;background:#fff;border:1px solid var(--hd-line);border-radius:9px;color:var(--hd-ink);font:500 14px/1.25 system-ui;cursor:pointer}
+.holiday-date-choice .holiday-date-small{flex:0 0 47px;font:600 13px/1.2 system-ui;color:var(--hd-plum)}
+.holiday-date-choice .holiday-choice-name{flex:1;min-width:0}
+.holiday-date-choice[aria-current="true"]{background:#f6e9ee;border-color:#b68da0}
+.holiday-gallery-heading{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:10px 1px 9px}
+.holiday-gallery-heading h2{font:bold clamp(19px,4.8vw,26px)/1.2 Georgia,serif!important;color:var(--hd-ink)!important;margin:0!important}
+.holiday-gallery-heading span{flex:none;font:500 12px/1.2 system-ui;color:var(--hd-muted)}
+#holiday-gallery-status{font:400 14px/1.35 system-ui;color:var(--hd-muted);margin:6px 0 9px!important}
+#holiday-gallery-status:empty{display:none!important}
+#holiday-current-gallery>.grid{margin:0!important}
+#holiday-current-gallery>.grid:empty{display:none!important}
+#holiday-current-gallery .grid>article img{object-fit:contain!important}
+.holiday-personal{margin-top:12px}
+@media(max-width:350px){.holiday-current-event .holiday-name strong{font-size:14px}.holiday-selected #holiday-prev-event,.holiday-selected #holiday-next-event{flex-basis:34px}.holiday-gallery-heading span{font-size:10px}}
+.holiday-selected[hidden],.holiday-date-picker[hidden],.holiday-selected-label[hidden],.holiday-next-hint[hidden]{display:none!important}
+.holiday-empty-create{display:inline-flex;margin-top:8px;padding:9px 12px;border-radius:9px;background:#784e62;color:#fff;text-decoration:none;font-weight:600}
