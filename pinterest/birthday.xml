@@ -6,7 +6,7 @@
     <description>С днём рождения — авторские бесплатные открытки для близких.</description>
     <language>ru</language>
     <atom:link href="https://otkrytki-365.ru/pinterest/birthday.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Wed, 30 Dec 2026 05:52:08 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 05:52:02 GMT</lastBuildDate>
     <item>
       <title>С днём рождения · Акварельный букет</title>
       <link>https://otkrytki-365.ru/otkrytka/catalog-s-dnyom-rozhdeniya-akvarelnyy-buket.html?utm_source=pinterest&amp;utm_medium=organic&amp;utm_campaign=birthday</link>
@@ -102,6 +102,14 @@
       <pubDate>Wed, 30 Dec 2026 05:52:08 GMT</pubDate>
       <description>Открытка: С днём рождения, сынок!. Сохраните картинку и отправьте адресату в мессенджере.</description>
       <media:content url="https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/images/runway-b61deb6d-0855-4c55-9e29-56d2632afaac.webp" medium="image" type="image/webp" />
+    </item>
+    <item>
+      <title>С днём рождения · Малиновый букет</title>
+      <link>https://otkrytki-365.ru/otkrytka/catalog-s-dnyom-rozhdeniya-malinovyy-buket.html?utm_source=pinterest&amp;utm_medium=organic&amp;utm_campaign=birthday</link>
+      <guid isPermaLink="false">https://otkrytki-365.ru/otkrytka/catalog-s-dnyom-rozhdeniya-malinovyy-buket.html</guid>
+      <pubDate>Thu, 31 Dec 2026 05:52:02 GMT</pubDate>
+      <description>Фотореалистичный букет роз и ранункулюсов. Пусть впереди ждут радость и чудеса! Сохраните картинку и отправьте адресату в мессенджере.</description>
+      <media:content url="https://storage.yandexcloud.net/otkrytki-kazhdiy-den-media/images/recovered-98412967-0c94-4696-b946-e46048d6504d.webp" medium="image" type="image/webp" />
     </item>
   </channel>
 </rss>
