@@ -1,0 +1,13 @@
+/* Local calendar: no external calls or analytics. Links resolve to current collections. */
+(()=>{try{
+ const root=document.querySelector('.home-calendar-dates');if(!root)return;
+ const dates=[[1,1,'Новый год','/novogodnie-otkrytki.html'],[1,7,'Рождество','/pravoslavnye-otkrytki.html'],[1,14,'Старый Новый год','/novogodnie-otkrytki.html'],[1,19,'Крещение','/pravoslavnye-otkrytki.html'],[1,25,'Татьянин день','/otkrytki-s-prazdnikami.html'],[2,14,'День влюблённых','/otkrytki-s-prazdnikami.html'],[2,23,'23 февраля','/otkrytki-s-prazdnikami.html'],[3,8,'8 Марта','/otkrytki-s-prazdnikami.html'],[5,1,'1 Мая','/otkrytki-s-prazdnikami.html'],[5,9,'День Победы','/otkrytki-s-prazdnikami.html'],[6,12,'День России','/otkrytki-s-prazdnikami.html'],[9,1,'День знаний','/otkrytki-s-prazdnikami.html'],[10,5,'День учителя','/otkrytki-s-prazdnikami.html'],[11,4,'День народного единства','/otkrytki-s-prazdnikami.html'],[12,31,'С наступающим','/s-nastupayushchim-novym-godom.html']];
+ const parts=Object.fromEntries(new Intl.DateTimeFormat('ru-RU',{timeZone:'Europe/Moscow',year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()).filter(x=>x.type!=='literal').map(x=>[x.type,Number(x.value)]));
+ const current=Date.UTC(parts.year,parts.month-1,parts.day),months=['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
+ const upcoming=[parts.year,parts.year+1].flatMap(y=>dates.map(d=>({d,time:Date.UTC(y,d[0]-1,d[1])}))).filter(e=>e.time>=current).sort((a,b)=>a.time-b.time).slice(0,2);
+ if(upcoming.length!==2)return;
+ const entries=upcoming.map(({d:[m,day,name,href]})=>{const a=document.createElement('a');a.href=href;const block=document.createElement('span');block.className='home-date';const b=document.createElement('b');b.textContent=day;const small=document.createElement('small');small.textContent=months[m-1];block.append(b,small);const title=document.createElement('span');title.textContent=name;a.append(block,title);return a});
+ root.replaceChildren(...entries);
+ }catch(e){/* The static current-season links still work. */}})();
+/* Visual selection indicator; the original filtering handler remains in index.html. */
+(()=>{const nav=document.querySelector('#imagePanel>nav[aria-label="Категории"]');if(!nav)return;const filters=[...nav.querySelectorAll('a[data-filter]')];function select(link){filters.forEach(a=>a.removeAttribute('aria-current'));link?.setAttribute('aria-current','true')}select(filters[0]);filters.forEach(a=>a.addEventListener('click',e=>{if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey)select(a)}));document.querySelector('header a[data-filter=""]')?.addEventListener('click',()=>select(filters[0]))})();
