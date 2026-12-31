@@ -126,3 +126,6 @@ document.addEventListener('click', async function(e) {
  const polish=document.createElement('style');polish.textContent='.postcard-preview{max-height:calc(100dvh - 48px);border-radius:20px;overflow:auto}.postcard-preview img{max-height:56dvh}.postcard-preview .postcard-preview-close{width:36px;height:36px;padding:0;border-radius:50%;font-size:23px;line-height:1}.postcard-preview p:empty{display:none}.postcard-preview button:disabled{opacity:.6}';document.head.append(polish);
 })();
 
+
+/* Optional Otkrytki365 constructor suggestion. Existing interactions are untouched. */
+(()=>{if(document.querySelector('script[src*="constructor-promo-v1.js"]'))return;const s=document.createElement("script");s.src="/constructor-promo-v1.js";s.defer=true;document.head.append(s)})();

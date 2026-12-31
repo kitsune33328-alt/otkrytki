@@ -11,3 +11,6 @@ document.querySelectorAll('[data-share-image]').forEach(button=>{
   }catch(e){if(e.name!=='AbortError')fallback()}finally{button.disabled=false;button.textContent='Поделиться открыткой'}
  });
 });
+
+/* Optional Otkrytki365 constructor suggestion. Existing interactions are untouched. */
+(()=>{if(document.querySelector('script[src*="constructor-promo-v1.js"]'))return;const s=document.createElement("script");s.src="/constructor-promo-v1.js";s.defer=true;document.head.append(s)})();
