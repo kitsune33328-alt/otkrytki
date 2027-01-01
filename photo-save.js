@@ -149,12 +149,12 @@
       let detail=candidate;
       if(!detail&&card?.matches('.postcard-preview'))detail=Array.from(card.querySelectorAll('a:not([download])')).find(link=>!link.hidden&&link.getAttribute('href'))?.href;
       if(!detail&&document.querySelector('.detail'))detail=location.origin+location.pathname;
-      open(a.href,preview,a.getAttribute('download')||'otkrytka',detail);return;
+      window.otkrytkiRecordDownloadAction?.(a);open(a.href,preview,a.getAttribute('download')||'otkrytka',detail);return;
     }
     const button=e.target.closest?.('#ny-save');
     if(button){
       const media=document.querySelector('#ny-preview img');
-      if(media?.src){e.preventDefault();e.stopImmediatePropagation();open(media.src,media.src,'otkrytka.jpg');}
+      if(media?.src){e.preventDefault();e.stopImmediatePropagation();window.otkrytkiRecordDownloadAction?.(button);open(media.src,media.src,'otkrytka.jpg');}
     }
   },true);
 })();
